@@ -632,6 +632,57 @@
 .qr-faq details p {
     padding: 0 1rem 1rem;
 }
+.home-shot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    max-width: 68rem;
+    margin: 2.25rem auto 0;
+    padding: 1.25rem 1.35rem;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.85rem;
+}
+.home-shot-copy {
+    flex: 1 1 18rem;
+    min-width: 0;
+}
+.home-shot-copy h2 {
+    margin: 0 0 0.35rem;
+    color: #0f172a;
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+.home-shot-copy p:last-child {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.9rem;
+    line-height: 1.65;
+}
+.home-shot-copy a {
+    color: #1d4ed8;
+    font-weight: 700;
+    text-decoration: underline;
+}
+.home-shot-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    padding: 0.7rem 1rem;
+    border-radius: 0.65rem;
+    background: #1d4ed8;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+.home-shot-action:hover {
+    background: #1e40af;
+}
 .home-tools {
     margin-top: 2.5rem;
 }
@@ -1275,6 +1326,7 @@ html[data-theme="dark"] .qr-design-panel,
 html[data-theme="dark"] .qr-design-control input,
 html[data-theme="dark"] .qr-design-control select,
 html[data-theme="dark"] .home-tool-card,
+html[data-theme="dark"] .home-shot,
 html[data-theme="dark"] .home-trust-item,
 html[data-theme="dark"] .qr-how-grid li,
 html[data-theme="dark"] .qr-use-cases,
@@ -1308,6 +1360,7 @@ html[data-theme="dark"] .qr-how-grid h3,
 html[data-theme="dark"] .qr-use-cases h3,
 html[data-theme="dark"] .qr-faq summary,
 html[data-theme="dark"] .home-trust-item h3,
+html[data-theme="dark"] .home-shot-copy h2,
 html[data-theme="dark"] .home-section-title,
 html[data-theme="dark"] .not-found-card h1 {
     color: #f8fafc !important;
@@ -1320,6 +1373,7 @@ html[data-theme="dark"] .qr-guide-intro > p:last-child,
 html[data-theme="dark"] .qr-knowledge p,
 html[data-theme="dark"] .qr-use-cases li,
 html[data-theme="dark"] .qr-faq details p,
+html[data-theme="dark"] .home-shot-copy p:last-child,
 html[data-theme="dark"] .home-trust-item p,
 html[data-theme="dark"] .not-found-card > p {
     color: #94a3b8 !important;
@@ -1470,6 +1524,7 @@ html[data-theme="dark"] .qr-download-action:disabled {
 }
 html[data-theme="dark"] .qr-how-grid li,
 html[data-theme="dark"] .home-tool-card,
+html[data-theme="dark"] .home-shot,
 html[data-theme="dark"] .home-trust-item,
 html[data-theme="dark"] .qr-faq details {
     border-color: #26364d !important;
