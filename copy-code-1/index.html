@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://creatorqrcode.com/copy-code-1/">
+  <title>Chèn nhiều liên kết SEO</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --panel: #fff;
+      --text: #1f2933;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #16a34a;
+      --accent-hover: #15803d;
+      --code: #f3f4f6;
+      --preview: #fff;
+      --shadow: 0 1px 2px rgba(0,0,0,.06);
+      --warn: #b45309;
+    }
+    .dark {
+      --bg: #1e293b;
+      --panel: #273549;
+      --text: #e5eef7;
+      --muted: #94a3b8;
+      --line: #334155;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --code: #1e293b;
+      --preview: #1e293b;
+      --shadow: none;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+    }
+    .app {
+      height: 100dvh;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 12px 12px;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 8px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 32px;
+    }
+    h1 { margin: 0; font-size: 18px; font-weight: 700; }
+    .sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .theme {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .workspace, .bottom {
+      display: grid;
+      gap: 8px;
+      min-height: 0;
+    }
+    .workspace { grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr); }
+    .bottom { grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.6fr); }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 10px;
+    }
+    .editor { overflow: auto; }
+    label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    textarea, input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--preview);
+      color: var(--text);
+      font: inherit;
+    }
+    textarea {
+      flex: 1;
+      min-height: 110px;
+      resize: none;
+      line-height: 1.45;
+    }
+    textarea:focus, input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    button {
+      border: none;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 8px 12px;
+      white-space: nowrap;
+    }
+    button:hover { background: var(--accent-hover); }
+    button.secondary { background: #475569; }
+    button.secondary:hover { background: #334155; }
+    button.tiny { padding: 4px 8px; font-size: 11px; }
+    .link-toolbar {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .link-toolbar input { flex: 1; padding: 7px 8px; }
+    #linkRows {
+      overflow: auto;
+      max-height: 250px;
+      margin-top: 6px;
+    }
+    .link-row {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px;
+      margin-bottom: 6px;
+      background: var(--code);
+    }
+    .link-row.dup { border-color: var(--warn); }
+    .link-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 72px 108px;
+      gap: 4px;
+    }
+    .mini-field { font-size: 10px; font-weight: 700; color: var(--muted); margin: 0; }
+    .mini-field input, .mini-field select {
+      margin-top: 2px;
+      padding: 6px 6px;
+      font-size: 12px;
+      font-weight: 400;
+    }
+    .link-extra, .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-top: 4px;
+    }
+    .link-extra label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin: 0;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .link-extra select, .link-extra input[type="number"] {
+      width: auto;
+      padding: 4px 6px;
+      font-size: 12px;
+      font-weight: 400;
+    }
+    .link-extra input[type="number"] { width: 58px; }
+    .check { font-weight: 700; }
+    .hint { margin: 0 0 0 auto; font-size: 11px; color: var(--muted); }
+    .hint.bad { color: var(--warn); margin-left: auto; }
+    .empty-links { margin: 6px 0; color: var(--muted); font-size: 12px; }
+    .password-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto auto;
+      gap: 6px;
+      align-items: end;
+      margin-top: 8px;
+    }
+    .password-row input {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: .02em;
+    }
+    .actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .stats { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+    .stats.warn { color: var(--warn); }
+    .preview-title, .bottom-title { margin: 0 0 6px; font-size: 13px; font-weight: 700; }
+    .preview-content {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px;
+      background: var(--preview);
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .preview-content a { color: #2563eb; }
+    .dark .preview-content a { color: #93c5fd; }
+    .placed {
+      margin: 6px 0 0;
+      padding-left: 16px;
+      font-size: 12px;
+      max-height: 78px;
+      overflow: auto;
+    }
+    .placed .muted { color: var(--muted); }
+    .tabs { display: flex; gap: 4px; margin-bottom: 6px; flex-wrap: wrap; }
+    .tab {
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--code);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .code-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .tab-content { display: none; flex: 1; min-height: 0; flex-direction: column; }
+    .tab-content.active { display: flex; }
+    pre {
+      flex: 1;
+      min-height: 0;
+      margin: 0 0 6px;
+      padding: 8px 10px;
+      overflow: auto;
+      background: var(--code);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .history-head, .history-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .history-head { justify-content: space-between; margin-bottom: 6px; }
+    .history-head h3 { margin: 0; font-size: 13px; }
+    .history-tools label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin: 0;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    #historyItems { flex: 1; min-height: 0; overflow: auto; }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+    }
+    .history-item:last-child { border-bottom: none; }
+    .history-meta { min-width: 0; }
+    .history-meta strong {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .history-date { color: var(--muted); font-size: 11px; }
+    .sticky-note {
+      position: fixed;
+      z-index: 40;
+      width: 420px;
+      min-width: 280px;
+      left: 16px;
+      top: 56px;
+      background: #fff3a1;
+      color: #3f3a1f;
+      border: 1px solid #ead56a;
+      border-radius: 8px;
+      box-shadow: 3px 6px 16px rgba(0,0,0,.18);
+      padding: 0 8px 8px;
+      display: flex;
+      flex-direction: column;
+    }
+    .sticky-note.collapsed .sticky-body { display: none; }
+    .sticky-handle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin: 0 -8px 0;
+      padding: 7px 8px;
+      background: #ffe566;
+      border-radius: 8px 8px 0 0;
+      cursor: grab;
+      user-select: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: #6b5b16;
+    }
+    .sticky-note.dragging .sticky-handle { cursor: grabbing; }
+    .sticky-handle button, .sticky-row button, .sticky-kicker button {
+      padding: 3px 7px;
+      font-size: 11px;
+      background: #c9a227;
+    }
+    .sticky-handle button:hover, .sticky-row button:hover, .sticky-kicker button:hover { background: #a88612; }
+    .sticky-body {
+      max-height: calc(100vh - 96px);
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 6px;
+    }
+    .sticky-note label { margin-bottom: 2px; color: #6b5b16; }
+    .sticky-note input, .sticky-note textarea {
+      background: rgba(255,255,255,.55);
+      border: 1px solid #ead56a;
+      color: #3f3a1f;
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+    .sticky-note textarea { height: 72px; min-height: 56px; resize: vertical; line-height: 1.4; }
+    .sticky-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px;
+      align-items: end;
+    }
+    .sticky-link { border-top: 1px dashed #e0cc6a; padding-top: 4px; }
+    .sticky-kicker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #6b5b16;
+    }
+    .sticky-actions { display: flex; gap: 4px; }
+    .sticky-actions button { flex: 1; padding: 6px 8px; font-size: 11px; background: #16a34a; }
+    .dark .sticky-note { background: #d4c15a; border-color: #b8a43d; color: #2d2912; }
+    .dark .sticky-handle { background: #c9b24a; }
+    .toast {
+      position: fixed;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(0,0,0,.78);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      display: none;
+      z-index: 50;
+    }
+    @media (max-width: 900px) {
+      body { overflow: auto; }
+      .app { height: auto; min-height: 100dvh; grid-template-rows: auto auto auto; }
+      .workspace, .bottom, .password-row, .link-grid { grid-template-columns: 1fr; }
+      textarea { min-height: 160px; }
+      .preview-content, pre, #historyItems { min-height: 140px; }
+      .sticky-note { width: calc(100vw - 24px); }
+      .hint { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Chèn nhiều liên kết</h1>
+        <p class="sub">Nhiều anchor, nhiều URL trong một bài — copy HTML, Markdown hoặc BBCode</p>
+      </div>
+      <label class="theme">
+        Chế độ tối
+        <input type="checkbox" id="darkMode">
+      </label>
+    </header>
+
+    <aside class="sticky-note" id="stickyNoteCard">
+      <div class="sticky-handle" id="stickyHandle" tabindex="0">
+        <span>Ghi chú — các link đang dùng</span>
+        <button type="button" id="stickyToggle" title="Thu gọn / mở">−</button>
+      </div>
+      <div class="sticky-body" id="stickyBody">
+        <div>
+          <label for="stickySite">Nơi đăng</label>
+          <div class="sticky-row">
+            <input type="text" id="stickySite" placeholder="Forum, web 2.0, blog...">
+            <button type="button" data-copy-sticky="stickySite">Copy</button>
+          </div>
+        </div>
+        <div>
+          <label for="stickyUser">Username</label>
+          <div class="sticky-row">
+            <input type="text" id="stickyUser" autocomplete="off" placeholder="Tài khoản">
+            <button type="button" data-copy-sticky="stickyUser">Copy</button>
+          </div>
+        </div>
+        <div>
+          <label for="stickyPassword">Mật khẩu</label>
+          <div class="sticky-row">
+            <input type="text" id="stickyPassword" spellcheck="false" autocomplete="off" placeholder="Mật khẩu">
+            <button type="button" data-copy-sticky="stickyPassword">Copy</button>
+          </div>
+        </div>
+        <div id="stickyLinks"></div>
+        <div class="sticky-actions">
+          <button type="button" id="stickyCopyAll">Copy tất cả</button>
+          <button type="button" id="stickyTakePassword">Lấy mật khẩu</button>
+        </div>
+        <div>
+          <label for="stickyNote">Ghi chú thêm</label>
+          <textarea id="stickyNote" placeholder="Checklist, trạng thái bài, lưu ý..."></textarea>
+        </div>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <div class="panel editor">
+        <label for="limitedContent">Nội dung bài</label>
+        <textarea id="limitedContent" placeholder="Dán bài viết. Các anchor bên dưới sẽ được gắn link nếu cụm đó có trong bài."></textarea>
+
+        <div class="link-toolbar">
+          <input type="text" id="campaign" placeholder="Tên chiến dịch, ví dụ: guest post tháng 12">
+          <button type="button" id="addLink">Thêm link</button>
+          <button type="button" class="secondary" id="copyLinkList">Copy danh sách</button>
+        </div>
+        <div id="linkRows"></div>
+
+        <div class="password-row">
+          <div>
+            <label for="password">Mật khẩu mạnh</label>
+            <input type="text" id="password" spellcheck="false" autocomplete="off">
+          </div>
+          <button type="button" id="regenPassword" title="Tạo mật khẩu mới">Tạo mới</button>
+          <button type="button" class="secondary" id="copyPassword">Copy</button>
+          <button type="button" class="secondary" id="insertPassword">Chèn</button>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="generateBtn">Tạo nội dung</button>
+          <button type="button" class="secondary" id="saveBtn">Lưu thiết lập</button>
+          <button type="button" class="secondary" id="newBtn">Bài mới</button>
+        </div>
+        <p class="stats" id="stats"></p>
+      </div>
+
+      <div class="panel">
+        <h3 class="preview-title">Xem trước kết quả</h3>
+        <div class="preview-content" id="previewContent"></div>
+        <ul class="placed" id="placedList"></ul>
+      </div>
+    </section>
+
+    <section class="bottom">
+      <div class="panel">
+        <h2 class="bottom-title">Kết quả (dạng code)</h2>
+        <div class="tabs">
+          <button type="button" class="tab active" data-tab="html">HTML</button>
+          <button type="button" class="tab" data-tab="markdown">Markdown</button>
+          <button type="button" class="tab" data-tab="bbcode">BBCode</button>
+          <button type="button" class="tab" data-tab="plain">Plain URL</button>
+        </div>
+        <div class="code-wrap">
+          <div class="tab-content active" id="html-tab">
+            <pre><code id="htmlCodeOutput"></code></pre>
+            <button type="button" class="copy-btn" data-copy="htmlCodeOutput">Copy code</button>
+          </div>
+          <div class="tab-content" id="markdown-tab">
+            <pre><code id="markdownCodeOutput"></code></pre>
+            <button type="button" class="copy-btn" data-copy="markdownCodeOutput">Copy code</button>
+          </div>
+          <div class="tab-content" id="bbcode-tab">
+            <pre><code id="bbcodeCodeOutput"></code></pre>
+            <button type="button" class="copy-btn" data-copy="bbcodeCodeOutput">Copy code</button>
+          </div>
+          <div class="tab-content" id="plain-tab">
+            <pre><code id="plainCodeOutput"></code></pre>
+            <button type="button" class="copy-btn" data-copy="plainCodeOutput">Copy code</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="history-head">
+          <h3>Lịch sử (tối đa 30)</h3>
+          <div class="history-tools">
+            <label><input type="checkbox" id="withPassword"> Kèm mật khẩu khi xuất</label>
+            <button type="button" class="secondary tiny" id="exportBtn">Xuất</button>
+            <button type="button" class="secondary tiny" id="importBtn">Nhập</button>
+            <button type="button" class="secondary tiny" id="clearHistoryBtn">Xóa tất cả</button>
+            <input type="file" id="importFile" accept="application/json,.json" hidden>
+          </div>
+        </div>
+        <div id="historyItems"></div>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DRAFT_KEY = "copyCode1Draft";
+    const HISTORY_KEY = "copyCode1History";
+    const THEME_KEY = "copyCode1Dark";
+    const NOTE_KEY = "copyCode1Sticky";
+    const LEGACY_FLAG = "copyCode1LegacyDone";
+    const KIND_LABEL = {
+      exact: "chính xác",
+      partial: "một phần",
+      brand: "thương hiệu",
+      generic: "chung",
+      naked: "URL trần"
+    };
+
+    const limitedContent = document.getElementById("limitedContent");
+    const campaignInput = document.getElementById("campaign");
+    const passwordInput = document.getElementById("password");
+    const linkRows = document.getElementById("linkRows");
+    const previewContent = document.getElementById("previewContent");
+    const placedList = document.getElementById("placedList");
+    const stats = document.getElementById("stats");
+    const darkMode = document.getElementById("darkMode");
+    const toast = document.getElementById("toast");
+    const stickyCard = document.getElementById("stickyNoteCard");
+    const stickyHandle = document.getElementById("stickyHandle");
+    const stickyLinks = document.getElementById("stickyLinks");
+    const stickyFields = {
+      site: document.getElementById("stickySite"),
+      user: document.getElementById("stickyUser"),
+      password: document.getElementById("stickyPassword"),
+      note: document.getElementById("stickyNote")
+    };
+
+    const DEMO_CONTENT = [
+      "Đây là bài viết mẫu về từ khóa chính. Công cụ giúp soạn một bài, rồi gắn nhiều anchor text khác nhau, mỗi anchor một link riêng, trước khi copy sang diễn đàn, blog hoặc trang web 2.0.",
+      "",
+      "Từ khóa chính xuất hiện thêm một lần nữa nhưng chỉ gắn link ở lần đầu. Lần sau giữ nguyên chữ để bài đọc tự nhiên, không lặp liên kết trên cùng một cụm.",
+      "",
+      "Người viết có thể thêm một cụm khác ở đoạn kết, ví dụ anchor thương hiệu, khi cần trỏ sang trang thứ hai. Mỗi dòng link bên dưới chỉnh số lần gắn, thuộc tính rel và cách mở trang. Sau đó copy HTML, Markdown hoặc BBCode tùy nơi đăng bài."
+    ].join("\n");
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.style.display = "block";
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => { toast.style.display = "none"; }, 2200);
+    }
+
+    function uid() {
+      return Math.random().toString(36).slice(2, 9);
+    }
+
+    function clampInt(value, fallback, min, max) {
+      const n = Number(value);
+      if (!Number.isFinite(n)) return fallback;
+      return Math.min(max, Math.max(min, Math.trunc(n)));
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeRegExp(string) {
+      return String(string).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function storageGet(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function storageSet(key, value) {
+      try { localStorage.setItem(key, value); return true; } catch (e) { return false; }
+    }
+
+    function generateStrongPassword(length = 16) {
+      const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+      const lower = "abcdefghijkmnopqrstuvwxyz";
+      const digits = "23456789";
+      const symbols = "!@#$%^&*-_=+";
+      const sets = [upper, lower, digits, symbols];
+      const all = sets.join("");
+      const bytes = new Uint32Array(length);
+      crypto.getRandomValues(bytes);
+      const chars = Array.from({ length }, (_, i) => {
+        const set = sets[i] || all;
+        return set[bytes[i] % set.length];
+      });
+      for (let i = chars.length - 1; i > 0; i--) {
+        const j = bytes[i] % (i + 1);
+        [chars[i], chars[j]] = [chars[j], chars[i]];
+      }
+      return chars.join("");
+    }
+
+    function copyText(text, successMessage) {
+      if (!text) {
+        showToast("Không có gì để copy");
+        return;
+      }
+      const done = () => showToast(successMessage || "Đã copy");
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, done) {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.left = "-9999px";
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand("copy"); done(); } catch (err) { console.error(err); }
+      document.body.removeChild(area);
+    }
+
+    function safeUrl(url) {
+      const value = String(url || "").trim();
+      if (/^(javascript|data|vbscript):/i.test(value)) return "#";
+      if (/^(https?:|mailto:|\/|#)/i.test(value)) return value;
+      if (/^[\w.-]+\.[a-z]{2,}([\/?#].*)?$/i.test(value)) return "https://" + value;
+      return value;
+    }
+
+    function attrs(rule) {
+      const rel = [];
+      if (rule.rel) rel.push(rule.rel);
+      if (rule.blank) rel.push("noopener", "noreferrer");
+      let out = "";
+      if (rel.length) out += ` rel="${rel.join(" ")}"`;
+      if (rule.blank) out += ` target="_blank"`;
+      return out;
+    }
+
+    function linkText(placement) {
+      return placement.rule.kind === "naked" ? placement.rule.url : placement.text;
+    }
+
+    function sameWord(content, index, anchor) {
+      if (!anchor || index + anchor.length > content.length) return false;
+      return content.substr(index, anchor.length).toLowerCase() === anchor.toLowerCase();
+    }
+
+    function findPlacements(content, rules) {
+      const placements = [];
+      const seen = {};
+      let i = 0;
+      while (i < content.length) {
+        let best = null;
+        rules.forEach((rule, index) => {
+          if (!sameWord(content, i, rule.anchor)) return;
+          if (!best || rule.anchor.length > best.rule.anchor.length ||
+              (rule.anchor.length === best.rule.anchor.length && index < best.index)) {
+            best = { rule, index, text: content.substr(i, rule.anchor.length) };
+          }
+        });
+        if (!best) {
+          i += 1;
+          continue;
+        }
+        const id = best.rule.id;
+        seen[id] = (seen[id] || 0) + 1;
+        const from = clampInt(best.rule.from, 1, 1, 99);
+        const times = clampInt(best.rule.times, 1, 0, 99);
+        const n = seen[id];
+        const take = best.rule.url && n >= from && (times === 0 || n < from + times);
+        if (take) {
+          placements.push({
+            start: i,
+            end: i + best.text.length,
+            text: best.text,
+            rule: best.rule
+          });
+        }
+        i += best.text.length;
+      }
+      return placements;
+    }
+
+    function renderParts(content, placements, renderLink, renderText) {
+      const sorted = placements.slice().sort((a, b) => a.start - b.start);
+      let out = "";
+      let i = 0;
+      sorted.forEach((part) => {
+        if (part.start < i || part.end > content.length) return;
+        out += renderText(content.slice(i, part.start));
+        out += renderLink(part);
+        i = part.end;
+      });
+      out += renderText(content.slice(i));
+      return out;
+    }
+
+    function singleTag(rule) {
+      const text = rule.kind === "naked" ? rule.url : (rule.anchor || rule.url);
+      if (!rule.url || !text) return "";
+      return `<a href="${escapeHtml(safeUrl(rule.url))}"${attrs(rule)}>${escapeHtml(text)}</a>`;
+    }
+
+    function blankRow() {
+      return { id: uid(), anchor: "", url: "", times: 1, from: 1, rel: "", kind: "exact", blank: false };
+    }
+
+    function normalizeLink(raw) {
+      const rels = ["", "nofollow", "sponsored", "ugc"];
+      const kinds = ["exact", "partial", "brand", "generic", "naked"];
+      return {
+        id: raw && raw.id ? String(raw.id) : uid(),
+        anchor: String((raw && (raw.anchor || raw.keyword)) || ""),
+        url: String((raw && (raw.url || raw.link)) || ""),
+        times: clampInt(raw && raw.times, 1, 0, 99),
+        from: clampInt(raw && raw.from, 1, 1, 99),
+        rel: raw && rels.includes(raw.rel) ? raw.rel : "",
+        kind: raw && kinds.includes(raw.kind) ? raw.kind : "exact",
+        blank: !!(raw && raw.blank)
+      };
+    }
+
+    function option(value, label, current) {
+      return `<option value="${escapeHtml(value)}"${value === current ? " selected" : ""}>${escapeHtml(label)}</option>`;
+    }
+
+    function readRows() {
+      return [...linkRows.querySelectorAll(".link-row")].map((row) => normalizeLink({
+        id: row.dataset.id,
+        anchor: row.querySelector("[data-f=anchor]").value.trim(),
+        url: row.querySelector("[data-f=url]").value.trim(),
+        times: row.querySelector("[data-f=times]").value,
+        from: row.querySelector("[data-f=from]").value,
+        rel: row.querySelector("[data-f=rel]").value,
+        kind: row.querySelector("[data-f=kind]").value,
+        blank: row.querySelector("[data-f=blank]").checked
+      }));
+    }
+
+    function renderRows(items) {
+      const rows = (items && items.length ? items : []).map(normalizeLink).slice(0, 30);
+      if (!rows.length) {
+        linkRows.innerHTML = '<p class="empty-links">Chưa có link. Bấm Thêm link để thêm anchor và URL.</p>';
+        return;
+      }
+      linkRows.innerHTML = rows.map((row) => `<div class="link-row" data-id="${escapeHtml(row.id)}">
+        <div class="link-grid">
+          <label class="mini-field">Anchor text
+            <input type="text" data-f="anchor" spellcheck="false" placeholder="Cụm chữ trong bài" value="${escapeHtml(row.anchor)}">
+          </label>
+          <label class="mini-field">Link đích
+            <input type="text" data-f="url" spellcheck="false" placeholder="https://" value="${escapeHtml(row.url)}">
+          </label>
+          <label class="mini-field">Số lần
+            <input type="number" data-f="times" min="0" max="99" title="0 = gắn tất cả các lần xuất hiện" value="${row.times}">
+          </label>
+          <label class="mini-field">Rel
+            <select data-f="rel" title="Để trống là dofollow">
+              ${option("", "Dofollow", row.rel)}
+              ${option("nofollow", "nofollow", row.rel)}
+              ${option("sponsored", "sponsored", row.rel)}
+              ${option("ugc", "ugc", row.rel)}
+            </select>
+          </label>
+        </div>
+        <div class="link-extra">
+          <label>Loại
+            <select data-f="kind">
+              ${option("exact", "Chính xác", row.kind)}
+              ${option("partial", "Một phần", row.kind)}
+              ${option("brand", "Thương hiệu", row.kind)}
+              ${option("generic", "Chung", row.kind)}
+              ${option("naked", "URL trần", row.kind)}
+            </select>
+          </label>
+          <label>Từ lần
+            <input type="number" data-f="from" min="1" max="99" title="Bắt đầu gắn từ lần xuất hiện thứ mấy" value="${row.from}">
+          </label>
+          <label class="check"><input type="checkbox" data-f="blank"${row.blank ? " checked" : ""}> Tab mới</label>
+        </div>
+        <div class="row-actions">
+          <button type="button" class="tiny" data-act="copy">Copy thẻ</button>
+          <button type="button" class="secondary tiny" data-act="insert">Chèn</button>
+          <button type="button" class="secondary tiny" data-act="remove">Xóa</button>
+          <span class="hint" data-hint></span>
+        </div>
+      </div>`).join("");
+    }
+
+    function countOccurrences(content, keyword) {
+      if (!keyword) return 0;
+      const found = content.match(new RegExp(escapeRegExp(keyword), "gi"));
+      return found ? found.length : 0;
+    }
+
+    function countWords(text) {
+      const parts = String(text || "").trim().split(/\s+/).filter(Boolean);
+      return parts.length;
+    }
+
+    function listText(rows) {
+      return rows.filter((row) => row.anchor || row.url).map((row, index) => {
+        return `${index + 1}. ${row.anchor}\n${row.url}`;
+      }).join("\n\n");
+    }
+
+    function updateHints(rows, content, placements) {
+      const dupKeys = {};
+      rows.forEach((row) => {
+        const key = row.anchor.toLowerCase();
+        if (!key) return;
+        dupKeys[key] = (dupKeys[key] || 0) + 1;
+      });
+      [...linkRows.querySelectorAll(".link-row")].forEach((el, index) => {
+        const row = rows[index];
+        if (!row) return;
+        const seen = countOccurrences(content, row.anchor);
+        const linked = placements.filter((item) => item.rule.id === row.id).length;
+        const dup = row.anchor && dupKeys[row.anchor.toLowerCase()] > 1;
+        el.classList.toggle("dup", !!dup);
+        const hint = el.querySelector("[data-hint]");
+        let text = "";
+        let bad = false;
+        if (!row.anchor) {
+          text = "Nhập anchor có trong bài";
+          bad = true;
+        } else if (!seen) {
+          text = "Không thấy cụm này trong bài";
+          bad = true;
+        } else if (!row.url) {
+          text = `Thấy ${seen} lần · thiếu URL`;
+          bad = true;
+        } else {
+          text = `Thấy ${seen} lần · sẽ gắn ${linked}`;
+        }
+        if (dup) {
+          text += " · trùng anchor, dòng trên ưu tiên";
+          bad = true;
+        }
+        hint.textContent = text;
+        hint.className = bad ? "hint bad" : "hint";
+      });
+    }
+
+    function renderPlaced(rows, placements) {
+      const used = rows.filter((row) => row.anchor || row.url);
+      if (!used.length) {
+        placedList.innerHTML = "";
+        return;
+      }
+      placedList.innerHTML = used.map((row) => {
+        const count = placements.filter((item) => item.rule.id === row.id).length;
+        const name = escapeHtml(row.anchor || "(không anchor)");
+        const url = escapeHtml(row.url || "(chưa có URL)");
+        return `<li class="${count ? "" : "muted"}">${name} → ${url} · gắn ${count}</li>`;
+      }).join("");
+    }
+
+    function renderStickyLinks(rows) {
+      const used = rows.filter((row) => row.anchor || row.url);
+      if (!used.length) {
+        stickyLinks.innerHTML = '<p class="empty-links">Chưa có link để copy.</p>';
+        return;
+      }
+      stickyLinks.innerHTML = used.map((row, index) => `<div class="sticky-link">
+        <div class="sticky-kicker">
+          <span>Link ${index + 1}${row.kind ? " · " + escapeHtml(KIND_LABEL[row.kind] || "") : ""}</span>
+          <button type="button" data-copy-kind="html" data-i="${index}">Copy thẻ</button>
+        </div>
+        <div class="sticky-row">
+          <input type="text" readonly value="${escapeHtml(row.anchor)}">
+          <button type="button" data-copy-kind="anchor" data-i="${index}">Copy</button>
+        </div>
+        <div class="sticky-row">
+          <input type="text" readonly value="${escapeHtml(row.url)}">
+          <button type="button" data-copy-kind="url" data-i="${index}">Copy</button>
+        </div>
+      </div>`).join("");
+    }
+
+    function htmlOf(content, placements) {
+      return renderParts(
+        content,
+        placements,
+        (part) => `<a href="${escapeHtml(safeUrl(part.rule.url))}"${attrs(part.rule)}>${escapeHtml(linkText(part))}</a>`,
+        (text) => escapeHtml(text).replace(/\r\n|\r|\n/g, "<br>")
+      );
+    }
+
+    function markdownOf(content, placements) {
+      return renderParts(
+        content,
+        placements,
+        (part) => {
+          if (part.rule.rel || part.rule.blank || part.rule.kind === "naked") {
+            return `<a href="${escapeHtml(safeUrl(part.rule.url))}"${attrs(part.rule)}>${escapeHtml(linkText(part))}</a>`;
+          }
+          const label = part.text.replace(/[\[\]]/g, "");
+          const url = safeUrl(part.rule.url).replace(/\)/g, "%29");
+          return `[${label}](${url})`;
+        },
+        (text) => text
+      );
+    }
+
+    function bbcodeOf(content, placements) {
+      return renderParts(
+        content,
+        placements,
+        (part) => {
+          const url = safeUrl(part.rule.url).replace(/[\[\]]/g, "");
+          const label = String(linkText(part)).replace(/[\[\]]/g, "");
+          return `[url=${url}]${label}[/url]`;
+        },
+        (text) => text
+      );
+    }
+
+    function plainOf(content, placements) {
+      return renderParts(
+        content,
+        placements,
+        (part) => safeUrl(part.rule.url),
+        (text) => text
+      );
+    }
+
+    function generateNow() {
+      const content = limitedContent.value;
+      const rows = readRows();
+      const placements = content ? findPlacements(content, rows) : [];
+      document.getElementById("htmlCodeOutput").textContent = content ? htmlOf(content, placements) : "";
+      document.getElementById("markdownCodeOutput").textContent = content ? markdownOf(content, placements) : "";
+      document.getElementById("bbcodeCodeOutput").textContent = content ? bbcodeOf(content, placements) : "";
+      document.getElementById("plainCodeOutput").textContent = content ? plainOf(content, placements) : "";
+      previewContent.innerHTML = content ? htmlOf(content, placements) : "Nội dung xem trước sẽ hiện ở đây.";
+      updateHints(rows, content, placements);
+      renderPlaced(rows, placements);
+      renderStickyLinks(rows.filter((row) => row.anchor || row.url));
+
+      const words = countWords(content);
+      const linked = placements.length;
+      const mix = {};
+      placements.forEach((part) => {
+        const kind = part.rule.kind || "exact";
+        mix[kind] = (mix[kind] || 0) + 1;
+      });
+      const mixText = Object.keys(mix).map((key) => `${KIND_LABEL[key]} ${mix[key]}`).join(" · ");
+      let warning = "";
+      if (words > 0 && linked > 0 && words / linked < 50) {
+        warning = `khoảng ${Math.round(words / linked)} từ/link, hơi dày nếu đây là guest post`;
+      } else if (linked > 3) {
+        warning = "hơn 3 link trong một bài, cân nhắc bớt";
+      }
+      stats.textContent = `${words} từ · ${linked} link đã gắn` +
+        (mixText ? ` · ${mixText}` : "") +
+        (warning ? ` · ${warning}` : "");
+      stats.className = warning ? "stats warn" : "stats";
+      clearTimeout(generateNow.timer);
+      generateNow.timer = setTimeout(saveDraft, 200);
+    }
+
+    function generate() {
+      try { generateNow(); }
+      catch (err) {
+        console.error(err);
+        showToast("Không tạo được nội dung");
+      }
+    }
+
+    function currentSnapshot() {
+      return {
+        campaign: campaignInput.value,
+        content: limitedContent.value,
+        password: passwordInput.value,
+        links: readRows()
+      };
+    }
+
+    function saveDraft() {
+      storageSet(DRAFT_KEY, JSON.stringify(currentSnapshot()));
+    }
+
+    function loadDraft() {
+      try {
+        const raw = storageGet(DRAFT_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function getHistory() {
+      try {
+        const raw = storageGet(HISTORY_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveHistory(history) {
+      return storageSet(HISTORY_KEY, JSON.stringify(history.slice(0, 30)));
+    }
+
+    function historyLabel(item) {
+      if (item.campaign) return item.campaign;
+      const names = (item.links || []).map((link) => link.anchor).filter(Boolean).slice(0, 3);
+      return names.join(" · ") || "(Chưa đặt tên)";
+    }
+
+    function displayHistory(history) {
+      const box = document.getElementById("historyItems");
+      if (!history.length) {
+        box.innerHTML = '<p class="empty-links">Chưa có lịch sử nào được lưu.</p>';
+        return;
+      }
+      box.innerHTML = history.map((item, index) => {
+        const date = new Date(item.timestamp);
+        const formatted = Number.isNaN(date.getTime()) ? "" : date.toLocaleString("vi-VN");
+        const count = (item.links || []).length;
+        return `<div class="history-item">
+          <div class="history-meta">
+            <strong>${escapeHtml(historyLabel(item))}</strong>
+            <div class="history-date">${escapeHtml(formatted)} · ${count} link</div>
+          </div>
+          <div>
+            <button type="button" class="tiny" data-load="${index}">Chọn</button>
+            <button type="button" class="secondary tiny" data-remove="${index}">Xóa</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function saveCurrent() {
+      const snap = currentSnapshot();
+      if (!snap.content && !snap.links.some((link) => link.anchor || link.url)) {
+        showToast("Chưa có nội dung hoặc link để lưu");
+        return;
+      }
+      const history = getHistory();
+      history.unshift({ ...snap, timestamp: new Date().toISOString() });
+      if (saveHistory(history)) {
+        displayHistory(history.slice(0, 30));
+        showToast("Đã lưu thiết lập");
+      } else {
+        showToast("Không lưu được trên trình duyệt này");
+      }
+    }
+
+    function applySnapshot(item) {
+      if (!item) return;
+      campaignInput.value = item.campaign || "";
+      limitedContent.value = item.content || "";
+      passwordInput.value = item.password || generateStrongPassword();
+      const links = item.links && item.links.length ? item.links : [blankRow(), blankRow()];
+      renderRows(links);
+      generate();
+    }
+
+    function readLegacyHistory() {
+      try {
+        const raw = storageGet("copyCodeHistory") || storageGet("inputHistory");
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(parsed)) return [];
+        return parsed.map((item) => ({
+          campaign: "",
+          content: item.content || "",
+          password: item.password || "",
+          timestamp: item.timestamp || new Date().toISOString(),
+          links: [normalizeLink({
+            anchor: item.keyword || "",
+            url: item.link || "",
+            times: 2
+          })]
+        }));
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function migrateLegacy() {
+      if (storageGet(LEGACY_FLAG)) return;
+      storageSet(LEGACY_FLAG, "1");
+      if (!getHistory().length) {
+        const legacy = readLegacyHistory();
+        if (legacy.length) saveHistory(legacy);
+      }
+    }
+
+    function download(filename, data) {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportPack() {
+      const withPass = document.getElementById("withPassword").checked;
+      const scrub = (item) => {
+        const copy = {
+          campaign: item.campaign || "",
+          content: item.content || "",
+          links: item.links || [],
+          timestamp: item.timestamp || null
+        };
+        if (withPass && item.password) copy.password = item.password;
+        return copy;
+      };
+      download("bo-link-seo.json", {
+        version: 1,
+        current: scrub(currentSnapshot()),
+        history: getHistory().map(scrub)
+      });
+      showToast(withPass ? "Đã xuất, có mật khẩu" : "Đã xuất, không kèm mật khẩu");
+    }
+
+    function importPack(data) {
+      if (!data || typeof data !== "object") throw new Error("Tệp không đúng định dạng");
+      if (Array.isArray(data.history)) {
+        saveHistory(data.history.map((item) => ({
+          campaign: item.campaign || "",
+          content: item.content || "",
+          password: item.password || "",
+          timestamp: item.timestamp || new Date().toISOString(),
+          links: (item.links || []).map(normalizeLink)
+        })));
+      }
+      const current = data.current || data;
+      if (current.content || current.links || current.campaign) applySnapshot(current);
+      else displayHistory(getHistory());
+      showToast("Đã nhập bộ link");
+    }
+
+    function insertAtCursor(text) {
+      if (!text) return;
+      const start = limitedContent.selectionStart;
+      const end = limitedContent.selectionEnd;
+      const value = limitedContent.value;
+      const needsSpace = start > 0 && !/\s/.test(value[start - 1]);
+      const insert = (needsSpace ? " " : "") + text;
+      limitedContent.value = value.slice(0, start) + insert + value.slice(end);
+      limitedContent.focus();
+      limitedContent.selectionStart = limitedContent.selectionEnd = start + insert.length;
+      generate();
+    }
+
+    function defaultStickyState() {
+      const width = 420;
+      const view = window.innerWidth || 1200;
+      const x = Math.max(16, view - width - 16);
+      return {
+        x,
+        y: 56,
+        site: "",
+        user: "",
+        password: "",
+        note: "",
+        collapsed: view < 900
+      };
+    }
+
+    function readStickyState() {
+      try {
+        const raw = storageGet(NOTE_KEY);
+        if (!raw) return defaultStickyState();
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === "object"
+          ? { ...defaultStickyState(), ...parsed }
+          : { ...defaultStickyState(), note: String(raw) };
+      } catch (e) {
+        return defaultStickyState();
+      }
+    }
+
+    function clampStickyPos(x, y) {
+      const maxX = Math.max(8, window.innerWidth - stickyCard.offsetWidth - 8);
+      const maxY = Math.max(8, window.innerHeight - 48);
+      return {
+        x: Math.min(Math.max(8, x), maxX),
+        y: Math.min(Math.max(8, y), maxY)
+      };
+    }
+
+    function applyStickyPos(x, y) {
+      const pos = clampStickyPos(x, y);
+      stickyCard.style.left = pos.x + "px";
+      stickyCard.style.top = pos.y + "px";
+      return pos;
+    }
+
+    function currentStickyState() {
+      const left = parseFloat(stickyCard.style.left) || 16;
+      const top = parseFloat(stickyCard.style.top) || 56;
+      return {
+        x: left,
+        y: top,
+        site: stickyFields.site.value,
+        user: stickyFields.user.value,
+        password: stickyFields.password.value,
+        note: stickyFields.note.value,
+        collapsed: stickyCard.classList.contains("collapsed")
+      };
+    }
+
+    function saveStickyState() {
+      storageSet(NOTE_KEY, JSON.stringify(currentStickyState()));
+    }
+
+    function loadStickyState() {
+      const state = readStickyState();
+      stickyFields.site.value = state.site || "";
+      stickyFields.user.value = state.user || "";
+      stickyFields.password.value = state.password || "";
+      stickyFields.note.value = state.note || "";
+      stickyCard.classList.toggle("collapsed", !!state.collapsed);
+      document.getElementById("stickyToggle").textContent = state.collapsed ? "+" : "−";
+      requestAnimationFrame(() => applyStickyPos(state.x, state.y));
+    }
+
+    function stickyBundle() {
+      const rows = readRows().filter((row) => row.anchor || row.url);
+      const lines = [];
+      if (stickyFields.site.value) lines.push("Nơi đăng: " + stickyFields.site.value);
+      if (stickyFields.user.value) lines.push("Username: " + stickyFields.user.value);
+      if (stickyFields.password.value) lines.push("Mật khẩu: " + stickyFields.password.value);
+      if (lines.length) lines.push("");
+      rows.forEach((row, index) => {
+        lines.push(`${index + 1}. ${row.anchor}`);
+        lines.push(row.url);
+        lines.push("");
+      });
+      if (stickyFields.note.value) {
+        lines.push("Ghi chú:");
+        lines.push(stickyFields.note.value);
+      }
+      return lines.join("\n").trim();
+    }
+
+    function applyTheme(isDark) {
+      document.body.classList.toggle("dark", isDark);
+      darkMode.checked = isDark;
+    }
+
+    function arm(button, action) {
+      if (button.dataset.armed === "1") {
+        button.dataset.armed = "";
+        button.textContent = button.dataset.label;
+        action();
+        return;
+      }
+      button.dataset.armed = "1";
+      button.dataset.label = button.textContent;
+      button.textContent = "Bấm lần nữa";
+      clearTimeout(arm.timer);
+      arm.timer = setTimeout(() => {
+        if (button.dataset.armed === "1") {
+          button.dataset.armed = "";
+          button.textContent = button.dataset.label;
+        }
+      }, 2500);
+    }
+
+    document.getElementById("addLink").addEventListener("click", () => {
+      const rows = readRows();
+      if (rows.length >= 30) {
+        showToast("Tối đa 30 link");
+        return;
+      }
+      rows.push(blankRow());
+      renderRows(rows);
+      const fields = linkRows.querySelectorAll("[data-f=anchor]");
+      if (fields.length) fields[fields.length - 1].focus();
+      generate();
+    });
+
+    document.getElementById("copyLinkList").addEventListener("click", () => {
+      copyText(listText(readRows()), "Đã copy danh sách link");
+    });
+
+    linkRows.addEventListener("input", generate);
+    linkRows.addEventListener("change", generate);
+    linkRows.addEventListener("click", (event) => {
+      const rowEl = event.target.closest(".link-row");
+      if (!rowEl) return;
+      const rows = readRows();
+      const row = rows.find((item) => item.id === rowEl.dataset.id);
+      if (event.target.closest("[data-act=remove]")) {
+        renderRows(rows.filter((item) => item.id !== rowEl.dataset.id));
+        generate();
+      }
+      if (!row) return;
+      if (event.target.closest("[data-act=copy]")) copyText(singleTag(row), "Đã copy thẻ link");
+      if (event.target.closest("[data-act=insert]")) insertAtCursor(row.anchor || row.url);
+    });
+
+    ["limitedContent", "campaign"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", generate);
+    });
+
+    document.getElementById("regenPassword").addEventListener("click", () => {
+      passwordInput.value = generateStrongPassword();
+      saveDraft();
+      showToast("Đã tạo mật khẩu mới");
+    });
+    document.getElementById("copyPassword").addEventListener("click", () => {
+      copyText(passwordInput.value, "Đã copy mật khẩu");
+    });
+    document.getElementById("insertPassword").addEventListener("click", () => {
+      insertAtCursor(passwordInput.value);
+    });
+    document.getElementById("generateBtn").addEventListener("click", generate);
+    document.getElementById("saveBtn").addEventListener("click", saveCurrent);
+    document.getElementById("newBtn").addEventListener("click", () => {
+      arm(document.getElementById("newBtn"), () => {
+        campaignInput.value = "";
+        limitedContent.value = "";
+        passwordInput.value = generateStrongPassword();
+        renderRows([blankRow(), blankRow()]);
+        generate();
+        showToast("Đã làm bài mới");
+      });
+    });
+
+    document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+      arm(document.getElementById("clearHistoryBtn"), () => {
+        saveHistory([]);
+        displayHistory([]);
+        showToast("Đã xóa lịch sử");
+      });
+    });
+    document.getElementById("exportBtn").addEventListener("click", exportPack);
+    document.getElementById("importBtn").addEventListener("click", () => {
+      document.getElementById("importFile").click();
+    });
+    document.getElementById("importFile").addEventListener("change", (event) => {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = "";
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try { importPack(JSON.parse(String(reader.result || ""))); }
+        catch (err) { showToast("Tệp JSON không đọc được"); }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("historyItems").addEventListener("click", (event) => {
+      const load = event.target.closest("[data-load]");
+      const remove = event.target.closest("[data-remove]");
+      if (load) applySnapshot(getHistory()[Number(load.dataset.load)]);
+      if (remove) {
+        const history = getHistory();
+        history.splice(Number(remove.dataset.remove), 1);
+        saveHistory(history);
+        displayHistory(history);
+      }
+    });
+
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((item) => item.classList.remove("active"));
+        document.querySelectorAll(".tab-content").forEach((item) => item.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.tab + "-tab").classList.add("active");
+      });
+    });
+    document.querySelectorAll(".copy-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        copyText(document.getElementById(button.dataset.copy).textContent, "Đã copy");
+      });
+    });
+
+    darkMode.addEventListener("change", () => {
+      applyTheme(darkMode.checked);
+      storageSet(THEME_KEY, darkMode.checked ? "1" : "0");
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
+        event.preventDefault();
+        saveCurrent();
+      }
+    });
+
+    let drag = null;
+    function startStickyDrag(event) {
+      if (event.target.closest("button")) return;
+      if (event.type === "mousedown" && event.button !== 0) return;
+      const rect = stickyCard.getBoundingClientRect();
+      drag = { dx: event.clientX - rect.left, dy: event.clientY - rect.top };
+      stickyCard.classList.add("dragging");
+      event.preventDefault();
+    }
+    function moveStickyDrag(event) {
+      if (!drag) return;
+      applyStickyPos(event.clientX - drag.dx, event.clientY - drag.dy);
+    }
+    function endStickyDrag() {
+      if (!drag) return;
+      drag = null;
+      stickyCard.classList.remove("dragging");
+      saveStickyState();
+    }
+    stickyHandle.addEventListener("pointerdown", startStickyDrag);
+    window.addEventListener("pointermove", moveStickyDrag);
+    window.addEventListener("pointerup", endStickyDrag);
+    window.addEventListener("pointercancel", endStickyDrag);
+
+    document.getElementById("stickyToggle").addEventListener("click", (event) => {
+      event.stopPropagation();
+      stickyCard.classList.toggle("collapsed");
+      document.getElementById("stickyToggle").textContent =
+        stickyCard.classList.contains("collapsed") ? "+" : "−";
+      saveStickyState();
+    });
+    Object.values(stickyFields).forEach((field) => field.addEventListener("input", saveStickyState));
+    stickyCard.querySelectorAll("[data-copy-sticky]").forEach((button) => {
+      button.addEventListener("click", () => {
+        copyText(document.getElementById(button.dataset.copySticky).value, "Đã copy");
+      });
+    });
+    stickyLinks.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-copy-kind]");
+      if (!button) return;
+      const rows = readRows().filter((row) => row.anchor || row.url);
+      const row = rows[Number(button.dataset.i)];
+      if (!row) return;
+      if (button.dataset.copyKind === "anchor") copyText(row.anchor, "Đã copy anchor");
+      if (button.dataset.copyKind === "url") copyText(row.url, "Đã copy link");
+      if (button.dataset.copyKind === "html") copyText(singleTag(row), "Đã copy thẻ link");
+    });
+    document.getElementById("stickyCopyAll").addEventListener("click", () => {
+      copyText(stickyBundle(), "Đã copy tất cả");
+    });
+    document.getElementById("stickyTakePassword").addEventListener("click", () => {
+      stickyFields.password.value = passwordInput.value;
+      saveStickyState();
+      showToast("Đã đưa mật khẩu lên ghi chú");
+    });
+    window.addEventListener("resize", () => {
+      const state = currentStickyState();
+      applyStickyPos(state.x, state.y);
+    });
+
+    function init() {
+      migrateLegacy();
+      const draft = loadDraft();
+      if (draft && (draft.content || (draft.links && draft.links.length) || draft.campaign)) {
+        campaignInput.value = draft.campaign || "";
+        limitedContent.value = draft.content || "";
+        passwordInput.value = draft.password || generateStrongPassword();
+        renderRows(draft.links && draft.links.length ? draft.links : [blankRow(), blankRow()]);
+      } else {
+        limitedContent.value = DEMO_CONTENT;
+        passwordInput.value = generateStrongPassword();
+        renderRows([
+          normalizeLink({ anchor: "từ khóa chính", url: "https://example.com", times: 1, kind: "exact" }),
+          normalizeLink({ anchor: "anchor thương hiệu", url: "https://example.com/trang-2", times: 1, kind: "brand" })
+        ]);
+      }
+      loadStickyState();
+      applyTheme(storageGet(THEME_KEY) === "1");
+      displayHistory(getHistory());
+      generate();
+    }
+
+    init();
+  </script>
+</body>
+</html>
