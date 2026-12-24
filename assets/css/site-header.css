@@ -1,0 +1,139 @@
+/* Shared site header. Used by every page, including the calculators, so it does
+   not depend on Tailwind or style.css. Mobile first; the wide layout starts at 1024px. */
+:root { --sh-h: 56px; }
+html { scroll-padding-top: calc(var(--sh-h) + 12px); }
+html.sh-lock, html.sh-lock body { overflow: hidden; }
+
+/* Hold the space until the header has loaded, so the page does not jump. */
+body:not(:has(> .sh))::before {
+    content: ""; display: block; flex: none; height: var(--sh-h); background: #1e40af;
+}
+
+.sh, .sh *, .sh *::before, .sh *::after { box-sizing: border-box; }
+.sh {
+    position: sticky; top: 0; z-index: 1200; flex: none; width: 100%; margin: 0; padding: 0;
+    background: #1e40af; color: #fff;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px; line-height: 1.4; text-align: left;
+    -webkit-tap-highlight-color: transparent;
+}
+.sh [hidden] { display: none !important; }
+.sh a { text-decoration: none; }
+.sh button { margin: 0; border: 0; font: inherit; cursor: pointer; }
+.sh ul { margin: 0; padding: 0; list-style: none; }
+.sh svg { display: block; flex: none; }
+.sh :focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+
+.sh-bar {
+    display: flex; align-items: center; gap: 4px;
+    max-width: 76rem; height: var(--sh-h); margin: 0 auto; padding: 0 6px 0 16px;
+}
+.sh-logo {
+    display: flex; align-items: center; gap: 10px; min-width: 0; height: 44px; margin-right: auto;
+    color: #fff; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap;
+}
+.sh-logo svg { width: 28px; height: 28px; }
+.sh-icon {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 44px; height: 44px; padding: 0; border-radius: 10px; background: transparent; color: #fff;
+}
+.sh-icon svg { width: 22px; height: 22px; }
+.sh-icon:active { background: rgba(255, 255, 255, 0.18); }
+.sh .sh-sun, .sh .sh-close, html[data-theme="dark"] .sh .sh-moon, .sh.is-open .sh-open { display: none; }
+html[data-theme="dark"] .sh .sh-sun, .sh.is-open .sh-close { display: block; }
+
+/* Menu: full-screen panel on phones and tablets */
+.sh-nav {
+    display: none; position: fixed; inset: var(--sh-h) 0 0; overflow-y: auto;
+    overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    background: #fff; color: #0f172a;
+}
+.sh.is-open .sh-nav { display: block; }
+.sh-nav :focus-visible { outline-color: #2563eb; }
+.sh-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+.sh-quick a {
+    display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 10px;
+    border: 1px solid #1d4ed8; border-radius: 10px; color: #1d4ed8; font-size: 15px; font-weight: 600; text-align: center;
+}
+.sh-quick a:first-child { background: #1d4ed8; color: #fff; }
+.sh-group { border-bottom: 1px solid #e2e8f0; }
+.sh .sh-group > button {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; min-height: 54px; padding: 0 4px; background: transparent;
+    color: #0f172a; font-size: 17px; font-weight: 600; text-align: left;
+}
+.sh-group > button svg { width: 20px; height: 20px; color: #64748b; transition: transform 0.15s; }
+.sh-group.is-open > button svg { transform: rotate(180deg); }
+.sh-panel { display: none; padding: 0 0 12px; }
+.sh-group.is-open > .sh-panel { display: block; }
+.sh-panel a {
+    display: flex; align-items: center; min-height: 46px; padding: 6px 12px; border-radius: 8px;
+    color: #334155; font-size: 16px;
+}
+.sh-panel a:active { background: #eff6ff; }
+.sh-panel .sh-all a { color: #1d4ed8; font-weight: 600; }
+.sh-panel a[aria-current] { background: #eff6ff; color: #1d4ed8; font-weight: 600; }
+.sh .sh-install {
+    display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 20px;
+    border: 1px solid #cbd5e1; border-radius: 10px; background: transparent; color: #0f172a; font-size: 15px; font-weight: 600;
+}
+
+html[data-theme="dark"] .sh, html[data-theme="dark"] body:not(:has(> .sh))::before { background: #0f1a30; }
+html[data-theme="dark"] .sh-bar { box-shadow: inset 0 -1px #1e3a5f; }
+html[data-theme="dark"] .sh-nav { background: #0b1322; color: #e2e8f0; }
+html[data-theme="dark"] .sh-group { border-color: #1e293b; }
+html[data-theme="dark"] .sh .sh-group > button, html[data-theme="dark"] .sh .sh-install { color: #e2e8f0; }
+html[data-theme="dark"] .sh .sh-install { border-color: #334155; }
+html[data-theme="dark"] .sh-panel a { color: #cbd5e1; }
+html[data-theme="dark"] .sh-panel .sh-all a { color: #93c5fd; }
+html[data-theme="dark"] .sh-panel a:active, html[data-theme="dark"] .sh-panel a[aria-current] { background: #172845; color: #93c5fd; }
+html[data-theme="dark"] .sh-quick a { border-color: #3b82f6; color: #93c5fd; }
+html[data-theme="dark"] .sh-quick a:first-child { background: #1d4ed8; color: #fff; }
+
+/* Tablet: groups in two columns */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+    .sh-bar { padding: 0 14px 0 24px; }
+    .sh-nav { padding: 20px 24px 40px; }
+    .sh-quick { max-width: 26rem; }
+    .sh-panel ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+}
+
+/* Wide screens: one row with drop-down lists */
+@media (min-width: 1024px) {
+    :root { --sh-h: 60px; }
+    .sh-bar { gap: 8px; padding: 0 16px; }
+    .sh-menu-btn, .sh-quick { display: none; }
+    .sh-nav, .sh.is-open .sh-nav {
+        display: flex; position: static; order: 1; overflow: visible; padding: 0; background: none; color: #fff;
+    }
+    html[data-theme="dark"] .sh-nav { background: none; }
+    .sh-icon { order: 2; }
+    .sh-icon:hover { background: rgba(255, 255, 255, 0.14); }
+    .sh-list { display: flex; }
+    .sh-group { position: relative; border: 0; }
+    .sh .sh-group > button, html[data-theme="dark"] .sh .sh-group > button {
+        width: auto; min-height: 40px; padding: 0 8px; gap: 3px; border-radius: 8px;
+        color: #fff; font-size: 14.5px; font-weight: 500; white-space: nowrap;
+    }
+    .sh .sh-group > button:hover, .sh .sh-group.is-open > button { background: rgba(255, 255, 255, 0.14); }
+    .sh-group.is-current > button { box-shadow: inset 0 -2px #93c5fd; border-radius: 8px 8px 0 0; }
+    .sh-group > button svg { width: 16px; height: 16px; color: #bfdbfe; }
+    .sh-panel {
+        position: absolute; top: calc(100% + 4px); left: 0; min-width: 232px; padding: 6px;
+        border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+    }
+    /* Bridge the small gap so the list stays open while the mouse moves down */
+    .sh-panel::before { content: ""; position: absolute; inset: -8px 0 auto; height: 8px; }
+    .sh-group:nth-last-child(-n+3) .sh-panel { right: 0; left: auto; }
+    .sh-panel a { min-height: 38px; padding: 6px 10px; font-size: 14.5px; white-space: nowrap; }
+    .sh-panel a:hover { background: #eff6ff; color: #1d4ed8; }
+    .sh .sh-install { width: auto; min-height: 36px; margin: 0 0 0 8px; padding: 0 12px; border-color: rgba(255, 255, 255, 0.4); color: #fff; font-size: 14px; }
+    html[data-theme="dark"] .sh-panel { border-color: #26364d; background: #101a2c; }
+    html[data-theme="dark"] .sh-panel a:hover { background: #172845; color: #93c5fd; }
+}
+@media (min-width: 1200px) {
+    .sh .sh-group > button, html[data-theme="dark"] .sh .sh-group > button { padding: 0 11px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .sh-group > button svg { transition: none; } }
+@media print { .sh, body:not(:has(> .sh))::before { display: none; } }

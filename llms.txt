@@ -17,6 +17,10 @@
 
 - [QR code generator](https://creatorqrcode.com/): create, customize, and download a QR code
 - [Scan a QR code](https://creatorqrcode.com/pages/scan-qr.html): scan from a camera or an uploaded image
+- [Image tools](https://creatorqrcode.com/pages/image-tools.html): compress, resize, crop and convert images
+- [PDF tools](https://creatorqrcode.com/pages/pdf-tools.html): merge, split, rotate and reorder PDF files
+- [YouTube tools](https://creatorqrcode.com/pages/youtube-tools.html): titles, tags, thumbnails, links and channel data
+- [Text, web and utility tools](https://creatorqrcode.com/pages/web-text-tools.html): word counter, data converters, meta tags and device information
 - [Calculators](https://creatorqrcode.com/calculators/): free browser calculators
 - [Guides](https://creatorqrcode.com/blog/): how-to articles for QR codes, PDFs, images, and device checks
 

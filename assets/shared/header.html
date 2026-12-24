@@ -49,196 +49,120 @@
     </script>
 </head>
 <body class="page-body">
-    <nav class="main-nav shadow-md">
-        <div class="container mx-auto main-nav-container max-w-6xl">
-            <a href="{{HOME_HREF}}" class="site-logo nav-logo" aria-label="Creator QR Code Home">
-                <svg class="site-logo-icon site-logo-icon--nav" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <rect x="4" y="4" width="10" height="10" rx="2" fill="currentColor"/>
-                    <rect x="18" y="4" width="10" height="10" rx="2" fill="currentColor"/>
-                    <rect x="4" y="18" width="10" height="10" rx="2" fill="currentColor"/>
-                    <rect x="18" y="18" width="4" height="4" fill="currentColor"/>
-                    <rect x="24" y="18" width="4" height="4" fill="currentColor"/>
-                    <rect x="18" y="24" width="4" height="4" fill="currentColor"/>
-                    <rect x="24" y="24" width="4" height="4" fill="currentColor"/>
-                </svg>
-                <span class="site-logo-text site-logo-text--nav">
-                    <span class="site-logo-name">Creator QR Code</span>
-                    <span class="site-logo-tagline site-logo-tagline--nav">Free QR code generator</span>
-                </span>
-            </a>
-
-            <div class="hidden md:flex items-center space-x-1">
-                <div class="nav-dropdown">
-                    <button class="nav-dropdown-btn" aria-expanded="false" aria-label="QR Code tools">
-                        <span>QR Code</span>
-                        <svg class="h-4 w-4 ml-1 inline-block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-                        </svg>
-                    </button>
-                    <div class="nav-dropdown-content rounded-md py-2 w-48">
-                        <a href="{{HOME_HREF}}" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Generate QR Code</a>
-                        <a href="{{ROOT_PATH}}pages/wifi-qr-code-generator.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">WiFi QR Code</a>
-                        <a href="{{ROOT_PATH}}pages/vcard-qr-code-generator.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">vCard QR Code</a>
-                        <a href="{{ROOT_PATH}}pages/qr-code-with-logo.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">QR Code with Logo</a>
-                        <a href="{{ROOT_PATH}}pages/scan-qr.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Scan QR Code</a>
-                    </div>
-                </div>
-
-                <div class="nav-dropdown">
-                    <button class="nav-dropdown-btn" aria-expanded="false" aria-label="Calculator tools">
-                        <span>Calculators</span>
-                        <svg class="h-4 w-4 ml-1 inline-block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-                        </svg>
-                    </button>
-                    <div class="nav-dropdown-content rounded-md py-2 w-52">
-                        <a href="{{ROOT_PATH}}calculators/" class="block px-4 py-2 hover:bg-blue-50 text-gray-700 font-medium">All Calculators</a>
-                        <a href="{{ROOT_PATH}}calculators/scientific-calculator.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Scientific Calculator</a>
-                        <a href="{{ROOT_PATH}}calculators/percentage-calculator.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Percentage Calculator</a>
-                        <a href="{{ROOT_PATH}}calculators/mortgage-calculator.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Mortgage Calculator</a>
-                        <a href="{{ROOT_PATH}}calculators/bmi-calculator.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">BMI Calculator</a>
-                    </div>
-                </div>
-
-                <div class="nav-dropdown">
-                    <button class="nav-dropdown-btn" aria-expanded="false" aria-label="Image tools">
-                        <span>Image</span>
-                        <svg class="h-4 w-4 ml-1 inline-block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-                        </svg>
-                    </button>
-                    <div class="nav-dropdown-content rounded-md py-2 w-52">
-                        <a href="{{ROOT_PATH}}pages/compress-jpg.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Compress JPG</a>
-                        <a href="{{ROOT_PATH}}pages/compress-png.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Compress PNG</a>
-                        <a href="{{ROOT_PATH}}pages/convert-to-webp.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Convert to WebP</a>
-                        <a href="{{ROOT_PATH}}pages/webp-to-png.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">WebP to PNG</a>
-                        <a href="{{ROOT_PATH}}pages/webp-to-jpg.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">WebP to JPG</a>
-                        <a href="{{ROOT_PATH}}pages/png-to-jpg.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">PNG to JPG</a>
-                        <a href="{{ROOT_PATH}}pages/jpg-to-png.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">JPG to PNG</a>
-                        <a href="{{ROOT_PATH}}pages/image-resizer.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Image Resizer</a>
-                    </div>
-                </div>
-
-                <div class="nav-dropdown">
-                    <button class="nav-dropdown-btn" aria-expanded="false" aria-label="More tools">
-                        <span>More</span>
-                        <svg class="h-4 w-4 ml-1 inline-block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-                        </svg>
-                    </button>
-                    <div class="nav-dropdown-content rounded-md py-2 w-56">
-                        <a href="{{ROOT_PATH}}pages/what-is-my-ip.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">What Is My IP</a>
-                        <a href="{{ROOT_PATH}}pages/word-counter.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Word Counter</a>
-                        <a href="{{ROOT_PATH}}pages/image-converter.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Image Converter</a>
-                        <a href="{{ROOT_PATH}}pages/youtube-thumbnail-downloader.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">YT Thumbnail</a>
-                        <a href="{{ROOT_PATH}}pages/youtube-channel-id.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">YT Channel ID</a>
-                        <a href="{{ROOT_PATH}}pages/json-to-csv.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">JSON to CSV</a>
-                        <a href="{{ROOT_PATH}}pages/meta-tag-generator.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Meta Tag Generator</a>
-                        <a href="{{ROOT_PATH}}pages/domain-age-checker.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Domain Age</a>
-                        <a href="{{ROOT_PATH}}pages/uuid-generator.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">UUID Generator</a>
-                    </div>
-                </div>
-
-                <div class="nav-dropdown">
-                    <button class="nav-dropdown-btn" aria-expanded="false" aria-label="PDF tools">
-                        <span>PDF</span>
-                        <svg class="h-4 w-4 ml-1 inline-block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-                        </svg>
-                    </button>
-                    <div class="nav-dropdown-content rounded-md py-2 w-52">
-                        <a href="{{ROOT_PATH}}pages/merge-pdf.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Merge PDF</a>
-                        <a href="{{ROOT_PATH}}pages/split-pdf.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Split PDF</a>
-                        <a href="{{ROOT_PATH}}pages/rotate-pdf.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Rotate PDF</a>
-                        <a href="{{ROOT_PATH}}pages/delete-pdf-pages.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Delete PDF Pages</a>
-                        <a href="{{ROOT_PATH}}pages/extract-pdf-pages.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Extract PDF Pages</a>
-                        <a href="{{ROOT_PATH}}pages/organize-pdf.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Organize PDF</a>
-                    </div>
-                </div>
-
-                <div class="nav-dropdown">
-                    <button class="nav-dropdown-btn" aria-expanded="false" aria-label="Device test tools">
-                        <span>Device Test</span>
-                        <svg class="h-4 w-4 ml-1 inline-block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-                        </svg>
-                    </button>
-                    <div class="nav-dropdown-content rounded-md py-2 w-52">
-                        <a href="{{ROOT_PATH}}pages/test-tools/index.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700 font-medium">All Device Tests</a>
-                        <a href="{{ROOT_PATH}}pages/test-keyboard/index.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Keyboard Test</a>
-                        <a href="{{ROOT_PATH}}pages/test-tools/microphone-test.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Microphone Test</a>
-                        <a href="{{ROOT_PATH}}pages/test-tools/webcam-test.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Webcam Test</a>
-                        <a href="{{ROOT_PATH}}pages/test-tools/speaker-test.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Speaker Test</a>
-                        <a href="{{ROOT_PATH}}pages/test-tools/mouse-test.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Mouse Test</a>
-                        <a href="{{ROOT_PATH}}pages/test-tools/dead-pixel-test.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Dead Pixel Test</a>
-                        <a href="{{ROOT_PATH}}pages/test-tools/controller-tester.html" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Controller Test</a>
-                    </div>
-                </div>
-
-                <a href="{{ROOT_PATH}}blog/" class="nav-guides-link">Guides</a>
-            </div>
-
-            <div class="nav-utility-actions">
-                <button type="button" class="nav-utility-btn install-app-btn" data-install-app hidden aria-label="Install Make QR app">
-                    <span aria-hidden="true">↓</span>
-                    <span class="nav-utility-label">Install</span>
-                </button>
-                <button type="button" class="nav-utility-btn" data-theme-toggle aria-label="Use dark mode" title="Change color theme">
-                    <span class="theme-icon theme-icon--sun" aria-hidden="true">☀</span>
-                    <span class="theme-icon theme-icon--moon" aria-hidden="true">☾</span>
-                    <span class="nav-utility-label">Theme</span>
-                </button>
-                <button class="mobile-menu-btn md:hidden flex items-center text-white" aria-label="Toggle menu" aria-expanded="false">
-                <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-                </button>
-            </div>
-        </div>
-
-        <div class="mobile-menu hidden md:hidden bg-blue-900 px-4 pb-4">
-            <p class="text-blue-300 text-xs uppercase tracking-wide pt-3 pb-1">QR Code</p>
-            <a href="{{HOME_HREF}}" class="block py-2 text-white">Generate QR Code</a>
-            <a href="{{ROOT_PATH}}pages/wifi-qr-code-generator.html" class="block py-2 text-white">WiFi QR Code</a>
-            <a href="{{ROOT_PATH}}pages/vcard-qr-code-generator.html" class="block py-2 text-white">vCard QR Code</a>
-            <a href="{{ROOT_PATH}}pages/qr-code-with-logo.html" class="block py-2 text-white">QR Code with Logo</a>
-            <a href="{{ROOT_PATH}}pages/scan-qr.html" class="block py-2 text-white">Scan QR Code</a>
-            <p class="text-blue-300 text-xs uppercase tracking-wide pt-3 pb-1">Calculators</p>
-            <a href="{{ROOT_PATH}}calculators/" class="block py-2 text-white">All Calculators</a>
-            <a href="{{ROOT_PATH}}calculators/scientific-calculator.html" class="block py-2 text-white">Scientific Calculator</a>
-            <a href="{{ROOT_PATH}}calculators/percentage-calculator.html" class="block py-2 text-white">Percentage Calculator</a>
-            <p class="text-blue-300 text-xs uppercase tracking-wide pt-3 pb-1">Image</p>
-            <a href="{{ROOT_PATH}}pages/compress-jpg.html" class="block py-2 text-white">Compress JPG</a>
-            <a href="{{ROOT_PATH}}pages/compress-png.html" class="block py-2 text-white">Compress PNG</a>
-            <a href="{{ROOT_PATH}}pages/convert-to-webp.html" class="block py-2 text-white">Convert to WebP</a>
-            <a href="{{ROOT_PATH}}pages/webp-to-png.html" class="block py-2 text-white">WebP to PNG</a>
-            <a href="{{ROOT_PATH}}pages/webp-to-jpg.html" class="block py-2 text-white">WebP to JPG</a>
-            <a href="{{ROOT_PATH}}pages/png-to-jpg.html" class="block py-2 text-white">PNG to JPG</a>
-            <a href="{{ROOT_PATH}}pages/jpg-to-png.html" class="block py-2 text-white">JPG to PNG</a>
-            <p class="text-blue-300 text-xs uppercase tracking-wide pt-3 pb-1">More</p>
-            <a href="{{ROOT_PATH}}pages/what-is-my-ip.html" class="block py-2 text-white">What Is My IP</a>
-            <a href="{{ROOT_PATH}}pages/word-counter.html" class="block py-2 text-white">Word Counter</a>
-            <a href="{{ROOT_PATH}}pages/youtube-thumbnail-downloader.html" class="block py-2 text-white">YT Thumbnail</a>
-            <p class="text-blue-300 text-xs uppercase tracking-wide pt-3 pb-1">PDF</p>
-            <a href="{{ROOT_PATH}}pages/merge-pdf.html" class="block py-2 text-white">Merge PDF</a>
-            <a href="{{ROOT_PATH}}pages/split-pdf.html" class="block py-2 text-white">Split PDF</a>
-            <a href="{{ROOT_PATH}}pages/rotate-pdf.html" class="block py-2 text-white">Rotate PDF</a>
-            <a href="{{ROOT_PATH}}pages/delete-pdf-pages.html" class="block py-2 text-white">Delete PDF Pages</a>
-            <a href="{{ROOT_PATH}}pages/extract-pdf-pages.html" class="block py-2 text-white">Extract PDF Pages</a>
-            <a href="{{ROOT_PATH}}pages/organize-pdf.html" class="block py-2 text-white">Organize PDF</a>
-            <p class="text-blue-300 text-xs uppercase tracking-wide pt-3 pb-1">Device Test</p>
-            <a href="{{ROOT_PATH}}pages/test-tools/index.html" class="block py-2 text-white">All Device Tests</a>
-            <a href="{{ROOT_PATH}}pages/test-keyboard/index.html" class="block py-2 text-white">Keyboard Test</a>
-            <a href="{{ROOT_PATH}}pages/test-tools/microphone-test.html" class="block py-2 text-white">Microphone Test</a>
-            <a href="{{ROOT_PATH}}pages/test-tools/webcam-test.html" class="block py-2 text-white">Webcam Test</a>
-            <a href="{{ROOT_PATH}}pages/test-tools/speaker-test.html" class="block py-2 text-white">Speaker Test</a>
-            <a href="{{ROOT_PATH}}pages/test-tools/mouse-test.html" class="block py-2 text-white">Mouse Test</a>
-            <a href="{{ROOT_PATH}}pages/test-tools/dead-pixel-test.html" class="block py-2 text-white">Dead Pixel Test</a>
-            <a href="{{ROOT_PATH}}pages/test-tools/controller-tester.html" class="block py-2 text-white">Controller Test</a>
-            <p class="text-blue-300 text-xs uppercase tracking-wide pt-3 pb-1">Guides</p>
-            <a href="{{ROOT_PATH}}blog/" class="block py-2 text-white">All Guides</a>
-            <a href="{{ROOT_PATH}}blog/how-to-create-wifi-qr-code.html" class="block py-2 text-white">WiFi QR Code</a>
-            <a href="{{ROOT_PATH}}blog/static-vs-dynamic-qr-codes.html" class="block py-2 text-white">Static vs Dynamic QR</a>
-            <a href="{{ROOT_PATH}}blog/merge-pdf-without-signup.html" class="block py-2 text-white">Merge PDF Guide</a>
-        </div>
-    </nav>
+<header class="sh">
+    <div class="sh-bar">
+        <a class="sh-logo" href="{{HOME_HREF}}">
+            <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="10" height="10" rx="2"/><rect x="18" y="4" width="10" height="10" rx="2"/><rect x="4" y="18" width="10" height="10" rx="2"/><rect x="18" y="18" width="4" height="4"/><rect x="24" y="18" width="4" height="4"/><rect x="18" y="24" width="4" height="4"/><rect x="24" y="24" width="4" height="4"/></svg>
+            <span>Creator QR Code</span>
+        </a>
+        <button type="button" class="sh-icon" data-theme-toggle aria-label="Use dark mode">
+            <svg class="sh-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+            <svg class="sh-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button type="button" class="sh-icon sh-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="sh-nav">
+            <svg class="sh-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="sh-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <nav class="sh-nav" id="sh-nav" aria-label="Main">
+            <div class="sh-quick"><a href="{{HOME_HREF}}">Create QR code</a><a href="{{ROOT_PATH}}pages/scan-qr.html">Scan QR code</a></div>
+            <ul class="sh-list">
+            <li class="sh-group">
+                <button type="button" aria-expanded="false" aria-controls="sh-panel-1">QR Codes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="sh-panel" id="sh-panel-1"><ul>
+                    <li class="sh-all"><a href="{{HOME_HREF}}">QR code generator</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/wifi-qr-code-generator.html">WiFi QR code</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/vcard-qr-code-generator.html">vCard QR code</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/qr-code-with-logo.html">QR code with logo</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/scan-qr.html">Scan a QR code</a></li>
+                </ul></div>
+            </li>
+            <li class="sh-group">
+                <button type="button" aria-expanded="false" aria-controls="sh-panel-2">Image <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="sh-panel" id="sh-panel-2"><ul>
+                    <li class="sh-all"><a href="{{ROOT_PATH}}pages/image-tools.html">All image tools</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/compress-jpg.html">Compress JPG</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/compress-png.html">Compress PNG</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/image-resizer.html">Resize image</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/image-cropper.html">Crop image</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/convert-to-webp.html">Convert to WebP</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/webp-to-jpg.html">WebP to JPG</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/webp-to-png.html">WebP to PNG</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/png-to-jpg.html">PNG to JPG</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/jpg-to-png.html">JPG to PNG</a></li>
+                </ul></div>
+            </li>
+            <li class="sh-group">
+                <button type="button" aria-expanded="false" aria-controls="sh-panel-3">PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="sh-panel" id="sh-panel-3"><ul>
+                    <li class="sh-all"><a href="{{ROOT_PATH}}pages/pdf-tools.html">All PDF tools</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/merge-pdf.html">Merge PDF</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/split-pdf.html">Split PDF</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/organize-pdf.html">Organize PDF</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/rotate-pdf.html">Rotate PDF</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/delete-pdf-pages.html">Delete PDF pages</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/extract-pdf-pages.html">Extract PDF pages</a></li>
+                </ul></div>
+            </li>
+            <li class="sh-group">
+                <button type="button" aria-expanded="false" aria-controls="sh-panel-4">YouTube <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="sh-panel" id="sh-panel-4"><ul>
+                    <li class="sh-all"><a href="{{ROOT_PATH}}pages/youtube-tools.html">All YouTube tools</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/youtube-thumbnail-downloader.html">Thumbnail downloader</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/youtube-title-checker.html">Title length checker</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/youtube-tag-generator.html">Tag generator</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/youtube-hashtag-generator.html">Hashtag generator</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/youtube-channel-id.html">Channel ID finder</a></li>
+                </ul></div>
+            </li>
+            <li class="sh-group">
+                <button type="button" aria-expanded="false" aria-controls="sh-panel-5">Text &amp; Web <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="sh-panel" id="sh-panel-5"><ul>
+                    <li class="sh-all"><a href="{{ROOT_PATH}}pages/web-text-tools.html">All text and web tools</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/word-counter.html">Word counter</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/what-is-my-ip.html">What is my IP</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/json-to-csv.html">JSON to CSV</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/meta-tag-generator.html">Meta tag generator</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/domain-age-checker.html">Domain age checker</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/uuid-generator.html">UUID generator</a></li>
+                </ul></div>
+            </li>
+            <li class="sh-group">
+                <button type="button" aria-expanded="false" aria-controls="sh-panel-6">Calculators <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="sh-panel" id="sh-panel-6"><ul>
+                    <li class="sh-all"><a href="{{ROOT_PATH}}calculators/">All calculators</a></li>
+                    <li><a href="{{ROOT_PATH}}calculators/scientific-calculator.html">Scientific</a></li>
+                    <li><a href="{{ROOT_PATH}}calculators/percentage-calculator.html">Percentage</a></li>
+                    <li><a href="{{ROOT_PATH}}calculators/mortgage-calculator.html">Mortgage</a></li>
+                    <li><a href="{{ROOT_PATH}}calculators/loan-calculator.html">Loan</a></li>
+                    <li><a href="{{ROOT_PATH}}calculators/bmi-calculator.html">BMI</a></li>
+                    <li><a href="{{ROOT_PATH}}calculators/age-calculator.html">Age</a></li>
+                </ul></div>
+            </li>
+            <li class="sh-group">
+                <button type="button" aria-expanded="false" aria-controls="sh-panel-7">Device Tests <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="sh-panel" id="sh-panel-7"><ul>
+                    <li class="sh-all"><a href="{{ROOT_PATH}}pages/test-tools/">All device tests</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/test-keyboard/">Keyboard test</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/test-tools/microphone-test.html">Microphone test</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/test-tools/webcam-test.html">Webcam test</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/test-tools/speaker-test.html">Speaker test</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/test-tools/mouse-test.html">Mouse test</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/test-tools/dead-pixel-test.html">Dead pixel test</a></li>
+                    <li><a href="{{ROOT_PATH}}pages/test-tools/controller-tester.html">Controller test</a></li>
+                </ul></div>
+            </li>
+            <li class="sh-group">
+                <button type="button" aria-expanded="false" aria-controls="sh-panel-8">Guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="sh-panel" id="sh-panel-8"><ul>
+                    <li class="sh-all"><a href="{{ROOT_PATH}}blog/">All guides</a></li>
+                    <li><a href="{{ROOT_PATH}}blog/how-to-create-wifi-qr-code.html">Create a WiFi QR code</a></li>
+                    <li><a href="{{ROOT_PATH}}blog/static-vs-dynamic-qr-codes.html">Static vs dynamic QR codes</a></li>
+                    <li><a href="{{ROOT_PATH}}blog/png-vs-jpg-vs-webp.html">PNG vs JPG vs WebP</a></li>
+                    <li><a href="{{ROOT_PATH}}blog/merge-pdf-without-signup.html">Merge PDF files</a></li>
+                </ul></div>
+            </li>
+            </ul>
+            <button type="button" class="sh-install" data-install-app hidden>Install app</button>
+        </nav>
+    </div>
+</header>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'make-qr-v9';
+const CACHE_NAME = 'make-qr-v10';
 const CORE_ASSETS = [
     '/',
     '/index.html',
@@ -7,7 +7,9 @@ const CORE_ASSETS = [
     '/manifest.webmanifest',
     '/assets/css/tailwind.min.css',
     '/assets/css/style.css',
+    '/assets/css/site-header.css',
     '/assets/js/template-loader.js',
+    '/assets/js/header-loader.js',
     '/assets/js/navigation.js',
     '/assets/js/site-app.js',
     '/assets/js/qr-generator.js',

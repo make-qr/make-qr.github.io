@@ -165,6 +165,7 @@ A: JPG, PNG and WebP keep their format. For other types, convert the image first
 Q: Can I make a small photo larger?
 A: Yes, but it will look soft because no new detail is created.
 R: image-enlarger image-cropper compress-jpg
+G: /blog/compress-jpg-without-ruining-quality.html|Compress JPG without ruining quality
 
 @image-enlarger
 T: Enlarge Image 2×, 3× or 4×
@@ -195,6 +196,7 @@ A: Only if your browser can display HEIC. Safari can on recent Apple devices, wh
 Q: Can I convert several files at once?
 A: Not on this page. The JPG to PNG, PNG to JPG and WebP to JPG pages accept several files.
 R: jpg-to-png png-to-jpg convert-to-webp
+G: /blog/png-vs-jpg-vs-webp.html|PNG vs JPG vs WebP: which format should you use?
 
 @jpg-converter
 T: Convert Any Image to JPG
@@ -210,6 +212,7 @@ A: No. They are the same format. The shorter name comes from old systems that al
 Q: Can I set the quality?
 A: The PNG to JPG and WebP to JPG pages have a quality slider. Compress JPG has one too.
 R: png-to-jpg webp-to-jpg compress-jpg
+G: /blog/png-vs-jpg-vs-webp.html|PNG vs JPG vs WebP: which format should you use?
 
 @jpg-to-png
 T: JPG to PNG Converter
@@ -225,6 +228,7 @@ A: No. PNG supports transparency, but the white in a JPG is real color. You need
 Q: Do the dimensions change?
 A: No. Width and height stay the same.
 R: png-to-jpg compress-png image-resizer
+G: /blog/png-vs-jpg-vs-webp.html|PNG vs JPG vs WebP: which format should you use?
 
 @png-to-jpg
 T: PNG to JPG Converter
@@ -240,6 +244,8 @@ A: They become white, because JPG cannot store transparency.
 Q: Can I convert back later?
 A: Yes, but the detail removed by JPG does not return. Keep the original PNG.
 R: jpg-to-png compress-jpg webp-to-jpg
+G: /blog/png-vs-jpg-vs-webp.html|PNG vs JPG vs WebP: which format should you use?
+G: /blog/compress-jpg-without-ruining-quality.html|Compress JPG without ruining quality
 
 @webp-to-jpg
 T: WebP to JPG Converter
@@ -255,6 +261,8 @@ A: No. Renaming does not change the data inside, and strict programs will still 
 Q: Does it work with animated WebP?
 A: You get a single still image. JPG cannot store animation.
 R: webp-to-png png-to-jpg convert-to-webp
+G: /blog/png-vs-jpg-vs-webp.html|PNG vs JPG vs WebP: which format should you use?
+G: /blog/convert-images-to-webp.html|Convert images to WebP for faster websites
 
 @jpg-to-bmp
 T: JPG to BMP Converter
@@ -390,6 +398,8 @@ A: The photo is redrawn and saved again, which drops camera metadata such as GPS
 Q: Can I compress the same file twice?
 A: You can, but each pass loses more detail. Always start from the original.
 R: image-resizer compress-png convert-to-webp
+G: /blog/compress-jpg-without-ruining-quality.html|Compress JPG without ruining quality
+G: /blog/png-vs-jpg-vs-webp.html|PNG vs JPG vs WebP: which format should you use?
 
 @compress-png
 T: Compress PNG Online
@@ -405,6 +415,8 @@ A: Yes. Clear areas stay clear.
 Q: Is there any loss of quality?
 A: No visible loss. The dimensions and pixels are kept.
 R: convert-to-webp png-to-jpg image-resizer
+G: /blog/png-vs-jpg-vs-webp.html|PNG vs JPG vs WebP: which format should you use?
+G: /blog/convert-images-to-webp.html|Convert images to WebP for faster websites
 
 @lorem-ipsum-generator
 T: Lorem Ipsum Generator

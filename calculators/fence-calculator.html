@@ -11,7 +11,7 @@
    Fence Calculator - Calculate Fencing Materials &amp; Costs | Creator QR Code
   </title>
   <meta content="Calculate fence materials including posts, panels, gates, and hardware. Estimate costs for wood, vinyl, chain link, and aluminum fencing." name="description"/>
-  <link href="assets/css/styles.css" rel="stylesheet"/>
+  <link href="assets/css/styles.css?v=20261224-6" rel="stylesheet"/>
   <meta name="theme-color" content="#4f46e5">
   <link rel="apple-touch-icon" href="assets/icons/icon-192x192.png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
@@ -110,7 +110,7 @@
 
         .types-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
             gap: 1.5rem;
         }
 
@@ -139,10 +139,12 @@
   </script>
    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 
-  <link href="assets/css/page.css" rel="stylesheet"/>
+  <link href="assets/css/page.css?v=20261224-6" rel="stylesheet"/>
 
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="assets/css/make-qr-integration.css?v=20260719-1">
+<link rel="stylesheet" href="assets/css/make-qr-integration.css?v=20261224-6">
+    <link href="../assets/css/site-header.css?v=20261224-3" rel="stylesheet">
+    <script src="../assets/js/header-loader.js?v=20261224-3"></script>
 <script src="assets/js/make-qr-integration.js?v=20260719-2" defer></script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-257SVV94KB"></script>
@@ -155,40 +157,13 @@
     </script>
 </head>
  <body class="page-calculator page-calculator--construction">
-<div class="makeqr-calculator-bar" role="navigation" aria-label="Make QR calculator navigation">
-  <a class="makeqr-calculator-brand" href="/">Make QR</a>
-  <a href="/calculators/">All calculators</a>
-  <span>Free · Local calculation · No signup</span>
-  <button type="button" data-calculator-theme aria-label="Use dark mode">☾</button>
-</div>
-  <header class="header">
-        <div class="container">
-            <a class="logo" href="index.html">
-                <span class="logo-icon"><i class="fas fa-calculator"></i></span>
-                <span>Make QR <span class="logo-domain">Calculators</span></span>
-            </a>
-            <nav class="nav-menu" id="mainNavigation">
-                <a class="nav-link" href="index.html">Home</a>
-                <a class="nav-link" href="index.html#financial">Financial</a>
-                <a class="nav-link" href="index.html#health">Health</a>
-                <a class="nav-link" href="index.html#math">Math</a>
-                <a class="nav-link" href="index.html#time">Time</a>
-                <a class="nav-link active" href="index.html#construction">Construction</a>
-                <a class="nav-link" href="index.html#utilities">Utilities</a>
-            </nav>
-            <div class="header-actions">
-                <a href="sitemap.html" class="btn-browse"><i class="fas fa-th-large"></i> <span>Browse all</span></a>
-                <button class="mobile-menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mainNavigation"><i class="fas fa-bars"></i></button>
-            </div>
-        </div>
-    </header>
   <main class="main">
    <section class="page-hero">
         <div class="container">
             <nav class="breadcrumb" aria-label="Breadcrumb">
-                <a href="index.html">Home</a>
+                <a href="./">Home</a>
                 <span class="sep">/</span>
-                <a href="index.html#construction">Construction</a>
+                <a href="./#construction">Construction</a>
                 <span class="sep">/</span>
                 <span class="current">Fence Calculator</span>
             </nav>
@@ -407,7 +382,7 @@
         <div class="container">
             <div class="footer-brand">
                 <div>
-                    <a class="logo" href="index.html">
+                    <a class="logo" href="./">
                         <span class="logo-icon"><i class="fas fa-calculator"></i></span>
                         <span>Make QR <span class="logo-domain">Calculators</span></span>
                     </a>
@@ -415,7 +390,7 @@
                 </div>
                 <div class="footer-quick">
                     <a href="sitemap.html">All Calculators</a>
-                    <a href="index.html">Home</a>
+                    <a href="./">Home</a>
                     <a href="/">Make QR Home</a>
                 </div>
             </div>

@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = ROOT / "pages"
 BASE = "https://creatorqrcode.com/"
 BRAND = "Creator QR Code"
-CSS_VERSION = "20261224-1"
+CSS_VERSION = "20261224-3"
 OG_IMAGE = BASE + "assets/images/og-creator-qr-code.png"
 HEAD_RE = re.compile(r"\n?[ \t]*<!-- seo:head -->.*?<!-- /seo:head -->", re.S)
 BODY_RE = re.compile(r"\n?[ \t]*<!-- seo:guide -->.*?<!-- /seo:guide -->", re.S)
@@ -156,6 +156,8 @@ def main():
     for slug, text in done.items():
         write(PAGES / f"{slug}.html", text)
     print(f"{len(done)} pages updated")
+    import build_tool_hubs
+    build_tool_hubs.main()
 
 
 if __name__ == "__main__":

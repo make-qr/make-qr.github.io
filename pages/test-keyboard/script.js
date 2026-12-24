@@ -50,7 +50,8 @@ class KeyboardTester {
         
         // Show welcome message
         setTimeout(() => {
-            this.showNotification('welcome', 'welcomeMsg');
+            const text = LANGUAGES[languageManager ? languageManager.currentLanguage : 'en'].translations;
+            this.showNotification(text.welcome, text.welcomeMsg);
         }, 500);
     }
 
@@ -737,7 +738,7 @@ class LanguageManager {
         });
         
         // Update document title
-        if (translations.title) {
+        if (translations.title && this.currentLanguage !== 'en') {
             document.title = translations.title;
         }
         

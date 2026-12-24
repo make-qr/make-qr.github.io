@@ -108,11 +108,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const headContent = document.head.innerHTML;
 
     Promise.all([
-        fetch(ROOT_PATH + 'assets/shared/header.html?v=20261224-1').then(r => {
+        fetch(ROOT_PATH + 'assets/shared/header.html?v=20261224-3').then(r => {
             if (!r.ok) throw new Error('Failed to fetch header');
             return r.text();
         }),
-        fetch(ROOT_PATH + 'assets/shared/footer.html?v=20261224-1').then(r => {
+        fetch(ROOT_PATH + 'assets/shared/footer.html?v=20261224-3').then(r => {
             if (!r.ok) throw new Error('Failed to fetch footer');
             return r.text();
         })
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const headerContainer = document.createElement('div');
         headerContainer.innerHTML = headerHtml;
-        const navElement = headerContainer.querySelector('nav');
+        const navElement = headerContainer.querySelector('.sh');
         if (navElement) {
             document.body.insertBefore(navElement, document.body.firstChild);
         }
@@ -175,7 +175,7 @@ function getCustomScripts() {
 function loadNavigationScript() {
     if (document.querySelector('script[data-nav-script]')) return;
     const script = document.createElement('script');
-    script.src = ROOT_PATH + 'assets/js/navigation.js?v=20260719-2';
+    script.src = ROOT_PATH + 'assets/js/navigation.js?v=20261224-3';
     script.setAttribute('data-nav-script', 'true');
     script.onload = function () {
         if (typeof initNavigation === 'function') initNavigation();
@@ -186,7 +186,7 @@ function loadNavigationScript() {
 function loadSiteAppScript() {
     if (document.querySelector('script[data-site-app]')) return;
     const script = document.createElement('script');
-    script.src = ROOT_PATH + 'assets/js/site-app.js?v=20260719-1';
+    script.src = ROOT_PATH + 'assets/js/site-app.js?v=20261224-3';
     script.setAttribute('data-site-app', 'true');
     document.body.appendChild(script);
 }

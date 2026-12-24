@@ -195,3 +195,44 @@ html[data-theme="dark"] .makeqr-calculator-notice {
         margin-left: auto;
     }
 }
+
+/* Phones: keep every calculator inside the screen width */
+@media (max-width: 640px) {
+    .visual-diagram {
+        max-width: 100%;
+    }
+    .converter-input {
+        width: 100%;
+        min-width: 0;
+    }
+    :has(> .converter-input),
+    :has(> .tip-item) {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+    .stopwatch-display {
+        font-size: clamp(2.4rem, 13vw, 4rem) !important;
+    }
+    .stopwatch-display .milliseconds {
+        margin-left: 0;
+        font-size: 0.5em;
+    }
+    .checkbox-group {
+        flex-wrap: wrap;
+    }
+    :has(> .shape-card) {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    .shape-card,
+    .setting-group,
+    .length-control {
+        min-width: 0 !important;
+    }
+    :has(> .tab-button) {
+        flex-wrap: wrap !important;
+    }
+    main table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
