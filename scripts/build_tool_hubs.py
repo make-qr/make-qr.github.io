@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PAGES, BLOG = ROOT / "pages", ROOT / "blog"
 BASE = "https://creatorqrcode.com/"
-VERSION = "20261224-7"
+VERSION = "20261224-8"
 
 HUBS = {
     "pdf-tools": {
@@ -273,7 +273,7 @@ def hub_page(slug, hub, names, desc):
     <link rel="icon" href="../assets/images/app-icon.svg" type="image/svg+xml">
     <link href="../assets/css/tailwind.min.css" rel="stylesheet">
     <link href="../assets/css/style.css?v={VERSION}" rel="stylesheet">
-    <link href="../assets/css/site-header.css?v=20261224-7" rel="stylesheet">
+    <link href="../assets/css/site-header.css?v=20261224-8" rel="stylesheet">
     <script src="../assets/js/template-loader.js?v={VERSION}" defer></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-257SVV94KB"></script>
     <script>

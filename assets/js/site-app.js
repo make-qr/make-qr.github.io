@@ -215,6 +215,8 @@
     async function installApp() {
         const offer = window.installPromptEvent;
         if (!offer) {
+            // Safari never tells us about an install, so stop reminding once the steps were opened
+            if (isIos || isMacSafari) saveReminder({done: true});
             showHelp('Install Creator QR Code', installHelp());
             return;
         }
@@ -225,6 +227,84 @@
         } catch (error) {
             showHelp('Install Creator QR Code', installHelp());
         }
+    }
+
+    // Install reminder: on the first visit, then again on every third visit after that
+    const REMINDER_KEY = 'creator-qr-install-reminder';
+    const REMIND_EVERY = 3;
+    const VISIT_GAP = 30 * 60 * 1000;
+    const REMINDER_DELAY = 5000;
+
+    function readReminder() {
+        try {
+            return JSON.parse(localStorage.getItem(REMINDER_KEY)) || {};
+        } catch (error) {
+            return {};
+        }
+    }
+
+    function saveReminder(change) {
+        try {
+            localStorage.setItem(REMINDER_KEY, JSON.stringify({...readReminder(), ...change}));
+            return true;
+        } catch (error) {
+            return false;
+        }
+    }
+
+    function showReminder() {
+        const card = document.createElement('div');
+        card.className = 'sh-remind';
+        card.setAttribute('role', 'dialog');
+        card.setAttribute('aria-labelledby', 'sh-remind-title');
+        card.innerHTML = `
+            <img src="${rootPath}assets/images/app-icon-192.png" width="48" height="48" alt="">
+            <div class="sh-remind-text">
+                <strong id="sh-remind-title">Install Creator QR Code</strong>
+                <span>Open it from your ${isIos || isAndroid ? 'home screen' : 'desktop'}. Make QR codes even offline.</span>
+            </div>
+            <div class="sh-remind-actions">
+                <button type="button" data-later>Not now</button>
+                <button type="button" data-yes>Install</button>
+            </div>`;
+        const onKey = event => { if (event.key === 'Escape') close(); };
+        const close = () => {
+            card.remove();
+            document.removeEventListener('keydown', onKey);
+        };
+        card.querySelector('[data-later]').addEventListener('click', close);
+        card.querySelector('[data-yes]').addEventListener('click', () => {
+            close();
+            installApp();
+        });
+        document.addEventListener('keydown', onKey);
+        window.addEventListener('appinstalled', close);
+        document.body.append(card);
+    }
+
+    function startReminder() {
+        if (isStandalone() || isInApp) return;
+        const state = readReminder();
+        const now = Date.now();
+        // Pages opened within half an hour of each other are one visit
+        const visits = (state.visits || 0) + (now - (state.last || 0) > VISIT_GAP ? 1 : 0);
+        if (!saveReminder({visits, last: now})) return;
+        if (state.done || visits < (state.next || 1)) return;
+
+        const timer = setInterval(() => {
+            // Other browsers make an offer only when the app can be installed and is not installed yet
+            if (!window.installPromptEvent && !isIos && !isMacSafari) return;
+            const busy = document.hidden
+                || document.querySelector('html.sh-lock, dialog[open]')
+                || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
+            if (busy) return;
+            clearInterval(timer);
+            // Another tab may have shown it already
+            const latest = readReminder();
+            if (latest.done || visits < (latest.next || 1)) return;
+            saveReminder({next: visits + REMIND_EVERY});
+            showReminder();
+        }, REMINDER_DELAY);
     }
 
     function bindAppButtons() {
@@ -259,6 +339,7 @@
     bindThemeButtons();
     bindAppButtons();
     registerServiceWorker();
+    startReminder();
     document.addEventListener('templatesLoaded', () => {
         bindThemeButtons();
         bindAppButtons();

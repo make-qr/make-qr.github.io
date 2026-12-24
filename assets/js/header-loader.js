@@ -7,7 +7,7 @@ window.addEventListener('beforeinstallprompt', event => {
 });
 
 document.addEventListener('DOMContentLoaded', function () {
-    fetch(ROOT_PATH + 'assets/shared/header.html?v=20261224-7')
+    fetch(ROOT_PATH + 'assets/shared/header.html?v=20261224-8')
         .then(r => {
             if (!r.ok) throw new Error('Failed to fetch header');
             return r.text();
@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', function () {
             document.body.insertBefore(box.querySelector('.sh'), document.body.firstChild);
             ['navigation.js', 'site-app.js'].forEach(name => {
                 const script = document.createElement('script');
-                script.src = ROOT_PATH + 'assets/js/' + name + '?v=20261224-7';
+                script.src = ROOT_PATH + 'assets/js/' + name + '?v=20261224-8';
                 document.body.appendChild(script);
             });
         })

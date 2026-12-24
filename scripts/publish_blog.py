@@ -23,7 +23,7 @@ SITEMAP = ROOT / "sitemap.xml"
 POSTS_JSON = BLOG / "posts.json"
 TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 SITE = "https://make-qr.github.io"
-CACHE = "20261224-7"
+CACHE = "20261224-8"
 
 ICON = (
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
@@ -608,7 +608,7 @@ def render_post(post: dict, published: bool) -> str:
     <link rel="icon" href="{ICON}">
     <link href="../assets/css/tailwind.min.css" rel="stylesheet">
     <link href="../assets/css/style.css?v={CACHE}" rel="stylesheet">
-    <link href="../assets/css/site-header.css?v=20261224-7" rel="stylesheet">
+    <link href="../assets/css/site-header.css?v=20261224-8" rel="stylesheet">
     <script src="../assets/js/template-loader.js?v={CACHE}" defer></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-257SVV94KB"></script>
     <script>
@@ -755,7 +755,7 @@ def render_index(posts: list[dict]) -> str:
     <link rel="icon" href="{ICON}">
     <link href="../assets/css/tailwind.min.css" rel="stylesheet">
     <link href="../assets/css/style.css?v={CACHE}" rel="stylesheet">
-    <link href="../assets/css/site-header.css?v=20261224-7" rel="stylesheet">
+    <link href="../assets/css/site-header.css?v=20261224-8" rel="stylesheet">
     <script src="../assets/js/template-loader.js?v={CACHE}" defer></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-257SVV94KB"></script>
     <script>
