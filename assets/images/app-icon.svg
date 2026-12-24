@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Make QR">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Creator QR Code">
   <rect width="512" height="512" rx="112" fill="#1e40af"/>
   <g fill="#fff">
     <path d="M80 80h144v144H80zm36 36v72h72v-72z"/>

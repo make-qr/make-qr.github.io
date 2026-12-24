@@ -65,6 +65,10 @@
         </button>
         <nav class="sh-nav" id="sh-nav" aria-label="Main">
             <div class="sh-quick"><a href="{{HOME_HREF}}">Create QR code</a><a href="{{ROOT_PATH}}pages/scan-qr.html">Scan QR code</a></div>
+            <div class="sh-app">
+                <button type="button" data-install-app title="Install app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Install app</span></button>
+                <button type="button" data-add-favorite title="Add to favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>Add to favorites</span></button>
+            </div>
             <ul class="sh-list">
             <li class="sh-group">
                 <button type="button" aria-expanded="false" aria-controls="sh-panel-1">QR Codes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -162,7 +166,6 @@
                 </ul></div>
             </li>
             </ul>
-            <button type="button" class="sh-install" data-install-app hidden>Install app</button>
         </nav>
     </div>
 </header>

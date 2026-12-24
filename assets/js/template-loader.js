@@ -3,6 +3,12 @@
  */
 let ROOT_PATH = '';
 
+// The browser may offer the install before site-app.js has loaded, so keep the offer
+window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    window.installPromptEvent = event;
+});
+
 (function applyInitialTheme() {
     try {
         const savedTheme = localStorage.getItem('make-qr-theme');
@@ -108,11 +114,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const headContent = document.head.innerHTML;
 
     Promise.all([
-        fetch(ROOT_PATH + 'assets/shared/header.html?v=20261224-3').then(r => {
+        fetch(ROOT_PATH + 'assets/shared/header.html?v=20261224-7').then(r => {
             if (!r.ok) throw new Error('Failed to fetch header');
             return r.text();
         }),
-        fetch(ROOT_PATH + 'assets/shared/footer.html?v=20261224-3').then(r => {
+        fetch(ROOT_PATH + 'assets/shared/footer.html?v=20261224-7').then(r => {
             if (!r.ok) throw new Error('Failed to fetch footer');
             return r.text();
         })
@@ -175,7 +181,7 @@ function getCustomScripts() {
 function loadNavigationScript() {
     if (document.querySelector('script[data-nav-script]')) return;
     const script = document.createElement('script');
-    script.src = ROOT_PATH + 'assets/js/navigation.js?v=20261224-3';
+    script.src = ROOT_PATH + 'assets/js/navigation.js?v=20261224-7';
     script.setAttribute('data-nav-script', 'true');
     script.onload = function () {
         if (typeof initNavigation === 'function') initNavigation();
@@ -186,7 +192,7 @@ function loadNavigationScript() {
 function loadSiteAppScript() {
     if (document.querySelector('script[data-site-app]')) return;
     const script = document.createElement('script');
-    script.src = ROOT_PATH + 'assets/js/site-app.js?v=20261224-3';
+    script.src = ROOT_PATH + 'assets/js/site-app.js?v=20261224-7';
     script.setAttribute('data-site-app', 'true');
     document.body.appendChild(script);
 }

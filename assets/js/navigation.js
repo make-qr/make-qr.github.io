@@ -7,7 +7,7 @@ function initSiteHeader() {
     const menuBtn = header.querySelector('.sh-menu-btn');
     const nav = header.querySelector('.sh-nav');
     const groups = Array.from(header.querySelectorAll('.sh-group'));
-    const wide = window.matchMedia('(min-width: 1024px)');
+    const wide = window.matchMedia('(min-width: 1140px)');
     const canHover = window.matchMedia('(hover: hover)');
 
     function setGroup(group, open) {

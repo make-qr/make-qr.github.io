@@ -1,5 +1,5 @@
 /* Shared site header. Used by every page, including the calculators, so it does
-   not depend on Tailwind or style.css. Mobile first; the wide layout starts at 1024px. */
+   not depend on Tailwind or style.css. Mobile first; the wide layout starts at 1140px. */
 :root { --sh-h: 56px; }
 html { scroll-padding-top: calc(var(--sh-h) + 12px); }
 html.sh-lock, html.sh-lock body { overflow: hidden; }
@@ -74,17 +74,47 @@ html[data-theme="dark"] .sh .sh-sun, .sh.is-open .sh-close { display: block; }
 .sh-panel a:active { background: #eff6ff; }
 .sh-panel .sh-all a { color: #1d4ed8; font-weight: 600; }
 .sh-panel a[aria-current] { background: #eff6ff; color: #1d4ed8; font-weight: 600; }
-.sh .sh-install {
-    display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 20px;
+.sh-app { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+.sh .sh-app button {
+    display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 10px;
     border: 1px solid #cbd5e1; border-radius: 10px; background: transparent; color: #0f172a; font-size: 15px; font-weight: 600;
 }
+.sh-app svg { width: 20px; height: 20px; color: #1d4ed8; }
+
+/* Steps for installing the app or adding a bookmark */
+.sh-dialog {
+    box-sizing: border-box; width: calc(100% - 32px); max-width: 400px; max-height: calc(100% - 32px); margin: auto; padding: 0;
+    border: 0; border-radius: 16px; background: #fff; color: #0f172a; box-shadow: 0 24px 64px rgba(15, 23, 42, 0.35);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.5; text-align: left;
+}
+.sh-dialog::backdrop { background: rgba(15, 23, 42, 0.6); }
+.sh-dialog-box { padding: 22px 20px 20px; }
+.sh-dialog h2 { margin: 0 0 12px; color: inherit; font-size: 20px; font-weight: 700; line-height: 1.3; text-align: left; }
+.sh-dialog ol { margin: 0; padding: 0 0 0 24px; list-style: decimal; }
+.sh-dialog li { margin: 0 0 10px; padding: 0 0 0 4px; }
+.sh-dialog p { margin: 0 0 14px; }
+.sh-dialog .sh-dialog-note { margin: 4px 0 0; color: #475569; font-size: 14px; }
+.sh-dialog-keys { text-align: center; }
+.sh-dialog kbd {
+    display: inline-block; min-width: 44px; padding: 8px 12px; border: 1px solid #cbd5e1; border-bottom-width: 3px; border-radius: 8px;
+    background: #f8fafc; color: #0f172a; font: 600 16px/1.2 system-ui, sans-serif; text-align: center;
+}
+.sh-dialog button {
+    display: block; width: 100%; min-height: 48px; margin: 18px 0 0; padding: 0; border: 0; border-radius: 10px;
+    background: #1d4ed8; color: #fff; font: 600 16px/1.2 system-ui, sans-serif; cursor: pointer;
+}
+.sh-dialog button:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
 
 html[data-theme="dark"] .sh, html[data-theme="dark"] body:not(:has(> .sh))::before { background: #0f1a30; }
 html[data-theme="dark"] .sh-bar { box-shadow: inset 0 -1px #1e3a5f; }
 html[data-theme="dark"] .sh-nav { background: #0b1322; color: #e2e8f0; }
 html[data-theme="dark"] .sh-group { border-color: #1e293b; }
-html[data-theme="dark"] .sh .sh-group > button, html[data-theme="dark"] .sh .sh-install { color: #e2e8f0; }
-html[data-theme="dark"] .sh .sh-install { border-color: #334155; }
+html[data-theme="dark"] .sh .sh-group > button, html[data-theme="dark"] .sh .sh-app button { color: #e2e8f0; }
+html[data-theme="dark"] .sh .sh-app button { border-color: #334155; }
+html[data-theme="dark"] .sh-app svg { color: #93c5fd; }
+html[data-theme="dark"] .sh-dialog { background: #101a2c; color: #e2e8f0; }
+html[data-theme="dark"] .sh-dialog .sh-dialog-note { color: #94a3b8; }
+html[data-theme="dark"] .sh-dialog kbd { border-color: #334155; background: #0b1322; color: #e2e8f0; }
 html[data-theme="dark"] .sh-panel a { color: #cbd5e1; }
 html[data-theme="dark"] .sh-panel .sh-all a { color: #93c5fd; }
 html[data-theme="dark"] .sh-panel a:active, html[data-theme="dark"] .sh-panel a[aria-current] { background: #172845; color: #93c5fd; }
@@ -92,15 +122,15 @@ html[data-theme="dark"] .sh-quick a { border-color: #3b82f6; color: #93c5fd; }
 html[data-theme="dark"] .sh-quick a:first-child { background: #1d4ed8; color: #fff; }
 
 /* Tablet: groups in two columns */
-@media (min-width: 640px) and (max-width: 1023.98px) {
+@media (min-width: 640px) and (max-width: 1139.98px) {
     .sh-bar { padding: 0 14px 0 24px; }
     .sh-nav { padding: 20px 24px 40px; }
-    .sh-quick { max-width: 26rem; }
+    .sh-quick, .sh-app { max-width: 26rem; }
     .sh-panel ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
 }
 
 /* Wide screens: one row with drop-down lists */
-@media (min-width: 1024px) {
+@media (min-width: 1140px) {
     :root { --sh-h: 60px; }
     .sh-bar { gap: 8px; padding: 0 16px; }
     .sh-menu-btn, .sh-quick { display: none; }
@@ -128,7 +158,11 @@ html[data-theme="dark"] .sh-quick a:first-child { background: #1d4ed8; color: #f
     .sh-group:nth-last-child(-n+3) .sh-panel { right: 0; left: auto; }
     .sh-panel a { min-height: 38px; padding: 6px 10px; font-size: 14.5px; white-space: nowrap; }
     .sh-panel a:hover { background: #eff6ff; color: #1d4ed8; }
-    .sh .sh-install { width: auto; min-height: 36px; margin: 0 0 0 8px; padding: 0 12px; border-color: rgba(255, 255, 255, 0.4); color: #fff; font-size: 14px; }
+    .sh-app { display: flex; order: 1; gap: 0; margin: 0 0 0 4px; }
+    .sh .sh-app button { width: 40px; min-height: 44px; padding: 0; border: 0; color: #fff; }
+    .sh .sh-app button:hover { background: rgba(255, 255, 255, 0.14); }
+    .sh-app svg, html[data-theme="dark"] .sh-app svg { color: #fff; }
+    .sh-app span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     html[data-theme="dark"] .sh-panel { border-color: #26364d; background: #101a2c; }
     html[data-theme="dark"] .sh-panel a:hover { background: #172845; color: #93c5fd; }
 }

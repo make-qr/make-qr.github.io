@@ -1134,6 +1134,15 @@
     line-height: 1.5;
 }
 
+/* Install and favorites buttons in the footer */
+.site-footer-app { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 1rem; }
+.site-footer-app button {
+    display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 0.875rem;
+    border: 1px solid currentColor; border-radius: 0.625rem; background: transparent;
+    color: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer;
+}
+.site-footer-app svg { width: 18px; height: 18px; flex: none; }
+
 /* Theme, install controls, and 404 page */
 [hidden] {
     display: none !important;

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'make-qr-v10';
+const CACHE_NAME = 'make-qr-v11';
 const CORE_ASSETS = [
     '/',
     '/index.html',
@@ -18,6 +18,8 @@ const CORE_ASSETS = [
     '/assets/images/app-icon.svg',
     '/assets/images/app-icon-192.png',
     '/assets/images/app-icon-512.png',
+    '/assets/images/app-icon-maskable-512.png',
+    '/apple-touch-icon.png',
     '/calculators/',
     '/calculators/assets/css/styles.css',
     '/calculators/assets/css/home.css',
@@ -28,10 +30,20 @@ const CORE_ASSETS = [
     '/calculators/assets/js/make-qr-integration.js'
 ];
 
+// Code from other sites that the QR generator needs to work offline
+const CDN_ASSETS = [
+    'https://cdn.jsdelivr.net/npm/qr-code-styling@1.9.2/lib/qr-code-styling.js',
+    'https://cdnjs.cloudflare.com/ajax/libs/jscolor/2.4.5/jscolor.min.js'
+];
+
 self.addEventListener('install', event => {
     event.waitUntil(
         caches.open(CACHE_NAME)
-            .then(cache => cache.addAll(CORE_ASSETS))
+            .then(async cache => {
+                await cache.addAll(CORE_ASSETS);
+                // A blocked outside file must not stop the rest from working
+                await Promise.allSettled(CDN_ASSETS.map(asset => cache.add(asset)));
+            })
             .then(() => self.skipWaiting())
     );
 });
@@ -51,6 +63,10 @@ self.addEventListener('fetch', event => {
     if (request.method !== 'GET') return;
 
     const url = new URL(request.url);
+    if (CDN_ASSETS.includes(url.href)) {
+        event.respondWith(caches.match(url.href).then(cached => cached || fetch(request)));
+        return;
+    }
     if (url.origin !== self.location.origin) return;
 
     if (request.mode === 'navigate') {
@@ -79,7 +95,12 @@ self.addEventListener('fetch', event => {
                 }
                 return response;
             });
-            return cached || network;
+            // Offline, an older copy of the same file is better than none
+            return cached || network.catch(async error => {
+                const older = await caches.match(request, {ignoreSearch: true});
+                if (older) return older;
+                throw error;
+            });
         })
     );
 });
