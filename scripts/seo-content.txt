@@ -1,0 +1,992 @@
+# Unique copy for the tool pages. Applied by scripts/apply_seo_content.py
+# @slug | T title | D meta description | S step | H heading | P paragraph | Q/A question and answer | R related slugs
+
+@base64-encode
+T: Base64 Encode Text Online
+D: Encode text to Base64 in your browser, including accents, emoji and other UTF-8 characters. See an example and when Base64 is the wrong choice.
+S: Type or paste the text into the first box.
+S: Press Encode. The Base64 string appears in the second box.
+S: Select the result and copy it into your code, header or config file.
+H: What Base64 encoding does
+P: Base64 rewrites data using 64 safe characters: A–Z, a–z, 0–9, + and /. The word Hello becomes SGVsbG8=. The equals sign at the end is padding that fills the last group of four characters. It is used for data URIs, email attachments, JSON fields and HTTP Basic authentication, where raw bytes could be damaged on the way.
+P: This tool converts your text to UTF-8 first, so é, 日本 and emoji survive a round trip through the decoder.
+Q: Is Base64 encryption?
+A: No. Anyone can decode it in a second, so never use it to hide a password or API key.
+Q: Why is the output longer than my text?
+A: Every 3 bytes become 4 characters, so the result is about 33% larger.
+R: base64-decode image-to-base64 md5-generator
+
+@base64-decode
+T: Base64 Decode to Text Online
+D: Decode a Base64 string to readable UTF-8 text in your browser. Learn how to fix invalid input, URL-safe Base64 and missing padding.
+S: Paste the Base64 string into the first box.
+S: Press Decode to see the original text.
+S: If you get an error, check the fixes below and try again.
+H: Fixing "invalid input"
+P: Paste only the encoded part. If the string starts with something like data:text/plain;base64, remove everything up to and including the comma. A second common cause is URL-safe Base64, used in JWTs and links, which swaps + for - and / for _. Change those characters back before decoding.
+P: The decoder expects UTF-8 text. A Base64 string that holds an image, PDF or ZIP file is not text and will fail here. Use the image decoder for pictures.
+Q: Can I decode a JWT with this?
+A: Yes, one part at a time. Split the token at the dots and decode the first or second part. This shows the content but does not verify the signature.
+Q: What does the = at the end mean?
+A: It is padding. One or two equals signs show how many bytes were missing from the last group.
+R: base64-encode base64-to-image json-to-csv
+
+@base64-to-image
+T: Base64 to Image Converter
+D: Paste a Base64 string or data URI, preview the picture and download it. Works in your browser with no upload.
+S: Paste a full data URI, or just the raw Base64 string.
+S: Press Decode to preview the picture.
+S: Press Download PNG to save it.
+H: Data URI or raw Base64?
+P: A data URI starts with its type, for example data:image/jpeg;base64, followed by the data. If you paste only the raw data, this tool assumes PNG. Browsers usually detect the real type and still show the preview.
+P: The download is always named decoded-image.png, and the bytes are not converted. If your data URI says image/jpeg, rename the file to .jpg after saving so other programs open it correctly.
+Q: Why is the preview broken?
+A: The string is probably cut short. Copy it again from the source and check that nothing is missing at the end, and that quotes from HTML or CSS were not copied with it.
+Q: Where do these strings come from?
+A: Mostly from CSS backgrounds, HTML img tags, email source and API responses that embed small images.
+R: image-to-base64 base64-decode image-converter
+
+@image-to-base64
+T: Image to Base64 Converter
+D: Turn an image into a Base64 data URI for HTML, CSS or JSON. Preview it and copy the code. The file stays on your device.
+S: Choose an image file.
+S: Check the preview and the data URI in the text box.
+S: Press Copy and paste it into your code.
+H: Where to paste the data URI
+P: The output already includes the type prefix, so it works directly in HTML as the src of an img tag, or in CSS inside url(). If an API asks for raw Base64, delete everything up to and including the first comma.
+P: Embedding makes sense for small icons, because it saves a request. The encoded text is about 33% larger than the file and cannot be cached separately, so photos are better kept as normal files.
+Q: Is there a size limit?
+A: The tool sets none, but very large images create text so long that the page and your editor may slow down.
+Q: Does it change image quality?
+A: No. The original bytes are encoded exactly as they are.
+R: base64-to-image compress-png convert-to-webp
+
+@csv-to-json
+T: CSV to JSON Converter
+D: Convert CSV to a JSON array of objects in your browser. Handles quoted commas and line breaks. Uses the first row as keys.
+S: Paste your CSV with column names in the first row.
+S: Press Convert.
+S: Copy the formatted JSON array.
+H: How rows become objects
+P: The first row supplies the keys. With the header name,age and a row Ada,36 you get an object with name set to "Ada" and age set to "36". Fields in double quotes may contain commas and line breaks, and two double quotes in a row become one.
+P: Every value stays text, including numbers and true or false. This protects postcodes and phone numbers that start with zero. Convert the numeric fields in your own code if you need them as numbers.
+Q: My file uses semicolons. Will it work?
+A: Not directly. The converter splits on commas only. Export the sheet again as comma-separated CSV first.
+Q: What happens when a row is too short?
+A: The missing columns are added as empty strings, so every object has the same keys.
+R: json-to-csv base64-encode word-counter
+
+@json-to-csv
+T: JSON to CSV Converter
+D: Convert a JSON array of objects to CSV for Excel or Google Sheets. Columns are collected from every object. Runs in your browser.
+S: Paste a JSON array of objects, or one object.
+S: Press Convert to build the header and rows.
+S: Copy the CSV and save it as a .csv file or paste it into a sheet.
+H: How columns are chosen
+P: The header combines the keys of all objects in the order they first appear. If one record has an email and another does not, the column is still created and the empty cell is left blank. Values with commas, quotes or line breaks are quoted for you.
+P: Flatten nested data first. An object inside a field cannot fit in one cell and shows up as [object Object], while a simple array is joined with commas.
+Q: Why do I get a JSON error?
+A: JSON needs double quotes around keys and text, and no comma after the last item. JavaScript-style objects with bare keys are not valid JSON.
+Q: Why are accents broken in Excel?
+A: Excel may guess the wrong encoding when you double-click the file. Use Data → From Text/CSV and choose UTF-8.
+R: csv-to-json base64-decode text-to-hashtags
+
+@domain-age-checker
+T: Domain Age Checker
+D: Check when a domain was registered, how old it is and which registrar holds it, using public registration records.
+S: Enter a domain such as example.com. A full link also works.
+S: Press Check age.
+S: Read the creation date, the age in years and the registrar.
+H: What domain age tells you
+P: The creation date shows when the current registration began. It helps when you are buying a domain, checking an unfamiliar shop, or looking into a suspicious message. A store that claims twenty years of business on a domain registered last month deserves a closer look.
+P: The age is not a history of the website. A domain can expire and be registered again by someone else, which resets the date, and an old domain may have sat unused for years.
+Q: Why was no creation date found?
+A: Some country domains do not publish it, and new records can take time to appear. Check the registry for that ending directly.
+Q: Is my search private?
+A: The domain you enter is sent to a public WHOIS service (who-dat) to look up the record.
+R: what-is-my-ip meta-tag-generator robots-txt-generator
+
+@flip-image
+T: Flip Image Horizontally Online
+D: Mirror a photo left to right in your browser and download it as PNG. Useful for selfies, transfers and design layouts.
+S: Choose an image.
+S: Press Flip horizontal and check the preview.
+S: Press Download to save the mirrored PNG.
+H: When to mirror a picture
+P: Front cameras often save selfies the opposite way round from what you saw on screen, and flipping corrects that. Iron-on transfers and stamps must also be mirrored before printing so that text reads correctly on the finished item.
+P: Look for text, logos, watches and shirt buttons before you share a flipped photo. They give the change away.
+Q: Can I flip upside down?
+A: This page only mirrors left to right. To turn a picture upside down as a mirror image, flip it here and then rotate the result by 180°.
+Q: Does flipping reduce quality?
+A: No detail is lost, because pixels are only moved and the result is saved as PNG. A flipped JPG may therefore become a larger file.
+R: rotate-image image-cropper png-to-jpg
+
+@rotate-image
+T: Rotate Image Online by 90° or 180°
+D: Rotate a sideways or upside-down photo by 90, 180 or 270 degrees in your browser. Download the result as PNG with no upload.
+S: Choose the photo.
+S: Pick 90°, 180° or 270°. Rotation is clockwise.
+S: Press Rotate, check the preview and download the PNG.
+H: Why photos turn sideways
+P: Phones often store every photo in the same direction and add a hidden orientation note. Programs that ignore the note show the photo sideways. Rotating it here saves the pixels in the right direction, so the picture looks the same everywhere.
+P: Use 270° for a quarter turn to the left. Width and height are swapped for quarter turns, so nothing is cropped.
+Q: Why is my file bigger afterwards?
+A: The result is saved as PNG, which keeps every pixel. For a photo you plan to email, convert the result to JPG.
+Q: Can I straighten a slightly tilted photo?
+A: Not with this tool. It only makes quarter and half turns.
+R: flip-image png-to-jpg rotate-pdf
+
+@image-cropper
+T: Crop Image Online
+D: Crop a photo by dragging a box around the part you want. Exports at the original resolution as PNG, without uploading the file.
+S: Choose an image. It appears on the canvas.
+S: Drag with your mouse or finger to mark the area to keep.
+S: Press Crop selection, then download the PNG.
+H: Cropping without losing resolution
+P: Large images are shown at a reduced width of 700 pixels so they fit the page, but the crop is taken from the original file. If you select half the width of a 4000-pixel photo, you get about 2000 pixels, not 350.
+P: To change the selection, drag a new box. The darker area outside the box is what will be removed.
+Q: Does it work on a phone?
+A: Yes. Drag one finger across the image to draw the box. To scroll the page, swipe outside the image.
+Q: Can I crop to an exact size?
+A: Crop roughly here first, then set the exact width and height with the image resizer.
+R: image-resizer rotate-image compress-jpg
+
+@image-resizer
+T: Resize Image by Pixels
+D: Resize a JPG, PNG or WebP image to an exact width and height. Keep the aspect ratio and download the result from your browser.
+S: Choose an image. Its current width and height are filled in.
+S: Enter a new width. With Keep aspect ratio on, the height follows.
+S: Press Resize and download the file.
+H: Choosing a size
+P: For a web page, twice the displayed width is enough: an image shown at 600 pixels looks sharp on high-density screens at 1200. A typical social preview image is 1200 × 630. For print, multiply inches by 300, so a 4 × 6 inch photo needs 1200 × 1800 pixels.
+P: The aspect ratio is locked when you edit the width. If you edit only the height, the width does not change and the picture can look stretched.
+Q: Which format do I get back?
+A: JPG, PNG and WebP keep their format. For other types, convert the image first.
+Q: Can I make a small photo larger?
+A: Yes, but it will look soft because no new detail is created.
+R: image-enlarger image-cropper compress-jpg
+
+@image-enlarger
+T: Enlarge Image 2×, 3× or 4×
+D: Enlarge a picture to 2, 3 or 4 times its size with smooth browser scaling. Learn what upscaling can and cannot fix.
+S: Choose the image.
+S: Select 2×, 3× or 4×.
+S: Press Enlarge and download the PNG.
+H: What to expect from upscaling
+P: The browser fills in new pixels by blending neighbouring ones. Edges stay smooth instead of blocky, but lost detail does not return. A blurred face or unreadable number plate will be larger, not clearer. This is ordinary scaling, not AI enhancement.
+P: It works best for icons, screenshots and simple graphics that a site rejects for being too small. A 400 × 300 image becomes 1600 × 1200 at 4×, which is sixteen times as many pixels.
+Q: Why did a large image fail?
+A: Browsers limit the size of an image they can draw, and phones have lower limits. Try 2× or start with a smaller file.
+Q: Should I enlarge a logo here?
+A: Use the original SVG or design file if you have one. Vector files scale to any size without blur.
+R: image-resizer image-cropper compress-png
+
+@image-converter
+T: Image Converter: PNG, JPG, WebP, ICO
+D: Convert an image to PNG, JPG, WebP, BMP, GIF or ICO in your browser. Compare the formats and choose the right one.
+S: Choose an image your browser can open.
+S: Pick the output format.
+S: Press Convert, check the preview and download.
+H: Which format should you choose?
+P: Choose JPG for photos and email, PNG for screenshots, logos and transparency, and WebP for faster web pages. BMP is for older Windows software. GIF is limited to 256 colors here and makes a still picture. ICO is for icons.
+P: JPG has no transparency, so clear areas become white. In BMP and GIF files made here, clear areas become black. Add a background first if that matters.
+Q: Can I convert HEIC photos from an iPhone?
+A: Only if your browser can display HEIC. Safari can on recent Apple devices, while most other browsers cannot.
+Q: Can I convert several files at once?
+A: Not on this page. The JPG to PNG, PNG to JPG and WebP to JPG pages accept several files.
+R: jpg-to-png png-to-jpg convert-to-webp
+
+@jpg-converter
+T: Convert Any Image to JPG
+D: Convert PNG, WebP, BMP or GIF images to JPG in your browser. Transparent areas become white. No upload or account needed.
+S: Choose a picture.
+S: Press Convert to JPG.
+S: Check the preview and download the .jpg file.
+H: Why JPG still matters
+P: Almost every device, website form and print shop accepts JPG. If an upload is rejected because of its format, a JPG copy usually solves it. Photos also become much smaller than in PNG.
+P: Files are saved at 92% quality, where changes are hard to see. Transparent areas are filled with white. An animated GIF is saved as one still picture.
+Q: Is .jpeg different from .jpg?
+A: No. They are the same format. The shorter name comes from old systems that allowed three letters.
+Q: Can I set the quality?
+A: The PNG to JPG and WebP to JPG pages have a quality slider. Compress JPG has one too.
+R: png-to-jpg webp-to-jpg compress-jpg
+
+@jpg-to-png
+T: JPG to PNG Converter
+D: Convert one or more JPG files to PNG in your browser. Find out when PNG helps and why the files get larger.
+S: Drop your JPG files on the box, or click to select them.
+S: Press Convert.
+S: Download each PNG from the results list.
+H: When converting to PNG helps
+P: PNG does not lose quality each time it is saved. Convert before you edit a picture several times, or when a program or print service asks for PNG.
+P: The conversion cannot undo existing JPG damage. Blocky edges remain, and the file is often several times larger because every pixel is now stored exactly.
+Q: Will the background become transparent?
+A: No. PNG supports transparency, but the white in a JPG is real color. You need a background removal tool for that.
+Q: Do the dimensions change?
+A: No. Width and height stay the same.
+R: png-to-jpg compress-png image-resizer
+
+@png-to-jpg
+T: PNG to JPG Converter
+D: Convert PNG files to smaller JPGs with a quality slider. Handles several files at once and fills transparent areas with white.
+S: Drop one or more PNG files on the box.
+S: Set the JPG quality. 92% is the starting value.
+S: Press Convert and download each file.
+H: Picking a quality value
+P: For photos, 80–92% usually looks the same as the original and is much smaller. Below about 60% you start to see blocks around edges. The results list shows the new size, so you can convert again with a different value and compare.
+P: Keep screenshots, charts and text as PNG. JPG blurs sharp edges, and for flat colors it may even be larger.
+Q: What happens to transparent areas?
+A: They become white, because JPG cannot store transparency.
+Q: Can I convert back later?
+A: Yes, but the detail removed by JPG does not return. Keep the original PNG.
+R: jpg-to-png compress-jpg webp-to-jpg
+
+@webp-to-jpg
+T: WebP to JPG Converter
+D: Convert WebP images to JPG so older apps, printers and upload forms accept them. Set the quality and convert several files at once.
+S: Drop your WebP files on the box or click to choose them.
+S: Adjust the JPG quality if you need smaller files.
+S: Press Convert and download each JPG.
+H: Why you ended up with a WebP file
+P: Many sites deliver pictures as WebP because it loads faster, so saving an image from a web page often gives you one. Modern browsers open it, but some older editors, office programs and upload forms do not.
+P: Transparent areas become white in JPG. If you need to keep them, use the WebP to PNG converter.
+Q: Can I just rename .webp to .jpg?
+A: No. Renaming does not change the data inside, and strict programs will still refuse it.
+Q: Does it work with animated WebP?
+A: You get a single still image. JPG cannot store animation.
+R: webp-to-png png-to-jpg convert-to-webp
+
+@jpg-to-bmp
+T: JPG to BMP Converter
+D: Convert a JPG to a 24-bit BMP for older Windows programs, machines and displays. See how large the file will be.
+S: Choose a JPG file.
+S: Press Convert.
+S: Download the BMP.
+H: What the BMP contains
+P: You get an uncompressed 24-bit Windows bitmap at the original width and height. It is used by older Windows software, some engraving and embroidery machines, and small display boards that cannot read compressed images.
+P: Size depends only on the dimensions: about three bytes per pixel. A 1920 × 1080 picture is roughly 6 MB, whatever the size of the JPG. Resize first if your device has a small screen or little memory.
+Q: Does BMP improve my photo?
+A: No. It stores the same picture without further loss, including any existing JPG artifacts.
+Q: My device wants a 1-bit or 16-bit BMP. Will this work?
+A: No. This tool only writes 24-bit files. Use an image editor for other color depths.
+R: png-to-bmp image-resizer image-converter
+
+@png-to-bmp
+T: PNG to BMP Converter
+D: Convert PNG to an uncompressed 24-bit BMP in your browser. Learn what happens to transparency and file size.
+S: Choose a PNG file.
+S: Press Convert.
+S: Check the preview, then download the BMP.
+H: Transparent PNGs need a background first
+P: The BMP written here has 24-bit color and no transparency. Fully clear pixels usually turn black. If your logo has a transparent background, place it on white in an editor, or convert it to JPG here first, which fills clear areas with white.
+P: Both formats store pixels without loss, so sharp edges and text stay sharp. Only the size changes: BMP needs about three bytes for each pixel.
+Q: Why would I use BMP today?
+A: Mostly for older Windows programs, industrial machines and hobby displays that expect simple bitmap data.
+Q: How do I make the BMP smaller?
+A: Reduce the width and height before converting. This tool does not compress BMP files.
+R: jpg-to-bmp png-to-jpg image-resizer
+
+@jpg-to-gif
+T: JPG to GIF Converter
+D: Convert a JPG to a still GIF with a 256-color palette. See which pictures work well as GIF and which are better left as JPG.
+S: Choose a JPG file.
+S: Press Convert.
+S: Check the colors in the preview and download the GIF.
+H: Expect fewer colors
+P: A GIF frame can hold only 256 colors, while a photo has thousands. Skies and skin may show visible bands. Simple drawings and high-contrast pictures convert better.
+P: Use this when a system accepts only GIF. For a website, JPG or WebP will look better and usually be smaller.
+Q: Can I make an animated GIF?
+A: No. This tool turns one picture into one still frame.
+Q: Can I reduce the banding?
+A: Not here. The tool uses a fixed palette without dithering. Making the picture smaller can make the bands less noticeable.
+R: png-to-gif jpg-to-png image-converter
+
+@png-to-gif
+T: PNG to GIF Converter
+D: Convert a PNG to a still GIF in your browser. Check how the 256-color limit and transparency affect logos and icons.
+S: Choose a PNG file.
+S: Press Convert.
+S: Compare the preview with the original, then download.
+H: Colors and transparency
+P: The converter maps every pixel to a fixed set of 256 colors. A brand color can shift slightly, so check logos in the preview. Smooth gradients may break into bands.
+P: Transparency is not kept. Clear areas usually become black, so add the background color you want before converting. PNG is normally the better format for a logo that sits on different backgrounds.
+Q: Will the GIF be smaller than the PNG?
+A: It depends. Simple graphics can shrink, but a PNG that already uses few colors may be smaller than the GIF.
+Q: Can I combine several PNGs into an animation?
+A: No. Only a single still image is created.
+R: jpg-to-gif compress-png png-to-ico
+
+@png-to-ico
+T: PNG to ICO Favicon Converter
+D: Convert a PNG to an ICO favicon up to 256 × 256 with transparency. Includes the HTML tag to add it to your site.
+S: Choose a square PNG with a simple design.
+S: Press Convert.
+S: Download the file, name it favicon.ico and upload it to the root of your site.
+H: Making a favicon that is easy to read
+P: Browser tabs show icons at about 16 × 16 pixels. One letter or a bold shape works, while a full logo with text does not. View your PNG at a very small size before you convert it.
+P: Then add this inside the head of your page: &lt;link rel="icon" href="/favicon.ico"&gt;. Transparency is kept. Images larger than 256 pixels are scaled down in proportion.
+Q: Does the file contain several sizes?
+A: No. It holds one PNG image, which modern browsers scale for the tab. Use a dedicated icon editor if you need separate 16, 32 and 48 pixel versions.
+Q: Why do I still see the old icon?
+A: Browsers cache favicons for a long time. Open the icon address directly and refresh, or try a private window.
+R: jpg-to-ico ico-converter image-cropper
+
+@jpg-to-ico
+T: JPG to ICO Converter
+D: Convert a JPG picture to an ICO icon for a website or Windows shortcut. Crop to a square first for the best result.
+S: Crop your JPG to a square if it is not one already.
+S: Choose the file and press Convert.
+S: Download the .ico file.
+H: Getting a clean icon from a photo
+P: The converter keeps the proportions of your picture, so a wide photo becomes a wide icon that looks tiny in a square space. Crop closely around one subject. Pictures over 256 pixels are reduced to fit.
+P: JPG has no transparency, so the icon has a solid background. Start from a PNG if you want rounded or irregular edges.
+Q: How do I use it for a Windows folder?
+A: Right-click the folder, choose Properties → Customize → Change Icon, then browse to the .ico file. Keep the file in a place where it will not be moved.
+Q: Why does the icon look blurry?
+A: Small photos have little detail to work with. Use a source of at least 256 × 256 pixels with strong contrast.
+R: png-to-ico image-cropper ico-converter
+
+@ico-converter
+T: ICO Converter Online
+D: Turn a PNG, JPG, WebP or SVG image into an ICO file up to 256 × 256 pixels. Free and processed in your browser.
+S: Choose an image in a format your browser can open.
+S: Press Convert to ICO.
+S: Download the ICO file.
+H: Sizes and compatibility
+P: The file contains one 32-bit image compressed as PNG. Current browsers and Windows Vista or later support this. Very old programs may expect uncompressed bitmap icons and refuse it.
+P: Start from a square image of 256 × 256 pixels. Smaller images are not enlarged, and larger ones are scaled down with their proportions kept.
+Q: Do I still need an ICO file for my website?
+A: Browsers also accept PNG and many accept SVG icons. An ICO at /favicon.ico remains a useful fallback, because browsers and crawlers look for it there.
+Q: Can I make a cursor file?
+A: No. Cursor files (.cur) store a click position that this tool does not write.
+R: png-to-ico jpg-to-ico ico-to-png
+
+@ico-to-png
+T: ICO to PNG Converter
+D: Extract a PNG picture from an ICO icon in your browser. Learn which of the icon's sizes you will get.
+S: Choose an .ico file.
+S: Press Convert.
+S: Check the preview and download the PNG.
+H: Which size is extracted?
+P: One ICO file may hold the same icon in several sizes. If any of them is stored as PNG, this tool takes the first one it finds. In many icons that is the 256-pixel version. Otherwise the browser chooses which image to decode.
+P: Transparency is kept, so you can place the icon on any background.
+Q: Why is my PNG so small?
+A: Many older icons contain only 16 or 32 pixel images. Enlarging them will not add detail, so look for a larger original.
+Q: What if the file cannot be decoded?
+A: It may be damaged or use an old bitmap type that your browser does not read. Try another browser or a desktop icon editor.
+R: ico-converter png-to-ico image-enlarger
+
+@compress-jpg
+T: Compress JPG Online
+D: Make a JPG smaller with a quality slider and compare the size before and after. Your photo is processed on your own device.
+S: Select a JPG photo.
+S: Set the quality. Start at 80%.
+S: Compress, then compare the two previews and file sizes.
+H: How low can the quality go?
+P: Around 75–85% most photos look unchanged at normal size. Below 60% check faces, skies and text for blocks and smudges. If the result is larger than the original, the photo was already compressed more strongly, so keep the original.
+P: When you must meet a strict limit such as 200 KB, reduce the dimensions first. A 4000-pixel phone photo rarely needs that width in an email or form, and resizing saves more than quality alone.
+Q: Is the location removed from my photo?
+A: The photo is redrawn and saved again, which drops camera metadata such as GPS location. Keep the original if you want that information.
+Q: Can I compress the same file twice?
+A: You can, but each pass loses more detail. Always start from the original.
+R: image-resizer compress-png convert-to-webp
+
+@compress-png
+T: Compress PNG Online
+D: Re-save a PNG in your browser to remove extra data, and learn which steps really shrink screenshots, logos and photos.
+S: Choose a PNG up to 10 MB.
+S: Press Compress Image.
+S: Compare the original and new size before you download.
+H: When this helps, and when it does not
+P: PNG is lossless, so the browser saves every pixel again and drops extra data such as metadata. Files from design programs can shrink. A PNG that has already been optimized may stay the same or grow, so compare both sizes and keep the smaller file.
+P: For a big saving, change something else. Photos stored as PNG often become far smaller as JPG or WebP. Screenshots shrink most when you crop or resize them.
+Q: Is transparency kept?
+A: Yes. Clear areas stay clear.
+Q: Is there any loss of quality?
+A: No visible loss. The dimensions and pixels are kept.
+R: convert-to-webp png-to-jpg image-resizer
+
+@lorem-ipsum-generator
+T: Lorem Ipsum Generator
+D: Generate 1 to 20 paragraphs of classic lorem ipsum placeholder text for mockups, templates and layout tests.
+S: Enter the number of paragraphs, from 1 to 20.
+S: Press Generate.
+S: Copy the text into your design or template.
+H: Using placeholder text well
+P: The passage comes from a scrambled work by Cicero, written in 45 BC. Because it does not read as normal language, people look at the layout instead of the words. Each paragraph here is the same standard passage of 69 words, which makes the length easy to predict.
+P: Replace it early with real text. Real headings are often longer than expected, names vary in length, and other languages can take a third more space than English.
+Q: Does lorem ipsum harm SEO?
+A: Only if you publish it by mistake. Search your site for "lorem" before launch.
+Q: Can I get random or longer variations?
+A: No. The tool repeats the classic passage, which is enough for checking spacing and columns.
+R: word-counter meta-tag-generator uuid-generator
+
+@md5-generator
+T: MD5 Hash Generator
+D: Create the MD5 hash of any text in your browser. Check your result against a known example and learn when to avoid MD5.
+S: Enter the text to hash.
+S: Press Generate MD5.
+S: Compare or copy the 32-character result.
+H: Checking that a hash is right
+P: The same text always gives the same hash. The word hello gives 5d41402abc4b2a76b9719d911017c592. If your result differs from another system, look for a space or line break at the end, because one extra character changes the whole hash. Text is read as UTF-8.
+P: MD5 is fine for cache keys, finding duplicates and older systems that require it. It is broken for security, because two different inputs with the same hash can be made on purpose.
+Q: Can I use MD5 for passwords?
+A: No. Use a password hash such as Argon2 or bcrypt.
+Q: Can an MD5 hash be decrypted?
+A: It is not encryption, so there is nothing to decrypt. Common words can still be found in lookup tables.
+R: uuid-generator base64-encode word-counter
+
+@meta-tag-generator
+T: Meta Tag Generator
+D: Generate a title tag, meta description, Open Graph and Twitter card tags for a page. Includes tips on length and preview images.
+S: Enter the page title and description.
+S: Add the page address and a preview image if you have them.
+S: Press Generate and paste the tags inside the head of your page.
+H: What each tag is for
+P: The title is usually the clickable line in search results. Put the main topic first and aim for roughly 50–60 characters. The description may be shown below it. About 150 characters is enough to say what the page offers. Google can rewrite either one.
+P: The og: tags control the preview on Facebook, LinkedIn and many chat apps. Use a full https:// address for the image, ideally 1200 × 630 pixels. The address you enter is used for og:url. Add a canonical link separately if your page needs one.
+Q: Should I add a keywords tag?
+A: Google ignores it, so this tool leaves it out.
+Q: Why does the old preview still appear?
+A: Social networks cache previews. Use the network's sharing debugger to load the page again.
+R: robots-txt-generator word-counter image-resizer
+
+@robots-txt-generator
+T: Robots.txt Generator
+D: Create a basic robots.txt file with an optional sitemap line. Learn what Allow and Disallow do before you upload it.
+S: Keep Allow all crawlers on for a public website.
+S: Add the full address of your sitemap.
+S: Press Generate, save the text as robots.txt and upload it to the root of your domain.
+H: Read this before switching Allow all off
+P: With the box switched off, the file contains Disallow: / and asks every crawler to stay away from the whole site. That suits a test site, but on a live one it can remove your pages from search. Check the file at yourdomain.com/robots.txt after uploading.
+P: The file must be at the root. Crawlers do not look for it in a subfolder, and each subdomain needs its own.
+Q: Does robots.txt hide a page from Google?
+A: Not reliably. A blocked address can still be listed if other sites link to it. Use a noindex tag and allow crawling, or protect the page with a password.
+Q: Can I block a single folder?
+A: This tool makes simple allow-all or block-all files. Edit the text by hand to add a line such as Disallow: /private/.
+R: meta-tag-generator domain-age-checker privacy-policy-generator
+
+@privacy-policy-generator
+T: Privacy Policy Generator
+D: Create a starter privacy policy with your site name, contact email and country. Includes a list of what to add before you publish.
+S: Enter your site name, address, contact email and country.
+S: Press Generate.
+S: Edit the text to match what your site really does, then publish it and link to it in your footer.
+H: What to add to the template
+P: The draft covers contact details, analytics, cookies, third parties, retention, rights and children. It is general on purpose. Name the services you use, such as Google Analytics, an advertising network, a payment provider or a newsletter tool, and explain what each one receives.
+P: Remove anything that is not true. A policy that says you collect no data while your site runs analytics is worse than a short honest one. Visitors from the EU, UK or California may have rights that need specific wording.
+Q: Is this legal advice?
+A: No. It is a starting point. Ask a qualified lawyer to review it, especially if you handle payments, health data or children's data.
+Q: Are my details stored?
+A: No. The text is created in your browser and is gone when you close the page.
+R: terms-and-condition-generator robots-txt-generator meta-tag-generator
+
+@terms-and-condition-generator
+T: Terms and Conditions Generator
+D: Generate a simple terms and conditions template for a website or blog, then see which clauses shops and apps still need to add.
+S: Enter your name or company, site address, email and country.
+S: Press Generate.
+S: Review each clause, add what is missing and publish the page.
+H: What the template covers
+P: It includes acceptance, fair use, intellectual property, a disclaimer, limits on liability, outside links, termination, governing law and contact details. That suits a simple blog or information site.
+P: A shop also needs prices, delivery, refunds and cancellation rights. A site with user accounts needs rules for posted content and closing accounts. A subscription needs renewal and cancellation terms.
+Q: Are terms required by law?
+A: Often not for a simple site, but the rules for selling online differ by country. Clear terms also help you deal with misuse.
+Q: How is this different from a privacy policy?
+A: Terms set the rules for using the site. A privacy policy explains what happens to personal data. Many sites need both.
+R: privacy-policy-generator meta-tag-generator word-counter
+
+@text-to-hashtags
+T: Text to Hashtags Converter
+D: Turn a caption or keyword list into up to 30 hashtags. Removes duplicates, punctuation and very short words automatically.
+S: Paste a caption or a list of keywords.
+S: Press Generate hashtags.
+S: Delete the weak ones and copy the rest.
+H: Edit the list before you post
+P: Every word of three letters or more becomes a tag, up to 30, without duplicates. Common words such as "the" and "with" are included, so entering keywords gives a better list than a full sentence. To keep two words together, type them as one: streetfood becomes #streetfood.
+P: A few specific tags usually describe a post better than a long general list. #sourdoughbaking says more than #food.
+Q: Does it support accents or other alphabets?
+A: Not yet. Only English letters and numbers are kept, so accented words will be split.
+Q: Are these trending hashtags?
+A: No. The tags come only from your text. Check their popularity in the app you post to.
+R: youtube-hashtag-generator youtube-hashtag-extractor word-counter
+
+@uuid-generator
+T: UUID v4 Generator
+D: Generate a random version 4 UUID in your browser and copy it. Learn the format and when a UUID is a good database key.
+S: A new UUID is ready when the page opens.
+S: Press Generate for another one.
+S: Press Copy to put it on the clipboard.
+H: Reading a version 4 UUID
+P: A UUID has 32 hexadecimal digits in groups of 8, 4, 4, 4 and 12. In version 4 the third group always starts with 4, and the fourth starts with 8, 9, a or b. The other 122 bits are random, so two systems can create IDs without asking each other and still not collide in practice.
+P: Modern browsers create the value with their secure random generator.
+Q: Is GUID the same thing?
+A: Yes, for practical purposes. GUID is the name Microsoft uses.
+Q: Is a UUID a good primary key?
+A: It works well across several systems. Random values can slow down very large indexes, and version 7, which sorts by time, was made to reduce that problem.
+R: md5-generator base64-encode json-to-csv
+
+@what-is-my-browser
+T: What Is My Browser?
+D: See which browser, platform and language your device reports to websites. Useful details for a support request.
+S: Open the page in the browser you want to check.
+S: Read the browser name, platform and language.
+S: Copy the line into your support message.
+H: How reliable is the result?
+P: The name comes from the text your browser sends to every website. Many browsers are built on Chromium and describe themselves almost exactly like Chrome, so Brave and Vivaldi may appear as Google Chrome here. On an iPhone, some browsers can appear as Safari.
+P: The platform can be misleading too. 64-bit Windows usually reports Win32, and Macs with Apple chips still report MacIntel.
+Q: How do I find the exact version?
+A: Open the browser's About page. In Chrome, use the menu → Help → About Google Chrome.
+Q: Can websites see this without asking?
+A: Yes. Browsers send this basic information with every visit.
+R: what-is-my-user-agent what-is-my-screen-resolution what-is-my-ip
+
+@what-is-my-user-agent
+T: What Is My User Agent?
+D: View the full user agent string your browser sends to websites, and learn how to read its confusing parts.
+S: Open this page in the browser you want to test.
+S: Read the full string shown in the box.
+S: Copy it for a bug report, firewall rule or test script.
+H: How to read the string
+P: Nearly every browser starts with Mozilla/5.0 for historical reasons. The part in brackets describes the system. After that come engine and browser names. Chrome also mentions Safari, and Edge mentions both, so the most specific name, such as Edg/ or Firefox/, is the one to look for.
+P: Browsers now hide some details for privacy. Windows 11 still appears as Windows NT 10.0, and Chrome shows zeros for its minor version.
+Q: Can I change my user agent?
+A: Yes. In Chrome developer tools, open Network conditions and clear Use browser default. It affects only that tab while the tools are open.
+Q: Is it a reliable way to detect a browser?
+A: No. It is easily changed. Developers should test for the feature they need instead.
+R: what-is-my-browser what-is-my-ip what-is-my-screen-resolution
+
+@what-is-my-ip
+T: What Is My IP Address?
+D: See the public IP address that websites see for your connection, and learn why it differs from the address on your computer.
+S: Open the page. The lookup starts by itself.
+S: Read the public address shown.
+S: Turn a VPN on or off and press Refresh to compare.
+H: Public and private addresses
+P: This is the public address of your internet connection. Everyone on the same home network normally shares it. The address in your computer's settings, often starting with 192.168 or 10, is private and works only inside your network.
+P: Your address can change when the router restarts, or when you switch between Wi-Fi and mobile data. If a VPN is on, you should see the address of the VPN server.
+Q: Can someone find my home from my IP?
+A: Not your exact address. It usually points to your provider and a rough area.
+Q: How is it looked up?
+A: The page asks a public service called ipify, which sees your address and returns it to your browser.
+R: what-is-my-browser what-is-my-user-agent domain-age-checker
+
+@what-is-my-screen-resolution
+T: What Is My Screen Resolution?
+D: Check your screen size, browser viewport and device pixel ratio live. Learn how to work out your real pixel resolution.
+S: Open the page on the screen you want to measure.
+S: Read the screen size, available area, DPR and viewport.
+S: Resize the window to see the viewport change.
+H: Why the number looks too small
+P: Browsers measure in scaled pixels. Multiply the screen size by the DPR to estimate the real resolution. A laptop showing 1536 × 864 with DPR 1.25 has a 1920 × 1080 panel. Browser zoom changes the DPR as well, so set zoom to 100% first.
+P: "Avail" is the screen without the taskbar or dock. The viewport is the part of the window that a web page can use, and it is the number that matters for responsive design.
+Q: Which number do I use for a wallpaper?
+A: The real resolution: screen size multiplied by DPR at 100% zoom.
+Q: I have two monitors. Which one is measured?
+A: The one that holds the browser window. Move the window and reload the page for the other.
+R: what-is-my-browser what-is-my-user-agent image-resizer
+
+@word-counter
+T: Word Counter
+D: Count words, characters, sentences and lines as you type. Shows characters with and without spaces. Your text stays in the browser.
+S: Type or paste your text.
+S: Read the totals. They update with each change.
+S: Trim or add text until it fits your limit.
+H: How the text is counted
+P: Words are groups of characters between spaces, so well-known counts as one word. Sentences are counted from full stops, question marks and exclamation marks. Abbreviations such as "Dr. Smith" can therefore add an extra sentence.
+P: At an average of about 240 words a minute, 1,200 words take five minutes to read silently. For a speech, plan on about 130 words a minute.
+Q: Does it work for Chinese, Japanese or Thai?
+A: Use the character count. These languages do not put spaces between words, so the word count will be too low.
+Q: Why does another app show a different count?
+A: Programs treat hyphens, symbols and emoji differently. Use the counter of the system you will submit to when the limit is strict.
+R: lorem-ipsum-generator youtube-title-checker text-to-hashtags
+
+@youtube-thumbnail-downloader
+T: YouTube Thumbnail Downloader
+D: Get every available thumbnail size for a YouTube video, up to 1280 × 720. Works with normal links, Shorts and video IDs.
+S: Paste a YouTube link or an 11-character video ID.
+S: Press Get thumbnails.
+S: Open the size you need, then right-click or long-press to save it.
+H: Thumbnail sizes
+P: Max is 1280 × 720, SD is 640 × 480, HQ is 480 × 360, MQ is 320 × 180 and Default is 120 × 90. SD and HQ have a 4:3 shape, so wide videos show black bars at the top and bottom. Use Max or MQ for a clean 16:9 picture.
+P: If Max shows a small grey placeholder, the uploader's video has no high-resolution thumbnail. Try SD instead.
+Q: Can I use the thumbnail in my own work?
+A: Thumbnails normally belong to the creator. Ask permission before you publish one outside of fair use or a similar exception.
+Q: Do I need an API key?
+A: No. The images are loaded from YouTube's public image server.
+R: youtube-embed-code-generator youtube-title-extractor image-cropper
+
+@youtube-embed-code-generator
+T: YouTube Embed Code Generator
+D: Turn a YouTube link into a ready-to-paste iframe. Learn how to make it responsive, start at a set time and improve privacy.
+S: Paste a video link. Shorts, live and youtu.be links work too.
+S: Press Generate embed.
+S: Paste the iframe into the HTML view of your page.
+H: Useful changes to the code
+P: The default size is 560 × 315. To make the video fit phones, set the width to 100% and add style="aspect-ratio:16/9;height:auto". To begin at one minute, add ?start=60 to the end of the video address. Add loading="lazy" so the player does not slow down the page before a visitor scrolls to it.
+P: For fewer cookies before playback, replace www.youtube.com with www.youtube-nocookie.com.
+Q: Why does it say the video is unavailable?
+A: The owner may have switched embedding off, or the video is private or blocked in your region.
+Q: Will views count?
+A: Views started by a visitor generally count. Autoplay views may not.
+R: youtube-timestamp-link-generator youtube-thumbnail-downloader youtube-subscribe-link-generator
+
+@youtube-timestamp-link-generator
+T: YouTube Timestamp Link Generator
+D: Create a YouTube link that starts at an exact hour, minute and second. Works with videos, Shorts links and recorded live streams.
+S: Paste the video link.
+S: Enter the hours, minutes and seconds.
+S: Press Generate link and share the result.
+H: How the link works
+P: The time is converted to seconds and added to the address. A start at 1 minute 30 seconds becomes &amp;t=90s. Start two or three seconds early so viewers do not miss the first word.
+P: Timestamps are useful in class notes, support replies and long podcasts. In a comment or description under the video itself, you can simply type 1:30 and YouTube turns it into a link.
+Q: Can I set an end time?
+A: Not with a share link. An embedded player accepts both start and end values.
+Q: Will it open at that time in the app?
+A: Usually yes. If the app has saved your position in the video, it may continue from there instead.
+R: youtube-embed-code-generator youtube-title-extractor youtube-description-generator
+
+@youtube-title-checker
+T: YouTube Title Length Checker
+D: Check the length of a YouTube title as you type. See the 100-character limit and how to keep the important words visible.
+S: Type or paste your title.
+S: Watch the character count and the note below it.
+S: Shorten it, or move the key words to the front.
+H: How long should a title be?
+P: YouTube allows up to 100 characters, but many screens cut titles off earlier, often around 60 and sooner on phones. You do not have to stay under 60. Just make sure that the topic is clear if the end is missing.
+P: Compare "My complete honest review after 6 months: Pixel camera" with "Pixel camera review after 6 months". The second is shorter and names the topic first.
+Q: Do emoji count as one character?
+A: Many count as two or more here, because the counter measures units of text.
+Q: Does length affect ranking?
+A: There is no known ideal number. A clear title that matches the video matters more.
+R: youtube-title-generator youtube-video-title-capitalizer word-counter
+
+@youtube-title-extractor
+T: YouTube Title Extractor
+D: Get the exact title of a YouTube video as plain text from its link. No API key or sign-in required.
+S: Paste a video link or ID.
+S: Press Extract title.
+S: Copy the text.
+H: When you need the exact title
+P: Titles on the YouTube site are awkward to select, especially on a phone. A plain copy is handy for citations, playlists, spreadsheets and research notes. For a citation, add the channel name, upload date and link yourself.
+P: The title comes from YouTube's public oEmbed service, so you see the current one. Creators sometimes change titles after publishing.
+Q: Why did it fail?
+A: Private and deleted videos do not return a title, and some videos with embedding switched off also fail.
+Q: Which language will I get?
+A: Usually the original. A translated title that you see on YouTube may differ.
+R: youtube-title-checker youtube-description-extractor youtube-thumbnail-downloader
+
+@youtube-title-generator
+T: YouTube Title Generator
+D: Enter a topic and get six YouTube title patterns to start from. Learn how to turn a pattern into a specific, honest title.
+S: Enter a short topic such as "sourdough bread".
+S: Press Generate titles.
+S: Pick one pattern and rewrite it for your video.
+H: From pattern to finished title
+P: The tool places your topic into six fixed patterns, including a beginner guide, a tips list and a seven-day trial. They are prompts to get you started, not finished titles, and some will not fit your grammar.
+P: Make the one you choose specific. "Sourdough Bread Tips You Need" becomes stronger as "5 Sourdough Mistakes That Make Bread Dense". Only promise what the video shows. If you did not try something for seven days, do not use that pattern.
+Q: Does this use AI or search data?
+A: No. The patterns are fixed and the text is made in your browser.
+Q: Can I test titles?
+A: Change one title at a time and compare the click-through rate in YouTube Studio over a similar period.
+R: youtube-title-checker youtube-video-title-capitalizer youtube-tag-generator
+
+@youtube-video-title-capitalizer
+T: YouTube Title Case Converter
+D: Convert a video title to Title Case. Keeps short words such as "of" and "the" in lower case and explains what to check.
+S: Paste your title.
+S: Press Capitalize.
+S: Correct names and abbreviations, then copy it.
+H: What to check afterwards
+P: Main words get a capital letter, while short words such as and, of, in and the stay small unless they come first or last. "how to bake bread in the oven" becomes "How to Bake Bread in the Oven".
+P: All other letters become lower case, so NASA turns into Nasa and iPhone into Iphone. Fix brand names and abbreviations by hand.
+Q: Does Title Case get more clicks?
+A: Not by itself. It gives your channel a consistent look. Sentence case is just as valid.
+Q: Can I use it for blog headlines?
+A: Yes. The rules are close to common headline styles, but follow your own style guide where they differ.
+R: youtube-title-checker youtube-title-generator word-counter
+
+@youtube-description-generator
+T: YouTube Description Generator
+D: Create a simple YouTube description template with an intro line, timestamps and hashtags, plus tips for finishing it.
+S: Enter the topic of your video.
+S: Press Generate.
+S: Replace the general lines with your own details and links.
+H: Finishing the description
+P: The first two lines matter most, because the rest is hidden until a viewer opens it. Say what the video answers and place your most important link there. You have 5,000 characters in total, but most videos need far fewer.
+P: The template begins a timestamp list at 0:00. For YouTube to create chapters, add at least three timestamps in order, each at least ten seconds long.
+Q: Should I list keywords in the description?
+A: No. Long lists of unrelated words break YouTube's rules. Use natural sentences.
+Q: How many hashtags should I add?
+A: Two or three accurate ones are enough. YouTube ignores all of them if you add more than 60.
+R: youtube-hashtag-generator youtube-title-generator youtube-timestamp-link-generator
+
+@youtube-hashtag-generator
+T: YouTube Hashtag Generator
+D: Turn your video topic into up to 15 hashtags for a title or description, with advice on how many YouTube really needs.
+S: Enter keywords about your video.
+S: Press Generate.
+S: Keep the two or three that fit best and paste them into your description.
+H: Hashtags on YouTube
+P: A hashtag links to a page with other videos that use it. YouTube can show a few from your description near the title. Put the most accurate ones first.
+P: The tool makes one tag from each word of three letters or more. Join phrases yourself: type homegym to get #homegym instead of #home and #gym. Only English letters and numbers are supported.
+Q: How many hashtags can I use?
+A: If a video has more than 60, YouTube ignores all of them. In practice a few are enough.
+Q: Are hashtags the same as tags?
+A: No. Hashtags are visible and clickable. Tags are entered in YouTube Studio and viewers do not see them on the page.
+R: youtube-tag-generator youtube-hashtag-extractor text-to-hashtags
+
+@youtube-hashtag-extractor
+T: YouTube Hashtag Extractor
+D: Pull every hashtag out of a pasted title, description or comment. Removes duplicates and gives you one clean line to copy.
+S: Copy the text that contains hashtags.
+S: Paste it and press Extract.
+S: Copy the list without duplicates.
+H: What it finds
+P: The tool looks for # followed by English letters, numbers or underscores. It works with text from any network, not just YouTube. It cannot open a video link, so paste the description itself.
+P: Collect the tags from several videos in your niche and paste them together to see the range. Exact repeats are removed, but #Cooking and #cooking are treated as different.
+Q: Does it work with accents or other alphabets?
+A: Not fully. A tag is cut at the first letter outside the English alphabet.
+Q: Should I copy a competitor's hashtags?
+A: Use them for ideas only. A tag that does not match your video misleads viewers.
+R: youtube-hashtag-generator youtube-tag-extractor text-to-hashtags
+
+@youtube-tag-generator
+T: YouTube Tag Generator
+D: Turn keywords into a clean, comma-separated YouTube tag list with no duplicates, ready to paste into YouTube Studio.
+S: Enter words that describe your video.
+S: Press Generate tags.
+S: Add phrases by hand, then paste the list into the Tags field in YouTube Studio.
+H: Tags play a small role
+P: YouTube says the title, thumbnail and description matter more for discovery, and that tags mainly help when a topic is often misspelled. Spend a minute on tags, not an hour.
+P: The tool splits your text into single words of three letters or more, up to 25. Phrases often describe a video better, so add a few such as "knife sharpening for beginners" yourself. All tags together may use 500 characters.
+Q: Can I use a competitor's channel name as a tag?
+A: Avoid it. Misleading tags can break YouTube's rules.
+Q: Where do I enter tags?
+A: In YouTube Studio, open the video details, choose Show more and find Tags.
+R: youtube-tag-extractor youtube-hashtag-generator youtube-title-generator
+
+@youtube-tag-extractor
+T: YouTube Tag Extractor
+D: See the tags a creator added to a YouTube video, using your own free YouTube Data API key. The key stays in your browser.
+S: Add your YouTube Data API key. It is saved only in this browser.
+S: Paste the video link.
+S: Press Extract tags to get a comma-separated list.
+H: Learning from another video's tags
+P: Tags are not shown on the video page, but the YouTube Data API includes them. Look for different names and spellings of the same topic, then use the ones that fit your own video in the title and description, where they matter more.
+P: An empty result usually means that the creator added no tags. That is common, even on large channels.
+Q: Why do I need an API key?
+A: YouTube gives this data only to identified apps. A key from Google Cloud is free and has a daily limit that is generous for personal use.
+Q: Is my key sent to this website?
+A: No. It is stored in your browser and sent directly to Google with your request. Restrict the key to the YouTube Data API for safety.
+R: youtube-tag-generator youtube-description-extractor youtube-video-statistics
+
+@youtube-description-extractor
+T: YouTube Description Extractor
+D: Copy the full description of a YouTube video as plain text, with links and timestamps, using your own free API key.
+S: Enter your YouTube Data API key once.
+S: Paste the video link and press Extract.
+S: Copy the full text from the box.
+H: Good uses for a plain copy
+P: Descriptions often contain recipes, equipment lists, sources and chapter times. A plain copy keeps full links, which the YouTube page shortens. It is also a quick way to back up the descriptions of your own videos before you edit them.
+P: The text belongs to its author. Quote short parts and credit the video rather than publishing the whole description as your own.
+Q: Can I extract the transcript?
+A: No. Captions are separate. On YouTube, open the description and choose Show transcript when it is available.
+Q: Why does it say no video was found?
+A: The video may be private or deleted, or the link may be incomplete.
+R: youtube-tag-extractor youtube-title-extractor youtube-hashtag-extractor
+
+@youtube-channel-id
+T: YouTube Channel ID Finder
+D: Find the UC channel ID from a channel link, @handle or video link. IDs already in a link are extracted without an API key.
+S: Paste a channel link, @handle, video link or channel name.
+S: Add an API key if your input does not contain an ID that starts with UC.
+S: Press Extract ID and copy the 24-character result.
+H: Channel ID or handle?
+P: A handle such as @YouTube is easy to read, but the owner can change it. The channel ID starts with UC, has 24 characters and stays the same. Feeds, plugins and the YouTube API usually ask for the ID.
+P: With the ID you can also build an RSS feed: https://www.youtube.com/feeds/videos.xml?channel_id= followed by the ID.
+Q: Where do I find my own ID?
+A: On YouTube, open Settings → Advanced settings.
+Q: Why did a name return the wrong channel?
+A: Names are not unique, so the tool returns the first search result. Use the @handle or a video link for an exact match.
+R: youtube-channel-search youtube-subscribe-link-generator youtube-channel-statistics
+
+@youtube-channel-search
+T: YouTube Channel Finder
+D: Search YouTube for channels by name or topic and get their channel IDs and links. Uses your own free API key.
+S: Enter your API key once.
+S: Type a name or topic.
+S: Press Search to see up to eight channels with their IDs.
+H: Getting better results
+P: Add a detail that sets the channel apart, such as a city, language or topic. "Anna cooking Lisbon" is far better than "Anna". Only channels are listed, so you do not have to look past videos and playlists.
+P: Copy the ID to use it with the statistics, logo or banner tools on this site.
+Q: Why did my searches stop working?
+A: A search uses much more of the daily API limit than a normal lookup. The limit resets at midnight Pacific Time.
+Q: Can I filter by subscribers?
+A: No. Open the statistics tool with an ID to compare channel sizes.
+R: youtube-channel-id youtube-channel-statistics youtube-channel-age-checker
+
+@youtube-channel-statistics
+T: YouTube Channel Statistics
+D: Check a channel's subscribers, total views, video count and creation date from its @handle or ID, with your own API key.
+S: Enter your YouTube Data API key.
+S: Enter an @handle or a channel ID that starts with UC.
+S: Press Lookup.
+H: Making sense of the numbers
+P: Divide total views by the number of videos for a rough average per video. Compare that with the subscriber count. A channel with 100,000 subscribers and very low recent views may no longer have an active audience.
+P: Old hits can distort the average, so check a few recent videos as well. YouTube rounds public subscriber counts for all but the smallest channels, so small changes are not visible.
+Q: Why are subscribers shown as hidden?
+A: The channel owner has chosen not to publish the number.
+Q: Can I see watch time or income?
+A: No. Those are visible only to the owner in YouTube Studio.
+R: youtube-video-statistics youtube-channel-age-checker youtube-money-calculator
+
+@youtube-channel-age-checker
+T: YouTube Channel Age Checker
+D: Find out the date a YouTube channel was created from its @handle or ID. Shows views and video count too. API key required.
+S: Enter your API key.
+S: Enter the channel's @handle or UC ID.
+S: Press Lookup and read the Published date.
+H: What the date means
+P: The date shows when the channel was created, not when it uploaded its first video. Some people open a channel years before they start posting. Compare the date with the oldest video under the Videos tab.
+P: Before you buy from or work with a creator, compare age, video count and views. A very old channel with only a few recent videos on a new topic may have changed owner or been taken over.
+Q: Can I see it without an API key?
+A: Yes. On the channel page, open the description. The panel shows a "Joined" date.
+Q: Does an older channel rank better?
+A: There is no evidence that age alone helps. Viewers' response to each video matters more.
+R: youtube-channel-statistics youtube-video-count-checker youtube-channel-id
+
+@youtube-video-count-checker
+T: YouTube Video Count Checker
+D: See how many public videos a YouTube channel has, along with its views and subscribers. Uses your own free API key.
+S: Enter your API key.
+S: Enter the @handle or UC channel ID.
+S: Press Lookup and read the Videos line.
+H: Why counts can differ
+P: The number covers public videos. Private and unlisted uploads are left out, so the owner sees a higher number in YouTube Studio. The count can also fall when old videos are deleted or hidden.
+P: To estimate how often a channel posts, divide the count by its age in weeks. A channel with 312 videos in three years has published about two each week.
+Q: Are Shorts included?
+A: Yes. Public Shorts are part of the total, which is why some channels have thousands of videos.
+Q: How quickly does it update?
+A: A new upload may take some time to appear in the count.
+R: youtube-channel-statistics youtube-channel-age-checker youtube-video-statistics
+
+@youtube-channel-logo-downloader
+T: YouTube Channel Logo Downloader
+D: View and save the profile picture of a YouTube channel at up to 800 × 800 pixels, using your own free API key.
+S: Enter your API key.
+S: Enter the channel's @handle or UC ID.
+S: Press Get logo, open the image and save it.
+H: Size and correct use
+P: The tool shows the largest profile picture the API offers, usually 800 × 800 pixels. The file is square, although YouTube shows it as a circle, so important parts near the corners may be hidden on the site.
+P: Use the picture to credit a creator, in a news story or for your own channel. Logos are often trademarks, so do not suggest that a channel supports you when it does not.
+Q: I lost my original logo. Can I use this copy?
+A: Yes, it is a useful backup for your own channel. For print, look for the original design file first.
+Q: Can I get a transparent logo?
+A: No. YouTube stores a flattened picture.
+R: youtube-channel-banner-downloader youtube-thumbnail-downloader image-resizer
+
+@youtube-channel-banner-downloader
+T: YouTube Channel Banner Downloader
+D: Open and save the banner image of a YouTube channel from its @handle or ID. Includes the safe area for your own banner.
+S: Enter your API key.
+S: Enter the @handle or UC channel ID.
+S: Press Get banner, open the image and save it.
+H: Planning your own banner
+P: YouTube recommends uploading 2560 × 1440 pixels. TVs show the whole picture, while computers and phones show only a strip across the middle. Keep your name and message inside the central 1235 × 338 pixels, or they may be cut off.
+P: Looking at banners in your niche shows how others use that small area. Treat them as examples. The artwork belongs to the channel.
+Q: Why is there no banner?
+A: Some channels never uploaded one, and the API then returns no address.
+Q: Why is the image small?
+A: YouTube may serve a reduced version from the basic address. The original upload can be larger.
+R: youtube-channel-logo-downloader youtube-thumbnail-downloader image-cropper
+
+@youtube-video-statistics
+T: YouTube Video Statistics
+D: Check views, likes, comments and duration for any public YouTube video with your own API key. Learn how to read the results.
+S: Enter your API key.
+S: Paste the video link.
+S: Press Get stats.
+H: Reading the result
+P: The duration uses a standard code: PT4M13S means 4 minutes 13 seconds, and PT1H2M means 1 hour 2 minutes. If likes or comments show as hidden, the creator has switched them off.
+P: One snapshot says little. Write down the numbers on two days and compare them to see whether a video is still growing. Compare it with other videos on the same channel, not with a channel of a different size.
+Q: Can I see dislikes?
+A: No. YouTube has kept dislike counts private since late 2021.
+Q: Why does the page show a different view count?
+A: Counts are updated and checked at different times, so small differences are normal.
+R: youtube-views-ratio-calculator youtube-channel-statistics youtube-tag-extractor
+
+@youtube-views-ratio-calculator
+T: YouTube Like-to-View Ratio
+D: Calculate the like-to-view and comment-to-view ratio of a YouTube video from live data, with your own API key.
+S: Enter your API key.
+S: Paste a video link.
+S: Press Calculate to see both percentages.
+H: How the ratios work
+P: Each ratio is the number of likes or comments divided by views, times 100. A video with 50,000 views and 2,000 likes has a like ratio of 4%. Ratios let you compare videos with very different view counts.
+P: Compare videos on the same channel and of a similar age. A video that reaches far beyond regular subscribers often has a lower ratio even though it is a success. Shorts and long videos also behave differently.
+Q: What is a good ratio?
+A: There is no official target, because it depends on the topic and audience. Your own channel average is the best comparison.
+Q: Why do I see 0%?
+A: The creator may have hidden likes or switched off comments.
+R: youtube-video-statistics youtube-money-calculator youtube-comment-picker
+
+@youtube-money-calculator
+T: YouTube Money Calculator
+D: Estimate YouTube earnings from views and RPM. Learn the difference between RPM and CPM and where to find your real number.
+S: Enter the number of views.
+S: Enter an RPM in US dollars.
+S: Press Calculate to see the estimate.
+H: Using the right RPM
+P: The sum is views ÷ 1,000 × RPM. At an RPM of $3, 200,000 views give about $600. RPM is what the creator earns per 1,000 views after YouTube takes its share. CPM is what advertisers pay per 1,000 ad views, so it is higher and should not be used here.
+P: RPM depends on topic, country, season and video length. If you have a channel, use the figure in YouTube Studio under Analytics → Revenue. Without one, calculate a low and a high case instead of trusting a single number.
+Q: Does it work for Shorts?
+A: Yes, if you enter a Shorts RPM. It is usually far lower than for long videos.
+Q: Is tax included?
+A: No. The estimate is before tax and does not include sponsors, memberships or product sales.
+R: youtube-channel-statistics youtube-views-ratio-calculator youtube-video-statistics
+
+@youtube-region-restriction-checker
+T: YouTube Region Restriction Checker
+D: See which countries can or cannot watch a YouTube video. Lists allowed and blocked country codes, using your own API key.
+S: Enter your API key.
+S: Paste the video link.
+S: Press Check and read the list of country codes.
+H: Allowed or blocked?
+P: "Blocked" lists the countries that cannot watch, and everyone else can. "Allowed" is stricter: only the listed countries can watch. Codes have two letters, for example DE for Germany, JP for Japan and GB for the United Kingdom.
+P: Most blocks come from music, film and sports rights that were sold for certain countries only.
+Q: It shows no restriction, but I still cannot watch. Why?
+A: The video may be age-restricted, for members only or private. Those limits are separate from countries.
+Q: My own video is blocked somewhere. What can I do?
+A: Check for a copyright claim in YouTube Studio. The claim details show where the video is blocked and which options you have.
+R: youtube-video-statistics what-is-my-ip youtube-title-extractor
+
+@youtube-comment-picker
+T: YouTube Comment Picker
+D: Pick a random comment from a YouTube video for a small giveaway. Read how many comments are included before you use it.
+S: Enter your API key.
+S: Paste the video link.
+S: Press Pick a comment. One comment and its author are shown.
+H: Know the limits before a giveaway
+P: The tool loads up to 50 comments that YouTube ranks as most relevant and picks one of them at random. On a video with more than 50 comments, some people have no chance of being picked. Replies are not included, and a person with two comments has two chances.
+P: That makes it suitable for small videos or for choosing a comment to answer. For a prize draw with many entries, use a tool that loads every comment and removes duplicates.
+Q: Can I repeat the draw?
+A: Yes, each press picks again. For a fair contest, announce beforehand that the first result counts, and record your screen.
+Q: Are there rules for giveaways?
+A: YouTube has its own contest policies, and local law may apply too. Read both before you offer a prize.
+R: youtube-video-statistics youtube-views-ratio-calculator youtube-channel-id
+
+@youtube-subscribe-link-generator
+T: YouTube Subscribe Link Generator
+D: Create a link that opens your YouTube channel with a subscribe prompt. Works with an @handle or a channel ID.
+S: Enter your @handle or the ID that starts with UC.
+S: Press Generate.
+S: Test the link, then add it to your description, website or email.
+H: What visitors see
+P: The link ends with ?sub_confirmation=1. On a computer, YouTube opens the channel and asks the visitor to confirm the subscription. Nobody is subscribed without pressing the button. The mobile app may simply open the channel.
+P: You will not see the prompt on your own channel, so test the link in another account. Using the channel ID is safer for printed material, because a handle can change.
+Q: Can I turn it into a QR code?
+A: Yes. Paste the link into the URL tab of the QR code generator and print it on a poster, card or package.
+Q: Is this link allowed?
+A: Yes, it is a normal YouTube link. Offering money or gifts for subscribing is against YouTube's rules.
+R: youtube-channel-id youtube-embed-code-generator youtube-channel-statistics

@@ -439,10 +439,6 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://creatorqrcode.com/pages/make-qr.html</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
     <loc>https://creatorqrcode.com/pages/md5-generator.html</loc>
     <changefreq>weekly</changefreq>
   </url>
@@ -848,4 +844,28 @@
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>
+  <url>
+    <loc>https://creatorqrcode.com/pages/wifi-qr-code-generator.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://creatorqrcode.com/pages/vcard-qr-code-generator.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://creatorqrcode.com/pages/qr-code-with-logo.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://creatorqrcode.com/pages/privacy-policy.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://creatorqrcode.com/pages/about.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://creatorqrcode.com/pages/contact.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
 </urlset>

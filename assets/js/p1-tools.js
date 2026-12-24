@@ -261,11 +261,13 @@
     if (browser) {
       const uaStr = navigator.userAgent;
       let name = 'Unknown';
-      if (/Edg\//.test(uaStr)) name = 'Microsoft Edge';
-      else if (/Chrome\//.test(uaStr) && !/Edg\//.test(uaStr)) name = 'Google Chrome';
-      else if (/Firefox\//.test(uaStr)) name = 'Mozilla Firefox';
-      else if (/Safari\//.test(uaStr) && !/Chrome\//.test(uaStr)) name = 'Safari';
-      else if (/OPR\//.test(uaStr) || /Opera/.test(uaStr)) name = 'Opera';
+      // Other browsers also mention Chrome or Safari, so test the specific names first
+      if (/Edg(A|iOS)?\//.test(uaStr)) name = 'Microsoft Edge';
+      else if (/OPR\/|OPT\/|Opera/.test(uaStr)) name = 'Opera';
+      else if (/SamsungBrowser\//.test(uaStr)) name = 'Samsung Internet';
+      else if (/Firefox\/|FxiOS\//.test(uaStr)) name = 'Mozilla Firefox';
+      else if (/Chrome\/|CriOS\//.test(uaStr)) name = 'Google Chrome';
+      else if (/Safari\//.test(uaStr)) name = 'Safari';
       browser.textContent =
         name +
         ' · ' +

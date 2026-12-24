@@ -12,7 +12,7 @@
 
         if (!generateBtn || !downloadBtn || !qrcode || typeof QRCodeStyling === 'undefined') return;
 
-        let qrInstance = null;
+        let resultCanvas = null;
         let logoDataUrl = '';
         let livePreviewTimer = null;
         let generationToken = 0;
@@ -20,9 +20,26 @@
             ? qrcode.firstElementChild.cloneNode(true)
             : null;
 
+        const message = document.createElement('p');
+        message.className = 'qr-message';
+        message.setAttribute('role', 'alert');
+        message.hidden = true;
+        qrcodeContainer.after(message);
+
+        function showMessage(text) {
+            message.textContent = text;
+            message.hidden = !text;
+        }
+
+        // The QR library keeps only the low byte of each character, so pass UTF-8 bytes.
+        function toUtf8Bytes(text) {
+            return Array.from(new TextEncoder().encode(text), byte => String.fromCharCode(byte)).join('');
+        }
+
         function resetGeneratedResult() {
             generationToken += 1;
-            qrInstance = null;
+            resultCanvas = null;
+            showMessage('');
             qrcode.replaceChildren();
             if (placeholderTemplate) qrcode.appendChild(placeholderTemplate.cloneNode(true));
             qrcodeContainer.classList.remove('hidden');
@@ -65,13 +82,14 @@
                     const subject = document.getElementById('email-subject').value.trim();
                     const body = document.getElementById('email-body').value.trim();
                     if (!to) return '';
-                    const params = new URLSearchParams();
-                    if (subject) params.set('subject', subject);
-                    if (body) params.set('body', body);
-                    return `mailto:${to}${params.size ? `?${params}` : ''}`;
+                    // Mail apps show the "+" that URLSearchParams uses for spaces, so encode as %20.
+                    const params = [];
+                    if (subject) params.push(`subject=${encodeURIComponent(subject)}`);
+                    if (body) params.push(`body=${encodeURIComponent(body)}`);
+                    return `mailto:${to}${params.length ? `?${params.join('&')}` : ''}`;
                 }
                 case 'tab-sms': {
-                    const phone = document.getElementById('sms-phone').value.trim();
+                    const phone = document.getElementById('sms-phone').value.replace(/[^\d+]/g, '');
                     const message = document.getElementById('sms-message').value.trim();
                     if (!phone) return '';
                     return `sms:${phone}${message ? `?body=${encodeURIComponent(message)}` : ''}`;
@@ -91,8 +109,6 @@
                         ';'
                     ].join('');
                 }
-                case 'tab-file':
-                    return null;
                 default:
                     return '';
             }
@@ -111,108 +127,112 @@
             };
         }
 
-        function renderQr(content) {
-            if (!content || typeof content !== 'string') return;
+        // Draw the code, frame and caption on one canvas. It is both the preview and the download.
+        async function renderQr(content) {
+            if (!content) return;
             const token = ++generationToken;
             const options = getDesignOptions();
-            qrcode.replaceChildren();
-
-            const wrapper = document.createElement('div');
-            if (options.frameStyle !== 'none') {
-                wrapper.className = 'qr-with-frame';
-                const frame = document.createElement('div');
-                frame.className = `qr-frame qr-frame-${options.frameStyle}`;
-                frame.style.borderColor = options.frameColor;
-                wrapper.append(frame);
+            try {
+                const qr = new QRCodeStyling({
+                    width: options.size,
+                    height: options.size,
+                    type: 'canvas',
+                    data: toUtf8Bytes(content),
+                    image: logoDataUrl || undefined,
+                    margin: Math.round(options.size * 0.08),
+                    qrOptions: {
+                        errorCorrectionLevel: logoDataUrl ? 'H' : options.errorLevel
+                    },
+                    dotsOptions: {
+                        color: options.foreground,
+                        type: options.shape
+                    },
+                    cornersSquareOptions: {
+                        color: options.foreground,
+                        type: options.shape === 'dots' ? 'extra-rounded' : 'square'
+                    },
+                    cornersDotOptions: {
+                        color: options.foreground,
+                        type: options.shape === 'square' ? 'square' : 'dot'
+                    },
+                    backgroundOptions: {
+                        color: options.background
+                    },
+                    imageOptions: {
+                        hideBackgroundDots: true,
+                        imageSize: 0.32,
+                        margin: Math.round(options.size * 0.02),
+                        crossOrigin: 'anonymous',
+                        saveAsBlob: true
+                    }
+                });
+                const bitmap = await createImageBitmap(await qr.getRawData('png'));
+                if (token !== generationToken) return;
+                const canvas = composeImage(bitmap, options);
+                bitmap.close();
+                canvas.className = 'qr-styled-code';
+                canvas.setAttribute('role', 'img');
+                canvas.setAttribute('aria-label', 'QR code preview');
+                qrcode.replaceChildren(canvas);
+                resultCanvas = canvas;
+                downloadBtn.disabled = false;
+            } catch (error) {
+                if (token !== generationToken) return;
+                console.error('Unable to create QR code:', error);
+                showMessage(/overflow/i.test(String(error && error.message || error))
+                    ? 'This is too much content for one QR code. Shorten it, or choose Low (L) error correction and remove the logo.'
+                    : 'The QR code could not be created. Check your content and logo, then try again.');
             }
-
-            const qrElement = document.createElement('div');
-            qrElement.className = 'qr-styled-code';
-            wrapper.append(qrElement);
-
-            if (options.caption) {
-                const caption = document.createElement('div');
-                caption.className = 'qr-caption';
-                caption.textContent = options.caption;
-                caption.style.color = options.frameColor;
-                wrapper.append(caption);
-            }
-            qrcode.append(wrapper);
-
-            qrInstance = new QRCodeStyling({
-                width: options.size,
-                height: options.size,
-                type: 'canvas',
-                data: content,
-                image: logoDataUrl || undefined,
-                margin: 8,
-                qrOptions: {
-                    errorCorrectionLevel: logoDataUrl ? 'H' : options.errorLevel
-                },
-                dotsOptions: {
-                    color: options.foreground,
-                    type: options.shape
-                },
-                cornersSquareOptions: {
-                    color: options.foreground,
-                    type: options.shape === 'dots' ? 'extra-rounded' : 'square'
-                },
-                cornersDotOptions: {
-                    color: options.foreground,
-                    type: options.shape === 'square' ? 'square' : 'dot'
-                },
-                backgroundOptions: {
-                    color: options.background
-                },
-                imageOptions: {
-                    hideBackgroundDots: true,
-                    imageSize: 0.32,
-                    margin: 6,
-                    crossOrigin: 'anonymous',
-                    saveAsBlob: true
-                }
-            });
-            qrInstance.append(qrElement);
-
-            window.setTimeout(() => {
-                if (token === generationToken && qrElement.querySelector('canvas, svg')) {
-                    downloadBtn.disabled = false;
-                }
-            }, logoDataUrl ? 450 : 80);
         }
 
-        function generateFromFile() {
-            const fileInput = document.getElementById('file-upload');
-            if (!fileInput.files.length) return;
-            const file = fileInput.files[0];
-            if (file.size > 100 * 1024) return;
-            const reader = new FileReader();
-            reader.onload = event => {
-                if (event.target.result) renderQr(event.target.result);
-            };
-            reader.readAsDataURL(file);
+        function framePadding(options) {
+            const line = frameLineWidth(options);
+            if (options.frameStyle === 'none') return 0;
+            // The circle must go around the corners of the square code.
+            if (options.frameStyle === 'style-2') {
+                return Math.ceil(options.size * (Math.SQRT2 - 1) / 2 + line + 2);
+            }
+            return Math.ceil(line * (options.frameStyle === 'style-5' ? 3 : 1.5)) + 2;
+        }
+
+        function frameLineWidth(options) {
+            return Math.max(4, Math.round(options.size / 40));
+        }
+
+        function composeImage(bitmap, options) {
+            const padding = framePadding(options);
+            const fontSize = Math.max(16, Math.round(options.size / 15));
+            const captionHeight = options.caption ? Math.round(fontSize * 2) : 0;
+            const canvas = document.createElement('canvas');
+            canvas.width = bitmap.width + padding * 2;
+            canvas.height = bitmap.height + padding * 2 + captionHeight;
+            const context = canvas.getContext('2d');
+            context.fillStyle = options.background;
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            context.drawImage(bitmap, padding, padding);
+            drawFrame(context, options, canvas.width, canvas.height - captionHeight);
+            if (options.caption) {
+                context.fillStyle = options.frameColor;
+                context.font = `700 ${fontSize}px Arial`;
+                context.textAlign = 'center';
+                context.textBaseline = 'middle';
+                context.fillText(
+                    options.caption,
+                    canvas.width / 2,
+                    canvas.height - captionHeight / 2,
+                    canvas.width - fontSize
+                );
+            }
+            return canvas;
         }
 
         function generateCurrentQr() {
-            const activeTab = document.querySelector('.tab-content.active');
-            if (activeTab?.id === 'tab-file') {
-                generateFromFile();
-                return;
-            }
             renderQr(getQrContent());
-        }
-
-        function hasLiveContent() {
-            const activeTab = document.querySelector('.tab-content.active');
-            if (activeTab?.id === 'tab-file') {
-                return document.getElementById('file-upload').files.length > 0;
-            }
-            return Boolean(getQrContent());
         }
 
         function scheduleLivePreview() {
             window.clearTimeout(livePreviewTimer);
-            if (!hasLiveContent()) return;
+            if (!getQrContent()) return;
             livePreviewTimer = window.setTimeout(generateCurrentQr, 300);
         }
 
@@ -260,69 +280,20 @@
             reader.readAsDataURL(file);
         });
 
-        const frameColorInput = document.getElementById('frame-color');
-        frameColorInput.addEventListener('input', function () {
-            document.querySelectorAll('.qr-frame').forEach(frame => {
-                frame.style.borderColor = this.value;
-            });
-        });
-
-        downloadBtn.addEventListener('click', async function () {
-            if (!qrInstance || this.disabled) return;
-            this.disabled = true;
-            const originalLabel = this.textContent;
-            this.textContent = 'Preparing PNG…';
-
-            try {
-                const options = getDesignOptions();
-                const blob = await qrInstance.getRawData('png');
-                const bitmap = await createImageBitmap(blob);
-                const hasFrame = options.frameStyle !== 'none';
-                const padding = hasFrame ? 24 : 0;
-                const captionHeight = options.caption ? 44 : 0;
-                const canvas = document.createElement('canvas');
-                canvas.width = bitmap.width + padding * 2;
-                canvas.height = bitmap.height + padding * 2 + captionHeight;
-                const context = canvas.getContext('2d');
-
-                context.fillStyle = options.background;
-                context.fillRect(0, 0, canvas.width, canvas.height);
-                drawFrame(context, options, canvas.width, canvas.height - captionHeight);
-                context.drawImage(bitmap, padding, padding);
-
-                if (options.caption) {
-                    context.fillStyle = options.frameColor;
-                    context.font = `700 ${Math.max(16, Math.round(options.size / 15))}px Arial`;
-                    context.textAlign = 'center';
-                    context.textBaseline = 'middle';
-                    context.fillText(
-                        options.caption,
-                        canvas.width / 2,
-                        canvas.height - captionHeight / 2,
-                        canvas.width - 24
-                    );
-                }
-
-                const link = document.createElement('a');
-                link.download = 'make-qr-code.png';
-                link.href = canvas.toDataURL('image/png');
-                document.body.append(link);
-                link.click();
-                link.remove();
-                bitmap.close();
-            } catch (error) {
-                console.error('Unable to download QR code:', error);
-                alert('Unable to prepare the PNG. Please try again.');
-            } finally {
-                this.textContent = originalLabel;
-                this.disabled = false;
-            }
+        downloadBtn.addEventListener('click', function () {
+            if (!resultCanvas) return;
+            const link = document.createElement('a');
+            link.download = 'qr-code.png';
+            link.href = resultCanvas.toDataURL('image/png');
+            document.body.append(link);
+            link.click();
+            link.remove();
         });
 
         function drawFrame(context, options, width, height) {
             if (options.frameStyle === 'none') return;
             context.strokeStyle = options.frameColor;
-            context.lineWidth = Math.max(4, Math.round(options.size / 28));
+            context.lineWidth = frameLineWidth(options);
             const inset = context.lineWidth / 2 + 2;
             const frameWidth = width - inset * 2;
             const frameHeight = height - inset * 2;
@@ -332,7 +303,7 @@
                 context.ellipse(width / 2, height / 2, frameWidth / 2, frameHeight / 2, 0, 0, Math.PI * 2);
                 context.stroke();
             } else if (options.frameStyle === 'style-4') {
-                context.setLineDash([12, 10]);
+                context.setLineDash([context.lineWidth * 2.5, context.lineWidth * 2]);
                 context.strokeRect(inset, inset, frameWidth, frameHeight);
                 context.setLineDash([]);
             } else if (options.frameStyle === 'style-5') {
@@ -355,42 +326,6 @@
                 context.strokeRect(inset, inset, frameWidth, frameHeight);
             }
         }
-
-        const fileUpload = document.getElementById('file-upload');
-        const filePreview = document.getElementById('file-preview');
-        const imagePreview = document.getElementById('image-preview');
-        const pdfPreview = document.getElementById('pdf-preview');
-        const pdfName = document.getElementById('pdf-name');
-
-        fileUpload.addEventListener('change', function () {
-            const file = this.files[0];
-            if (!file) {
-                filePreview.classList.add('hidden');
-                return;
-            }
-            if (file.size > 100 * 1024) {
-                alert('File QR codes are limited to 100 KB so they remain scannable.');
-                this.value = '';
-                filePreview.classList.add('hidden');
-                resetGeneratedResult();
-                return;
-            }
-            if (file.type.startsWith('image/')) {
-                const reader = new FileReader();
-                reader.onload = event => {
-                    imagePreview.src = event.target.result;
-                    imagePreview.classList.remove('hidden');
-                    pdfPreview.classList.add('hidden');
-                    filePreview.classList.remove('hidden');
-                };
-                reader.readAsDataURL(file);
-            } else {
-                pdfName.textContent = file.name;
-                imagePreview.classList.add('hidden');
-                pdfPreview.classList.remove('hidden');
-                filePreview.classList.remove('hidden');
-            }
-        });
     }
 
     if (document.readyState === 'loading') {

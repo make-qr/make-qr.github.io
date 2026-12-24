@@ -1,0 +1,91 @@
+# QR landing pages, built from the generator in index.html by scripts/apply_seo_content.py
+# X = tab that is open on load, U = H1, L = subtitle, G = related guide (path|text)
+
+@wifi-qr-code-generator
+X: wifi
+U: WiFi QR Code Generator
+T: Free WiFi QR Code Generator
+D: Make a free WiFi QR code so guests can join your network without typing the password. Print-ready PNG, no signup, and the code never expires.
+L: Enter your network name and password to make a code that guests scan to connect. No signup, and the details are encoded in your browser.
+S: Enter the network name (SSID) exactly as it appears on your phone, including capital letters and spaces.
+S: Enter the password and choose WPA/WPA2 for almost every modern router. Choose No Password for an open network.
+S: Scan the preview with a phone that is not connected yet. When it joins, download the PNG.
+H: How guests connect
+P: On an iPhone with iOS 11 or later, open the Camera, point it at the code and tap the message to join. On Android 10 or later, use the camera or the QR scanner in the Wi-Fi settings. Older phones may need a scanner app.
+P: The code holds the network name, password and security type as text. It does not go through our site, so it keeps working for as long as you keep the same name and password. After you change either one, print a new code.
+H: Keep your main network safe
+P: Anyone who scans the code can read the password, even though it is not printed as text. For a café, rental or office, turn on the guest network in your router and make a code for that one. Guests then stay separate from your computers, cameras and printers.
+P: Place the code where people sit rather than where it can be seen from the street. For a table sign that is read from about 30 cm, print it at least 3 cm wide and add the network name underneath for anyone who cannot scan.
+H: If the phone does not join
+P: Check capital letters in both fields first, because this causes most failures. Then check the security type. If your router uses WPA3 only, switch it to the mixed WPA2/WPA3 mode, as some phones cannot join WPA3 from a QR code. For a network that does not show in the list, tick Hidden Network.
+Q: Does the WiFi QR code expire?
+A: No. It stops working only when you change the network name, password or security type.
+Q: Can I see who scanned it?
+A: No. This is a static code with no tracking. Your router can show which devices are connected.
+Q: Can I add my logo?
+A: Yes. Open Design & colors and choose a file. The tool switches to high error correction. Test the code again afterwards.
+Q: Can the code open a website too?
+A: No. One code does one job. Print a second code for your menu or website.
+G: /blog/how-to-create-wifi-qr-code.html|How to create a WiFi QR code guests can scan
+G: /blog/best-qr-code-size-for-print.html|Best QR code size for print
+R: vcard-qr-code-generator qr-code-with-logo scan-qr
+
+@vcard-qr-code-generator
+X: vcard
+U: vCard QR Code Generator
+T: Free vCard QR Code Generator
+D: Create a free vCard QR code for a business card. One scan saves your name, phone, email and company as a contact. No signup or expiry date.
+L: Put your contact details in one code. People scan it and save you to their phone, with no app and no typing.
+S: Enter your full name and phone number with the country code, for example +1 555 123 4567.
+S: Add your email, company, website and address only if you want people to save them.
+S: Scan the preview, check every field on the contact screen, then download the PNG.
+H: What happens when someone scans it
+P: The phone shows a contact card with your details filled in, and the person taps Save. The information is inside the code itself, so it works without an internet connection and does not depend on a profile page that might close.
+P: Once printed, a static code cannot be edited. Use a phone number and email address that you expect to keep. If your details change often, make a URL code that opens a contact page on your own website instead.
+H: Keep the code easy to scan
+P: Every extra field adds more small squares. A name, phone number and email make a simple code that fits a business card. With a long address and website, the pattern becomes dense and needs more space.
+P: On a card, print the code at least 2 cm wide, or 2.5 cm if you filled in every field. Use dark squares on a light background, leave an empty margin around it and avoid glossy finishes, which reflect light.
+H: Good places for a contact code
+P: Besides business cards, it works well on conference badges, the last slide of a talk, a shop door, a van or a property sign. Add a short line such as "Scan to save my number" so people know what they will get.
+Q: Does it work on iPhone and Android?
+A: Yes. The code uses the standard vCard 3.0 format, which the camera or scanner on current phones understands.
+Q: Can I add a photo?
+A: No. A photo holds far too much data for a QR code. Link to a web page if you need one.
+Q: Are my contact details uploaded?
+A: The code is created in your browser, and your details are not uploaded to make it. Anyone who scans the finished code can read them.
+Q: Can I update it later?
+A: No. Create a new code and replace the printed one.
+G: /blog/how-to-create-vcard-qr-code.html|How to create a vCard QR code for business cards
+G: /blog/static-vs-dynamic-qr-codes.html|Static vs dynamic QR codes
+R: qr-code-with-logo wifi-qr-code-generator scan-qr
+
+@qr-code-with-logo
+X: url
+O: 1
+U: QR Code Generator with Logo
+T: Free QR Code Generator with Logo
+D: Add your logo to a QR code for free. Choose colors and shapes, get high error correction automatically and download a PNG without a watermark.
+L: Enter a link, add your logo and brand colors, then download a PNG with no watermark. Your logo file is not uploaded.
+S: Enter your link. Shorter links make a simpler code that is easier to scan.
+S: Under Design & colors, choose a PNG, JPG or SVG logo smaller than 2 MB.
+S: Set your colors, test the preview with two different phones, then download the PNG.
+H: Why a QR code still works with a logo
+P: QR codes include spare data for repairing damage. When you add a logo, the generator switches to level H, which can recover about 30% of the code. The logo covers some squares, and the spare data makes up for them.
+P: The three large squares in the corners are different. Phones need them to find the code, so the logo is always placed in the center, and its size is limited to keep the code readable.
+H: Which logo works best
+P: Use a square or round symbol instead of a wide name. At print size the logo is only a few millimeters across, so small text cannot be read. A PNG with a transparent background or an SVG gives clean edges.
+P: Leave out thin lines and slogans. If your logo has only a long name, use the first letter or the icon from your app.
+H: Choosing colors that scan
+P: Make the squares much darker than the background. Navy, dark green and black on white are safe. Yellow, light grey and pastel squares often fail, and so do light squares on a dark background with some scanners.
+P: Test the finished code from a normal distance and in weak light. If one phone hesitates, use a darker color, remove the frame or shorten the link.
+Q: Is it really free, without a watermark?
+A: Yes. The PNG contains only your code, your logo and any frame or caption you add.
+Q: Will the code expire?
+A: No. The link is stored in the pattern. It works as long as the page it points to exists.
+Q: Can I add a logo to a WiFi or contact code?
+A: Yes. Choose another type at the top. The design settings work for all of them.
+Q: Can I download an SVG?
+A: Not yet. Use the 1024 × 1024 PNG, which is sharp enough for most cards, labels and flyers.
+G: /blog/how-to-make-qr-code-with-logo.html|How to make a QR code with a logo that still scans
+G: /blog/qr-code-color-mistakes.html|QR code color mistakes that break scanning
+R: wifi-qr-code-generator vcard-qr-code-generator scan-qr

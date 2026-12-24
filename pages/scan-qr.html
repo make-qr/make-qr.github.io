@@ -18,16 +18,16 @@
     
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" defer></script>
     <script src="../assets/js/template-loader.js?v=20260915-2" defer></script>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M1JL3TDJ4B"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-257SVV94KB"></script>
     <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
 
     gtag('config', 'G-257SVV94KB');
-    gtag('config', 'G-M1JL3TDJ4B');
     </script>
     <link rel="canonical" href="https://creatorqrcode.com/pages/scan-qr.html">
 </head>
@@ -125,17 +125,44 @@
             stopScanner();
         }
 
-        function initQRScanner() {
-            if (html5QrCode) return;
+        // Second reader: the main library misses some dense codes, such as
+        // contact cards with accented names.
+        function readWithJsQR(source, width, height) {
+            if (typeof jsQR !== 'function' || !width || !height) return null;
+            const scale = Math.min(1, 1600 / Math.max(width, height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(width * scale));
+            canvas.height = Math.max(1, Math.round(height * scale));
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+            const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const code = jsQR(pixels.data, canvas.width, canvas.height);
+            return code && code.data ? code.data : null;
+        }
 
-            html5QrCode = new Html5Qrcode('qr-reader');
+        let cameraWanted = false;
+        let cameraStarting = false;
+        let lastFallback = 0;
+
+        function initQRScanner() {
+            cameraWanted = true;
+            if (cameraStarting || (html5QrCode && html5QrCode.isScanning)) return;
+
+            if (!html5QrCode) html5QrCode = new Html5Qrcode('qr-reader');
+            cameraStarting = true;
             html5QrCode.start(
                 { facingMode: 'environment' },
                 { fps: 10, qrbox: { width: 250, height: 250 } },
                 onScanSuccess,
                 onScanError
-            ).catch(() => {
-                document.getElementById('camera-scanner').innerHTML =
+            ).then(() => {
+                cameraStarting = false;
+                if (!cameraWanted) stopScanner();
+            }).catch(() => {
+                cameraStarting = false;
+                document.getElementById('qr-reader').innerHTML =
                     '<div class="bg-red-50 p-4 rounded-lg border border-red-200 text-center">' +
                     '<p class="text-red-700">Camera access failed. Use Paste / Upload tab instead.</p></div>';
             });
@@ -145,9 +172,19 @@
             document.getElementById('scan-result').value = decodedText;
         }
 
-        function onScanError() {}
+        // Runs for every camera frame without a result
+        function onScanError() {
+            const now = Date.now();
+            if (now - lastFallback < 500) return;
+            lastFallback = now;
+            const video = document.querySelector('#qr-reader video');
+            if (!video) return;
+            const text = readWithJsQR(video, video.videoWidth, video.videoHeight);
+            if (text) onScanSuccess(text);
+        }
 
         function stopScanner() {
+            cameraWanted = false;
             if (html5QrCode && html5QrCode.isScanning) {
                 html5QrCode.stop().catch(() => {});
             }
@@ -179,7 +216,13 @@
                 const decodedText = await fileScanner.scanFile(file, false);
                 document.getElementById('scan-result').value = decodedText;
             } catch (err) {
-                document.getElementById('scan-result').value = 'No QR code found in image. Try a clearer screenshot.';
+                let text = null;
+                try {
+                    const bitmap = await createImageBitmap(file);
+                    text = readWithJsQR(bitmap, bitmap.width, bitmap.height);
+                } catch (e) { /* not a readable image */ }
+                document.getElementById('scan-result').value =
+                    text || 'No QR code found in image. Try a clearer screenshot.';
             }
         }
 

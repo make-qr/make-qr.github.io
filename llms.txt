@@ -1,6 +1,6 @@
 # Creator QR Code
 
-> Creator QR Code is a free QR code generator at https://creatorqrcode.com/. It creates static QR codes in the browser for a URL, plain text, WiFi network, vCard, email, SMS, or a small file, then downloads a PNG. Codes do not expire, do not use a tracking redirect, and do not add a watermark. QR content is processed locally and is not uploaded to create the code.
+> Creator QR Code is a free QR code generator at https://creatorqrcode.com/. It creates static QR codes in the browser for a URL, plain text, WiFi network, vCard, email, or SMS, then downloads a PNG. Codes do not expire, do not use a tracking redirect, and do not add a watermark. QR content is processed locally and is not uploaded to create the code.
 
 ## Facts
 
@@ -10,7 +10,6 @@
 - Output: high-quality PNG
 - Customization: QR color, background, frame, shape, logo, size, and error correction L, M, Q, or H
 - A logo upload switches error correction to High (H)
-- File QR codes are limited to 100 KB so they stay scannable
 - Privacy: files and QR content stay on the device for these browser tools
 - The same site also has a QR scanner, PDF tools, image tools, calculators, device tests, and how-to guides
 

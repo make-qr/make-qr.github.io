@@ -4,24 +4,32 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4151519079019358" crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Create a simple robots.txt file for your website.">
-    <meta name="keywords" content="robots.txt generator, robots txt">
+    <meta name="description" content="Create a basic robots.txt file with an optional sitemap line. Learn what Allow and Disallow do before you upload it.">
     <meta name="author" content="Creator QR Code">
     <title>Robots.txt Generator | Creator QR Code</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
     <link href="../assets/css/tailwind.min.css" rel="stylesheet">
-    <link href="../assets/css/style.css?v=20260729-1" rel="stylesheet">
+    <link href="../assets/css/style.css?v=20261224-1" rel="stylesheet">
     <script src="../assets/js/template-loader.js?v=20260915-2" defer></script>
-    <script src="../assets/js/p1-tools.js?v=20260729-1" defer></script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M1JL3TDJ4B"></script>
+    <script src="../assets/js/p1-tools.js?v=20261224-1" defer></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-257SVV94KB"></script>
     <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-257SVV94KB');
-    gtag('config', 'G-M1JL3TDJ4B');
     </script>
     <link rel="canonical" href="https://creatorqrcode.com/pages/robots-txt-generator.html">
+    <!-- seo:head -->
+    <meta property="og:title" content="Robots.txt Generator">
+    <meta property="og:description" content="Create a basic robots.txt file with an optional sitemap line. Learn what Allow and Disallow do before you upload it.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://creatorqrcode.com/pages/robots-txt-generator.html">
+    <meta property="og:site_name" content="Creator QR Code">
+    <meta property="og:image" content="https://creatorqrcode.com/assets/images/og-creator-qr-code.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://creatorqrcode.com/pages/robots-txt-generator.html#app", "name": "Robots.txt Generator", "url": "https://creatorqrcode.com/pages/robots-txt-generator.html", "description": "Create a basic robots.txt file with an optional sitemap line. Learn what Allow and Disallow do before you upload it.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "@id": "https://creatorqrcode.com/#organization", "name": "Creator QR Code", "url": "https://creatorqrcode.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://creatorqrcode.com/"}, {"@type": "ListItem", "position": 2, "name": "Robots.txt Generator", "item": "https://creatorqrcode.com/pages/robots-txt-generator.html"}]}]}</script>
+    <!-- /seo:head -->
 </head>
 <body class="page-body" data-tool="robots-txt-generator">
 <main class="max-w-4xl mx-auto px-4 py-8">
@@ -36,8 +44,30 @@
 <button type="button" id="robots-run" class="w-full bg-blue-600 text-white py-3 rounded-lg">Generate</button>
 <textarea id="robots-out" rows="8" class="w-full border rounded-lg px-3 py-2 font-mono text-sm"></textarea>
 </div>
-
-<p class="mt-10 text-sm text-gray-500 text-center">Free · Private · No signup — processing stays in your browser when possible.</p>
+<!-- seo:guide -->
+<section class="tool-guide">
+<h2>How to use it</h2>
+<ol>
+<li>Keep Allow all crawlers on for a public website.</li>
+<li>Add the full address of your sitemap.</li>
+<li>Press Generate, save the text as robots.txt and upload it to the root of your domain.</li>
+</ol>
+<h2>Read this before switching Allow all off</h2>
+<p>With the box switched off, the file contains Disallow: / and asks every crawler to stay away from the whole site. That suits a test site, but on a live one it can remove your pages from search. Check the file at yourdomain.com/robots.txt after uploading.</p>
+<p>The file must be at the root. Crawlers do not look for it in a subfolder, and each subdomain needs its own.</p>
+<h2>Common questions</h2>
+<h3>Does robots.txt hide a page from Google?</h3>
+<p>Not reliably. A blocked address can still be listed if other sites link to it. Use a noindex tag and allow crawling, or protect the page with a password.</p>
+<h3>Can I block a single folder?</h3>
+<p>This tool makes simple allow-all or block-all files. Edit the text by hand to add a line such as Disallow: /private/.</p>
+<h2>Related tools</h2>
+<ul>
+<li><a href="meta-tag-generator.html">Meta Tag Generator</a></li>
+<li><a href="domain-age-checker.html">Domain Age Checker</a></li>
+<li><a href="privacy-policy-generator.html">Privacy Policy Generator</a></li>
+</ul>
+</section>
+<!-- /seo:guide -->
 </main>
 </body>
 </html>

@@ -167,7 +167,8 @@
         writeCode(dict.get(cur));
         if (nextCode < 4096) {
           dict.set(nk, nextCode++);
-          if (nextCode === 1 << codeSize && codeSize < 12) codeSize++;
+          // The decoder's table is one entry behind, so widen one code later.
+          if (nextCode > 1 << codeSize && codeSize < 12) codeSize++;
         } else {
           writeCode(clear);
           dict.clear();
@@ -376,11 +377,9 @@
 
     function pos(e) {
       const r = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
       return {
-        x: Math.max(0, Math.min(canvas.width, ((clientX - r.left) / r.width) * canvas.width)),
-        y: Math.max(0, Math.min(canvas.height, ((clientY - r.top) / r.height) * canvas.height)),
+        x: Math.max(0, Math.min(canvas.width, ((e.clientX - r.left) / r.width) * canvas.width)),
+        y: Math.max(0, Math.min(canvas.height, ((e.clientY - r.top) / r.height) * canvas.height)),
       };
     }
 
@@ -399,12 +398,17 @@
       }
     }
 
-    canvas.addEventListener('mousedown', (e) => {
+    // Pointer events cover mouse, touch and pen
+    canvas.style.touchAction = 'none';
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!img || !e.isPrimary || e.button !== 0) return;
+      e.preventDefault();
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* capture is optional */ }
       start = pos(e);
       rect = { x: start.x, y: start.y, w: 0, h: 0 };
     });
-    canvas.addEventListener('mousemove', (e) => {
-      if (!start) return;
+    canvas.addEventListener('pointermove', (e) => {
+      if (!start || !e.isPrimary) return;
       const p = pos(e);
       rect = {
         x: Math.min(start.x, p.x),
@@ -414,9 +418,9 @@
       };
       redraw();
     });
-    window.addEventListener('mouseup', () => {
+    ['pointerup', 'pointercancel'].forEach((type) => window.addEventListener(type, () => {
       start = null;
-    });
+    }));
 
     btn.addEventListener('click', async () => {
       if (!img || !rect || rect.w < 2 || rect.h < 2) {
@@ -481,6 +485,26 @@
     });
   }
 
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+  }
+
+  // The free lookup service often fails once and then works, so try twice.
+  async function lookupStatus(url) {
+    const proxy = 'https://api.allorigins.win/get?url=' + encodeURIComponent(url);
+    let lastError;
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      try {
+        const res = await fetch(proxy, { signal: AbortSignal.timeout(12000) });
+        if (!res.ok) throw new Error('proxy failed');
+        return await res.json();
+      } catch (e) {
+        lastError = e;
+      }
+    }
+    throw lastError;
+  }
+
   async function initHttpStatus() {
     const input = $('http-url');
     const btn = $('http-run');
@@ -492,18 +516,16 @@
       if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
       out.textContent = 'Checking…';
       try {
-        const proxy = 'https://api.allorigins.win/get?url=' + encodeURIComponent(url);
-        const res = await fetch(proxy);
-        const data = await res.json();
+        const data = await lookupStatus(url);
         const code = data.status && data.status.http_code;
         out.innerHTML =
           '<p class="text-2xl font-bold">' +
-          (code || 'Unknown') +
+          escapeHtml(code || 'Unknown') +
           '</p><p class="text-sm text-gray-600 break-all">' +
-          url +
+          escapeHtml(url) +
           '</p><p class="text-xs text-gray-500 mt-2">Checked via public CORS proxy (allorigins). For production monitoring, use a server-side checker.</p>';
       } catch (e) {
-        out.textContent = 'Lookup failed. The target may block proxies or be unreachable.';
+        out.textContent = 'The outside lookup service is not responding, so this says nothing about your site. Try again later, or run: curl -I ' + url;
       }
     });
   }
@@ -524,7 +546,7 @@
         const data = await res.json();
         const created =
           (data.createdDate || data.creationDate || data.created || (data.dates && data.dates.created) || '').toString();
-        const registrar = data.registrar || (data.registrar && data.registrar.name) || '';
+        const registrar = (data.registrar && data.registrar.name) || (typeof data.registrar === 'string' ? data.registrar : '');
         let ageText = 'Creation date not found in WHOIS record.';
         if (created) {
           const d = new Date(created);
@@ -535,11 +557,11 @@
         }
         out.innerHTML =
           '<p class="font-semibold">' +
-          domain +
+          escapeHtml(domain) +
           '</p><p>' +
-          ageText +
+          escapeHtml(ageText) +
           '</p><p class="text-sm text-gray-600">' +
-          (registrar ? 'Registrar: ' + registrar : '') +
+          (registrar ? 'Registrar: ' + escapeHtml(registrar) : '') +
           '</p><p class="text-xs text-gray-500 mt-2">Source: public WHOIS API. Accuracy varies by TLD.</p>';
       } catch (e) {
         out.textContent = 'WHOIS lookup failed for this domain/TLD.';

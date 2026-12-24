@@ -4,24 +4,32 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4151519079019358" crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Convert any image to a Base64 data URL in your browser. Nothing is uploaded.">
-    <meta name="keywords" content="image to base64, base64 encoder image">
+    <meta name="description" content="Turn an image into a Base64 data URI for HTML, CSS or JSON. Preview it and copy the code. The file stays on your device.">
     <meta name="author" content="Creator QR Code">
-    <title>Image to Base64 | Creator QR Code</title>
+    <title>Image to Base64 Converter | Creator QR Code</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
     <link href="../assets/css/tailwind.min.css" rel="stylesheet">
-    <link href="../assets/css/style.css?v=20260729-1" rel="stylesheet">
+    <link href="../assets/css/style.css?v=20261224-1" rel="stylesheet">
     <script src="../assets/js/template-loader.js?v=20260915-2" defer></script>
-    <script src="../assets/js/p1-tools.js?v=20260729-1" defer></script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M1JL3TDJ4B"></script>
+    <script src="../assets/js/p1-tools.js?v=20261224-1" defer></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-257SVV94KB"></script>
     <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-257SVV94KB');
-    gtag('config', 'G-M1JL3TDJ4B');
     </script>
     <link rel="canonical" href="https://creatorqrcode.com/pages/image-to-base64.html">
+    <!-- seo:head -->
+    <meta property="og:title" content="Image to Base64 Converter">
+    <meta property="og:description" content="Turn an image into a Base64 data URI for HTML, CSS or JSON. Preview it and copy the code. The file stays on your device.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://creatorqrcode.com/pages/image-to-base64.html">
+    <meta property="og:site_name" content="Creator QR Code">
+    <meta property="og:image" content="https://creatorqrcode.com/assets/images/og-creator-qr-code.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://creatorqrcode.com/pages/image-to-base64.html#app", "name": "Image to Base64", "url": "https://creatorqrcode.com/pages/image-to-base64.html", "description": "Turn an image into a Base64 data URI for HTML, CSS or JSON. Preview it and copy the code. The file stays on your device.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "@id": "https://creatorqrcode.com/#organization", "name": "Creator QR Code", "url": "https://creatorqrcode.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://creatorqrcode.com/"}, {"@type": "ListItem", "position": 2, "name": "Image to Base64", "item": "https://creatorqrcode.com/pages/image-to-base64.html"}]}]}</script>
+    <!-- /seo:head -->
 </head>
 <body class="page-body" data-tool="image-to-base64">
 <main class="max-w-4xl mx-auto px-4 py-8">
@@ -36,8 +44,30 @@
 <textarea id="i2b-out" rows="8" class="w-full border rounded-lg px-3 py-2 font-mono text-xs" placeholder="Base64 output"></textarea>
 <button type="button" id="i2b-copy" class="px-4 py-2 bg-blue-600 text-white rounded-lg">Copy</button>
 </div>
-
-<p class="mt-10 text-sm text-gray-500 text-center">Free · Private · No signup — processing stays in your browser when possible.</p>
+<!-- seo:guide -->
+<section class="tool-guide">
+<h2>How to use it</h2>
+<ol>
+<li>Choose an image file.</li>
+<li>Check the preview and the data URI in the text box.</li>
+<li>Press Copy and paste it into your code.</li>
+</ol>
+<h2>Where to paste the data URI</h2>
+<p>The output already includes the type prefix, so it works directly in HTML as the src of an img tag, or in CSS inside url(). If an API asks for raw Base64, delete everything up to and including the first comma.</p>
+<p>Embedding makes sense for small icons, because it saves a request. The encoded text is about 33% larger than the file and cannot be cached separately, so photos are better kept as normal files.</p>
+<h2>Common questions</h2>
+<h3>Is there a size limit?</h3>
+<p>The tool sets none, but very large images create text so long that the page and your editor may slow down.</p>
+<h3>Does it change image quality?</h3>
+<p>No. The original bytes are encoded exactly as they are.</p>
+<h2>Related tools</h2>
+<ul>
+<li><a href="base64-to-image.html">Base64 to Image</a></li>
+<li><a href="compress-png.html">PNG Image Compressor</a></li>
+<li><a href="convert-to-webp.html">Convert Images to WebP</a></li>
+</ul>
+</section>
+<!-- /seo:guide -->
 </main>
 </body>
 </html>

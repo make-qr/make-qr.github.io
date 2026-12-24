@@ -4,19 +4,28 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4151519079019358" crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Extract tags from a YouTube video via the Data API.">
-    <meta name="keywords" content="youtube tag extractor">
+    <meta name="description" content="See the tags a creator added to a YouTube video, using your own free YouTube Data API key. The key stays in your browser.">
     <meta name="author" content="Creator QR Code">
     <title>YouTube Tag Extractor | Creator QR Code</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
     <link href="../assets/css/tailwind.min.css" rel="stylesheet">
-    <link href="../assets/css/style.css?v=20260802-1" rel="stylesheet">
+    <link href="../assets/css/style.css?v=20261224-1" rel="stylesheet">
     <script src="../assets/js/template-loader.js?v=20260802-1" defer></script>
-    <script src="../assets/js/p1-tools.js?v=20260802-1" defer></script>
-    <script src="../assets/js/p1-tools-more.js?v=20260802-1" defer></script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M1JL3TDJ4B"></script>
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-257SVV94KB');gtag('config','G-M1JL3TDJ4B');</script>
+    <script src="../assets/js/p1-tools.js?v=20261224-1" defer></script>
+    <script src="../assets/js/p1-tools-more.js?v=20261224-1" defer></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-257SVV94KB"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-257SVV94KB');</script>
     <link rel="canonical" href="https://creatorqrcode.com/pages/youtube-tag-extractor.html">
+    <!-- seo:head -->
+    <meta property="og:title" content="YouTube Tag Extractor">
+    <meta property="og:description" content="See the tags a creator added to a YouTube video, using your own free YouTube Data API key. The key stays in your browser.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://creatorqrcode.com/pages/youtube-tag-extractor.html">
+    <meta property="og:site_name" content="Creator QR Code">
+    <meta property="og:image" content="https://creatorqrcode.com/assets/images/og-creator-qr-code.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://creatorqrcode.com/pages/youtube-tag-extractor.html#app", "name": "YouTube Tag Extractor", "url": "https://creatorqrcode.com/pages/youtube-tag-extractor.html", "description": "See the tags a creator added to a YouTube video, using your own free YouTube Data API key. The key stays in your browser.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "@id": "https://creatorqrcode.com/#organization", "name": "Creator QR Code", "url": "https://creatorqrcode.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://creatorqrcode.com/"}, {"@type": "ListItem", "position": 2, "name": "YouTube Tag Extractor", "item": "https://creatorqrcode.com/pages/youtube-tag-extractor.html"}]}]}</script>
+    <!-- /seo:head -->
 </head>
 <body class="page-body" data-tool="youtube-tag-extractor">
 <main class="max-w-4xl mx-auto px-4 py-8">
@@ -36,8 +45,30 @@
 <button type="button" id="yt-run" class="w-full bg-red-600 text-white py-3 rounded-lg">Extract tags</button>
 <textarea id="yt-out" rows="5" class="w-full border rounded-lg px-3 py-2"></textarea>
 </div>
-
-<p class="mt-10 text-sm text-gray-500 text-center">Free · Private · No signup — processing stays in your browser when possible.</p>
+<!-- seo:guide -->
+<section class="tool-guide">
+<h2>How to use it</h2>
+<ol>
+<li>Add your YouTube Data API key. It is saved only in this browser.</li>
+<li>Paste the video link.</li>
+<li>Press Extract tags to get a comma-separated list.</li>
+</ol>
+<h2>Learning from another video&#x27;s tags</h2>
+<p>Tags are not shown on the video page, but the YouTube Data API includes them. Look for different names and spellings of the same topic, then use the ones that fit your own video in the title and description, where they matter more.</p>
+<p>An empty result usually means that the creator added no tags. That is common, even on large channels.</p>
+<h2>Common questions</h2>
+<h3>Why do I need an API key?</h3>
+<p>YouTube gives this data only to identified apps. A key from Google Cloud is free and has a daily limit that is generous for personal use.</p>
+<h3>Is my key sent to this website?</h3>
+<p>No. It is stored in your browser and sent directly to Google with your request. Restrict the key to the YouTube Data API for safety.</p>
+<h2>Related tools</h2>
+<ul>
+<li><a href="youtube-tag-generator.html">YouTube Tag Generator</a></li>
+<li><a href="youtube-description-extractor.html">YouTube Description Extractor</a></li>
+<li><a href="youtube-video-statistics.html">YouTube Video Statistics</a></li>
+</ul>
+</section>
+<!-- /seo:guide -->
 </main>
 </body>
 </html>

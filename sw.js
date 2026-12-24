@@ -1,4 +1,4 @@
-const CACHE_NAME = 'make-qr-v8';
+const CACHE_NAME = 'make-qr-v9';
 const CORE_ASSETS = [
     '/',
     '/index.html',

@@ -4,24 +4,32 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4151519079019358" crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Decode Base64 text online. Private, free, no signup.">
-    <meta name="keywords" content="base64 decode, decode base64">
+    <meta name="description" content="Decode a Base64 string to readable UTF-8 text in your browser. Learn how to fix invalid input, URL-safe Base64 and missing padding.">
     <meta name="author" content="Creator QR Code">
-    <title>Base64 Decode | Creator QR Code</title>
+    <title>Base64 Decode to Text Online | Creator QR Code</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
     <link href="../assets/css/tailwind.min.css" rel="stylesheet">
-    <link href="../assets/css/style.css?v=20260729-1" rel="stylesheet">
+    <link href="../assets/css/style.css?v=20261224-1" rel="stylesheet">
     <script src="../assets/js/template-loader.js?v=20260915-2" defer></script>
-    <script src="../assets/js/p1-tools.js?v=20260729-1" defer></script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M1JL3TDJ4B"></script>
+    <script src="../assets/js/p1-tools.js?v=20261224-1" defer></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-257SVV94KB"></script>
     <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-257SVV94KB');
-    gtag('config', 'G-M1JL3TDJ4B');
     </script>
     <link rel="canonical" href="https://creatorqrcode.com/pages/base64-decode.html">
+    <!-- seo:head -->
+    <meta property="og:title" content="Base64 Decode to Text Online">
+    <meta property="og:description" content="Decode a Base64 string to readable UTF-8 text in your browser. Learn how to fix invalid input, URL-safe Base64 and missing padding.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://creatorqrcode.com/pages/base64-decode.html">
+    <meta property="og:site_name" content="Creator QR Code">
+    <meta property="og:image" content="https://creatorqrcode.com/assets/images/og-creator-qr-code.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://creatorqrcode.com/pages/base64-decode.html#app", "name": "Base64 Decode", "url": "https://creatorqrcode.com/pages/base64-decode.html", "description": "Decode a Base64 string to readable UTF-8 text in your browser. Learn how to fix invalid input, URL-safe Base64 and missing padding.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "@id": "https://creatorqrcode.com/#organization", "name": "Creator QR Code", "url": "https://creatorqrcode.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://creatorqrcode.com/"}, {"@type": "ListItem", "position": 2, "name": "Base64 Decode", "item": "https://creatorqrcode.com/pages/base64-decode.html"}]}]}</script>
+    <!-- /seo:head -->
 </head>
 <body class="page-body" data-tool="base64-decode">
 <main class="max-w-4xl mx-auto px-4 py-8">
@@ -35,8 +43,30 @@
 <button type="button" id="b64-run" class="w-full bg-blue-600 text-white py-3 rounded-lg">Decode</button>
 <textarea id="b64-out" rows="6" class="w-full border rounded-lg px-3 py-2" placeholder="Decoded text"></textarea>
 </div>
-
-<p class="mt-10 text-sm text-gray-500 text-center">Free · Private · No signup — processing stays in your browser when possible.</p>
+<!-- seo:guide -->
+<section class="tool-guide">
+<h2>How to use it</h2>
+<ol>
+<li>Paste the Base64 string into the first box.</li>
+<li>Press Decode to see the original text.</li>
+<li>If you get an error, check the fixes below and try again.</li>
+</ol>
+<h2>Fixing &quot;invalid input&quot;</h2>
+<p>Paste only the encoded part. If the string starts with something like data:text/plain;base64, remove everything up to and including the comma. A second common cause is URL-safe Base64, used in JWTs and links, which swaps + for - and / for _. Change those characters back before decoding.</p>
+<p>The decoder expects UTF-8 text. A Base64 string that holds an image, PDF or ZIP file is not text and will fail here. Use the image decoder for pictures.</p>
+<h2>Common questions</h2>
+<h3>Can I decode a JWT with this?</h3>
+<p>Yes, one part at a time. Split the token at the dots and decode the first or second part. This shows the content but does not verify the signature.</p>
+<h3>What does the = at the end mean?</h3>
+<p>It is padding. One or two equals signs show how many bytes were missing from the last group.</p>
+<h2>Related tools</h2>
+<ul>
+<li><a href="base64-encode.html">Base64 Encode</a></li>
+<li><a href="base64-to-image.html">Base64 to Image</a></li>
+<li><a href="json-to-csv.html">JSON to CSV</a></li>
+</ul>
+</section>
+<!-- /seo:guide -->
 </main>
 </body>
 </html>

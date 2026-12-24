@@ -23,8 +23,8 @@ class ImageProcessor {
                         // Draw and compress
                         ctx.fillStyle = options.backgroundColor || 'white';
                         
-                        // If working with transparent PNG, only fill background if specified
-                        if (options.format !== 'image/png' || options.backgroundColor) {
+                        // JPG has no transparency, so give it a background
+                        if (options.format === 'image/jpeg' || !options.format || options.backgroundColor) {
                             ctx.fillRect(0, 0, width, height);
                         }
                         
@@ -61,7 +61,8 @@ class ImageProcessor {
     static async convertToWebP(file, quality = 0.8, lossless = false) {
         return this.compressImage(file, {
             format: 'image/webp',
-            quality: quality,
+            // Chromium browsers write lossless WebP at quality 1.
+            quality: lossless ? 1 : quality,
             outputFileName: file.name.replace(/\.[^/.]+$/, '.webp')
         });
     }
@@ -191,7 +192,9 @@ function initImageProcessing() {
                 
                 if (compressionRatio) {
                     const savingPercent = ImageProcessor.formatPercent(file.size, compressedResult.newSize);
-                    compressionRatio.textContent = `Compression Ratio: ${savingPercent} smaller`;
+                    compressionRatio.textContent = compressedResult.newSize < file.size
+                        ? `Change: ${savingPercent} smaller`
+                        : 'No saving. Keep your original file.';
                 }
                 
                 // Show results section
@@ -216,7 +219,7 @@ function initImageProcessing() {
         });
     }
     
-    if (resetBtn) {
+    if (resetBtn && pngUpload) {
         resetBtn.addEventListener('click', () => {
             pngUpload.value = '';
             compressBtn.disabled = true;
@@ -309,7 +312,7 @@ function initImageProcessing() {
                 // Enable download all button
                 const downloadAllBtn = document.getElementById('download-all-btn');
                 if (downloadAllBtn) {
-                    downloadAllBtn.addEventListener('click', () => {
+                    downloadAllBtn.onclick = () => {
                         if (convertedWebPResults.length === 1) {
                             ImageProcessor.downloadBlob(convertedWebPResults[0]);
                         } else if (convertedWebPResults.length > 1) {
@@ -338,7 +341,7 @@ function initImageProcessing() {
                                 URL.revokeObjectURL(zipUrl);
                             });
                         }
-                    });
+                    };
                 }
             } catch (error) {
                 console.error('Conversion error:', error);

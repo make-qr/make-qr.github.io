@@ -4,32 +4,40 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4151519079019358" crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Free online PNG image compression tool">
-    <meta name="keywords" content="png compression, image compression, compress png online">
+    <meta name="description" content="Re-save a PNG in your browser to remove extra data, and learn which steps really shrink screenshots, logos and photos.">
     <meta name="author" content="Creator QR Code">
-    <title>PNG Compressor - Make QR</title>
+    <title>Compress PNG Online | Creator QR Code</title>
     
     <!-- Favicon -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🖼️</text></svg>">
     
     <!-- Stylesheets -->
     <link href="../assets/css/tailwind.min.css" rel="stylesheet">
-    <link href="../assets/css/style.css?v=20260724-1" rel="stylesheet">
+    <link href="../assets/css/style.css?v=20261224-1" rel="stylesheet">
     
     <!-- Scripts -->
-    <script src="../assets/js/image-processing.js"></script>
+    <script src="../assets/js/image-processing.js?v=20261223-3"></script>
     <script src="../assets/js/template-loader.js?v=20260915-2" defer></script>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M1JL3TDJ4B"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-257SVV94KB"></script>
     <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
 
     gtag('config', 'G-257SVV94KB');
-    gtag('config', 'G-M1JL3TDJ4B');
     </script>
     <link rel="canonical" href="https://creatorqrcode.com/pages/compress-png.html">
+    <!-- seo:head -->
+    <meta property="og:title" content="Compress PNG Online">
+    <meta property="og:description" content="Re-save a PNG in your browser to remove extra data, and learn which steps really shrink screenshots, logos and photos.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://creatorqrcode.com/pages/compress-png.html">
+    <meta property="og:site_name" content="Creator QR Code">
+    <meta property="og:image" content="https://creatorqrcode.com/assets/images/og-creator-qr-code.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://creatorqrcode.com/pages/compress-png.html#app", "name": "PNG Image Compressor", "url": "https://creatorqrcode.com/pages/compress-png.html", "description": "Re-save a PNG in your browser to remove extra data, and learn which steps really shrink screenshots, logos and photos.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "@id": "https://creatorqrcode.com/#organization", "name": "Creator QR Code", "url": "https://creatorqrcode.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://creatorqrcode.com/"}, {"@type": "ListItem", "position": 2, "name": "PNG Image Compressor", "item": "https://creatorqrcode.com/pages/compress-png.html"}]}]}</script>
+    <!-- /seo:head -->
 </head>
 <body class="page-body">
     <!-- Main Content -->
@@ -45,7 +53,7 @@
             </div>
 
             <div class="mb-8">
-                <p class="text-gray-600 text-center">Compress your PNG images without significant quality loss. Perfect for web optimization and faster loading times.</p>
+                <p class="text-gray-600 text-center">Save a PNG again without its extra data. Quality and transparency stay the same.</p>
             </div>
 
             <div class="space-y-6">
@@ -63,29 +71,6 @@
                             <p class="text-sm text-gray-500">PNG files only (max 10MB)</p>
                         </div>
                     </label>
-                </div>
-
-                <!-- Compression Options -->
-                <div class="bg-gray-50 rounded-lg p-6">
-                    <h2 class="text-lg font-semibold text-gray-800 mb-4">Compression Settings</h2>
-                    <div class="space-y-4">
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Quality Level</label>
-                            <input type="range" min="1" max="100" value="80" class="w-full" id="quality-slider">
-                            <div class="flex justify-between text-sm text-gray-500">
-                                <span>Higher Compression</span>
-                                <span>Better Quality</span>
-                            </div>
-                            <div class="mt-1 text-center">
-                                <span class="text-sm font-medium text-gray-700" id="quality-value">80</span>
-                            </div>
-                        </div>
-                        
-                        <div class="flex items-center">
-                            <input type="checkbox" id="preserve-metadata" class="rounded text-blue-600">
-                            <label for="preserve-metadata" class="ml-2 text-sm text-gray-700">Preserve image metadata</label>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- Action Buttons -->
@@ -113,7 +98,7 @@
                             <div class="bg-gray-50 rounded-lg p-4">
                                 <h3 class="font-medium text-gray-700 mb-2">Compressed Image</h3>
                                 <p class="text-sm text-gray-600" id="compressed-size">Size: --</p>
-                                <p class="text-sm text-gray-600" id="compression-ratio">Compression Ratio: --</p>
+                                <p class="text-sm text-gray-600" id="compression-ratio">Change: --</p>
                             </div>
                         </div>
                         <!-- Preview area -->
@@ -141,17 +126,33 @@
                 </div>
             </div>
         </div>
-    </main>
+<!-- seo:guide -->
+<section class="tool-guide">
+<h2>How to use it</h2>
+<ol>
+<li>Choose a PNG up to 10 MB.</li>
+<li>Press Compress Image.</li>
+<li>Compare the original and new size before you download.</li>
+</ol>
+<h2>When this helps, and when it does not</h2>
+<p>PNG is lossless, so the browser saves every pixel again and drops extra data such as metadata. Files from design programs can shrink. A PNG that has already been optimized may stay the same or grow, so compare both sizes and keep the smaller file.</p>
+<p>For a big saving, change something else. Photos stored as PNG often become far smaller as JPG or WebP. Screenshots shrink most when you crop or resize them.</p>
+<h2>Common questions</h2>
+<h3>Is transparency kept?</h3>
+<p>Yes. Clear areas stay clear.</p>
+<h3>Is there any loss of quality?</h3>
+<p>No visible loss. The dimensions and pixels are kept.</p>
+<h2>Related tools</h2>
+<ul>
+<li><a href="convert-to-webp.html">Convert Images to WebP</a></li>
+<li><a href="png-to-jpg.html">PNG to JPG</a></li>
+<li><a href="image-resizer.html">Image Resizer</a></li>
+</ul>
+</section>
+<!-- /seo:guide -->
+</main>
 
     <script>
-        // Update quality value display
-        const qualityInput = document.getElementById('quality-slider');
-        const qualityValue = document.getElementById('quality-value');
-        
-        qualityInput.addEventListener('input', () => {
-            qualityValue.textContent = qualityInput.value;
-        });
-
         // Preview original image
         const pngInput = document.getElementById('png-upload');
         const originalPreview = document.getElementById('original-preview');
