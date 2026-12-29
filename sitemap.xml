@@ -682,8 +682,7 @@
 
     <url>
         <loc>https://creatorqrcode.com/blog/</loc>
-    <lastmod>2026-12-14</lastmod>
-        <lastmod>2026-08-14</lastmod>
+        <lastmod>2026-12-29</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.85</priority>
     </url>
@@ -872,4 +871,5 @@
     <loc>https://creatorqrcode.com/pages/web-text-tools.html</loc>
     <lastmod>2026-12-24</lastmod>
   </url>
+    <url><loc>https://creatorqrcode.com/blog/google-review-qr-code.html</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>

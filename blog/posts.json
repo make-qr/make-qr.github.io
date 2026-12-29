@@ -214,5 +214,14 @@
     "publish": "2026-08-14",
     "cta_href": "/pages/test-tools/index.html",
     "read_min": 4
+  },
+  {
+    "slug": "google-review-qr-code",
+    "title": "How to create a Google review QR code for your business",
+    "description": "Get the free code from your Business Profile, check the location and print a counter sign with a neutral invitation.",
+    "category": "QR Code",
+    "publish": "2026-12-29",
+    "cta_href": "/",
+    "read_min": 2
   }
 ]
