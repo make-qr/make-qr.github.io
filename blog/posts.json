@@ -223,5 +223,14 @@
     "publish": "2026-12-29",
     "cta_href": "/",
     "read_min": 2
+  },
+  {
+    "slug": "youtube-video-qr-code",
+    "title": "How to make a YouTube QR code that starts at the useful part",
+    "description": "Turn a long demonstration into a quick reference on a product label or classroom worksheet.",
+    "category": "QR Code",
+    "publish": "2027-01-01",
+    "cta_href": "/",
+    "read_min": 2
   }
 ]
