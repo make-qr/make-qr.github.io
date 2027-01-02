@@ -191,7 +191,7 @@
     .actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
     .stats { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
     .stats.warn { color: var(--warn); }
-    .preview-title, .bottom-title { margin: 0 0 6px; font-size: 13px; font-weight: 700; }
+    .bottom-title { margin: 0 0 6px; font-size: 13px; font-weight: 700; }
     .preview-content {
       flex: 1;
       min-height: 0;
@@ -216,7 +216,7 @@
     }
     .placed .muted { color: var(--muted); }
     .tabs { display: flex; gap: 4px; margin-bottom: 6px; flex-wrap: wrap; }
-    .tab {
+    .tab, .side-tab {
       padding: 5px 10px;
       border: 1px solid var(--line);
       border-radius: 6px;
@@ -226,7 +226,7 @@
       font-size: 12px;
       font-weight: 700;
     }
-    .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .tab.active, .side-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
     .code-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; }
     .tab-content { display: none; flex: 1; min-height: 0; flex-direction: column; }
     .tab-content.active { display: flex; }
@@ -279,81 +279,77 @@
       overflow: hidden;
     }
     .history-date { color: var(--muted); font-size: 11px; }
-    .sticky-note {
-      position: fixed;
-      z-index: 40;
-      width: 420px;
-      min-width: 280px;
-      left: 16px;
-      top: 56px;
-      background: #fff3a1;
-      color: #3f3a1f;
-      border: 1px solid #ead56a;
-      border-radius: 8px;
-      box-shadow: 3px 6px 16px rgba(0,0,0,.18);
-      padding: 0 8px 8px;
-      display: flex;
-      flex-direction: column;
-    }
-    .sticky-note.collapsed .sticky-body { display: none; }
-    .sticky-handle {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin: 0 -8px 0;
-      padding: 7px 8px;
-      background: #ffe566;
-      border-radius: 8px 8px 0 0;
-      cursor: grab;
-      user-select: none;
-      font-size: 12px;
-      font-weight: 700;
-      color: #6b5b16;
-    }
-    .sticky-note.dragging .sticky-handle { cursor: grabbing; }
-    .sticky-handle button, .sticky-row button, .sticky-kicker button {
-      padding: 3px 7px;
-      font-size: 11px;
-      background: #c9a227;
-    }
-    .sticky-handle button:hover, .sticky-row button:hover, .sticky-kicker button:hover { background: #a88612; }
-    .sticky-body {
-      max-height: calc(100vh - 96px);
-      overflow: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding-top: 6px;
-    }
-    .sticky-note label { margin-bottom: 2px; color: #6b5b16; }
-    .sticky-note input, .sticky-note textarea {
-      background: rgba(255,255,255,.55);
-      border: 1px solid #ead56a;
-      color: #3f3a1f;
-      padding: 6px 8px;
-      font-size: 12px;
-    }
-    .sticky-note textarea { height: 72px; min-height: 56px; resize: vertical; line-height: 1.4; }
-    .sticky-row {
+    .side-tabs { display: flex; gap: 4px; margin-bottom: 8px; flex-wrap: wrap; }
+    .side-pane { display: none; flex: 1; min-height: 0; flex-direction: column; overflow: auto; }
+    .side-pane.active { display: flex; }
+    .pane-tools { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .prompt-options {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 4px;
-      align-items: end;
+      grid-template-columns: 84px minmax(0, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
     }
-    .sticky-link { border-top: 1px dashed #e0cc6a; padding-top: 4px; }
-    .sticky-kicker {
+    #promptTemplate { margin-bottom: 8px; min-height: 84px; }
+    #promptText { margin-bottom: 6px; min-height: 84px; flex: 1.3; }
+    .prompt-hint { margin: 0 0 6px; font-size: 11px; color: var(--muted); }
+    .prompt-hint.warn { color: var(--warn); }
+    .prompt-options input, .prompt-options select { padding: 6px 8px; font-size: 13px; }
+    .note-list {
+      flex: none;
+      max-height: 104px;
+      overflow: auto;
+      margin: 8px 0;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+    .note-item {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: #6b5b16;
+      gap: 8px;
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 400;
+      text-align: left;
     }
-    .sticky-actions { display: flex; gap: 4px; }
-    .sticky-actions button { flex: 1; padding: 6px 8px; font-size: 11px; background: #16a34a; }
-    .dark .sticky-note { background: #d4c15a; border-color: #b8a43d; color: #2d2912; }
-    .dark .sticky-handle { background: #c9b24a; }
+    .note-item:last-child { border-bottom: none; }
+    .note-item:hover { background: var(--code); }
+    .note-item.active { background: var(--code); box-shadow: inset 3px 0 0 var(--accent); font-weight: 700; }
+    .note-item span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .note-item span:last-child { color: var(--muted); font-size: 11px; font-weight: 400; }
+    .note-field {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr) auto;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .note-field label { margin: 0; }
+    .note-field input { padding: 6px 8px; font-size: 13px; }
+    .profile-list { margin-top: 0; }
+    .profile-detail { flex: 1; min-height: 120px; overflow: auto; margin-bottom: 8px; }
+    .profile-row {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) auto;
+      gap: 6px;
+      align-items: center;
+      padding: 4px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .profile-row:last-child { border-bottom: none; }
+    .profile-row b { font-size: 12px; }
+    .profile-row span { overflow-wrap: anywhere; }
+    .note-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .note-head label { margin: 0; }
+    #textBody { min-height: 90px; margin-bottom: 8px; }
+    #noteText, #promptText, #promptTemplate, #textBody { font-size: 13px; }
+    #noteText { min-height: 90px; }
     .toast {
       position: fixed;
       right: 12px;
@@ -372,8 +368,9 @@
       .workspace, .bottom, .password-row, .link-grid { grid-template-columns: 1fr; }
       textarea { min-height: 160px; }
       .preview-content, pre, #historyItems { min-height: 140px; }
-      .sticky-note { width: calc(100vw - 24px); }
       .hint { margin-left: 0; }
+      #promptText, #textBody { min-height: 280px; }
+      #promptTemplate { min-height: 210px; }
     }
   </style>
 </head>
@@ -389,45 +386,6 @@
         <input type="checkbox" id="darkMode">
       </label>
     </header>
-
-    <aside class="sticky-note" id="stickyNoteCard">
-      <div class="sticky-handle" id="stickyHandle" tabindex="0">
-        <span>Ghi chú — các link đang dùng</span>
-        <button type="button" id="stickyToggle" title="Thu gọn / mở">−</button>
-      </div>
-      <div class="sticky-body" id="stickyBody">
-        <div>
-          <label for="stickySite">Nơi đăng</label>
-          <div class="sticky-row">
-            <input type="text" id="stickySite" placeholder="Forum, web 2.0, blog...">
-            <button type="button" data-copy-sticky="stickySite">Copy</button>
-          </div>
-        </div>
-        <div>
-          <label for="stickyUser">Username</label>
-          <div class="sticky-row">
-            <input type="text" id="stickyUser" autocomplete="off" placeholder="Tài khoản">
-            <button type="button" data-copy-sticky="stickyUser">Copy</button>
-          </div>
-        </div>
-        <div>
-          <label for="stickyPassword">Mật khẩu</label>
-          <div class="sticky-row">
-            <input type="text" id="stickyPassword" spellcheck="false" autocomplete="off" placeholder="Mật khẩu">
-            <button type="button" data-copy-sticky="stickyPassword">Copy</button>
-          </div>
-        </div>
-        <div id="stickyLinks"></div>
-        <div class="sticky-actions">
-          <button type="button" id="stickyCopyAll">Copy tất cả</button>
-          <button type="button" id="stickyTakePassword">Lấy mật khẩu</button>
-        </div>
-        <div>
-          <label for="stickyNote">Ghi chú thêm</label>
-          <textarea id="stickyNote" placeholder="Checklist, trạng thái bài, lưu ý..."></textarea>
-        </div>
-      </div>
-    </aside>
 
     <section class="workspace">
       <div class="panel editor">
@@ -460,9 +418,92 @@
       </div>
 
       <div class="panel">
-        <h3 class="preview-title">Xem trước kết quả</h3>
-        <div class="preview-content" id="previewContent"></div>
-        <ul class="placed" id="placedList"></ul>
+        <div class="side-tabs">
+          <button type="button" class="side-tab active" data-pane="preview" aria-pressed="true">Xem trước</button>
+          <button type="button" class="side-tab" data-pane="notes" aria-pressed="false">Ghi chú</button>
+          <button type="button" class="side-tab" data-pane="prompt" aria-pressed="false">Câu lệnh AI</button>
+          <button type="button" class="side-tab" data-pane="profiles" aria-pressed="false">Hồ sơ mẫu</button>
+          <button type="button" class="side-tab" data-pane="texts" aria-pressed="false">Bài viết</button>
+        </div>
+
+        <div class="side-pane active" id="pane-preview">
+          <div class="preview-content" id="previewContent"></div>
+          <ul class="placed" id="placedList"></ul>
+        </div>
+
+        <div class="side-pane" id="pane-notes">
+          <div class="pane-tools">
+            <button type="button" class="tiny" id="noteNew">+ Nháp mới</button>
+            <button type="button" class="secondary tiny" id="noteCopyAll">Copy tất cả</button>
+            <button type="button" class="secondary tiny" id="noteTakePassword">Lấy mật khẩu</button>
+            <button type="button" class="secondary tiny" id="noteDelete">Xóa nháp</button>
+          </div>
+          <div class="note-list" id="noteList"></div>
+          <div class="note-field">
+            <label for="noteSite">Nơi đăng</label>
+            <input type="text" id="noteSite" placeholder="Forum, web 2.0, blog...">
+            <button type="button" class="tiny" data-copy-note="site">Copy</button>
+          </div>
+          <div class="note-field">
+            <label for="noteUser">Username</label>
+            <input type="text" id="noteUser" autocomplete="off" placeholder="Tài khoản">
+            <button type="button" class="tiny" data-copy-note="user">Copy</button>
+          </div>
+          <div class="note-field">
+            <label for="notePassword">Mật khẩu</label>
+            <input type="text" id="notePassword" spellcheck="false" autocomplete="off" placeholder="Mật khẩu">
+            <button type="button" class="tiny" data-copy-note="password">Copy</button>
+          </div>
+          <div class="note-head">
+            <label for="noteText">Nội dung nháp (tự lưu khi gõ)</label>
+            <button type="button" class="tiny" data-copy-note="note">Copy</button>
+          </div>
+          <textarea id="noteText" placeholder="Viết nháp, checklist, trạng thái bài, lưu ý..."></textarea>
+        </div>
+
+        <div class="side-pane" id="pane-prompt">
+          <div class="prompt-options">
+            <div>
+              <label for="promptWords">Số từ</label>
+              <input type="number" id="promptWords" min="10" max="2000" value="50">
+            </div>
+            <div>
+              <label for="promptLink">Từ khóa và link dùng</label>
+              <select id="promptLink"></select>
+            </div>
+          </div>
+          <div class="note-head">
+            <label for="promptTemplate">Mẫu câu lệnh (sửa một lần, dùng mãi)</label>
+            <button type="button" class="secondary tiny" id="promptReset">Về mẫu gốc</button>
+          </div>
+          <textarea id="promptTemplate"></textarea>
+          <div class="note-head">
+            <label for="promptText">Câu lệnh hoàn chỉnh (sửa thẳng được)</label>
+            <button type="button" class="secondary tiny" id="promptRefill" hidden>Lấy lại từ mẫu</button>
+          </div>
+          <textarea id="promptText"></textarea>
+          <p class="prompt-hint" id="promptHint"></p>
+          <button type="button" id="promptCopy">Copy câu lệnh</button>
+        </div>
+
+        <div class="side-pane" id="pane-profiles">
+          <p class="prompt-hint">Nhân vật hư cấu, chỉ dùng làm mẫu giảng dạy.</p>
+          <div class="note-list profile-list" id="profileList"></div>
+          <div class="profile-detail" id="profileDetail"></div>
+          <button type="button" id="profileCopy">Copy cả hồ sơ</button>
+        </div>
+
+        <div class="side-pane" id="pane-texts">
+          <div class="pane-tools">
+            <button type="button" class="tiny" id="textNew">+ Bài mới</button>
+            <button type="button" class="secondary tiny" id="textDownload">Tải .txt</button>
+            <button type="button" class="secondary tiny" id="textDelete">Xóa bài</button>
+          </div>
+          <div class="note-list" id="textList"></div>
+          <label for="textBody">Nội dung bài (tự lưu, dòng đầu là tên bài)</label>
+          <textarea id="textBody" placeholder="Dán bài viết vào đây để lưu..."></textarea>
+          <button type="button" id="textCopy">Copy bài</button>
+        </div>
       </div>
     </section>
 
@@ -516,7 +557,23 @@
     const DRAFT_KEY = "copyCode1Draft";
     const HISTORY_KEY = "copyCode1History";
     const THEME_KEY = "copyCode1Dark";
-    const NOTE_KEY = "copyCode1Sticky";
+    const OLD_NOTE_KEY = "copyCode1Sticky";
+    const NOTES_KEY = "copyCode1Notes";
+    const TEXTS_KEY = "copyCode1Texts";
+    const PANE_KEY = "copyCode1Pane";
+    const WORDS_KEY = "copyCode1PromptWords";
+    const TEMPLATE_KEY = "copyCode1PromptTemplate";
+    const MANUAL_KEY = "copyCode1PromptManual";
+    const DEFAULT_TEMPLATE = [
+      "Hãy trả lời bài viết dưới đây khoảng {số từ} từ, bằng đúng ngôn ngữ của bài viết.",
+      "Sau đó giới thiệu tự nhiên từ khóa kèm đúng link đích của nó:",
+      "{từ khóa và link}",
+      "Giữ nguyên từng chữ của từ khóa, không dịch, không đổi link.",
+      "Chỉ trả về nội dung trả lời, không giải thích thêm.",
+      "",
+      "Bài viết:",
+      ""
+    ].join("\n");
     const LEGACY_FLAG = "copyCode1LegacyDone";
     const KIND_LABEL = {
       exact: "chính xác",
@@ -535,15 +592,66 @@
     const stats = document.getElementById("stats");
     const darkMode = document.getElementById("darkMode");
     const toast = document.getElementById("toast");
-    const stickyCard = document.getElementById("stickyNoteCard");
-    const stickyHandle = document.getElementById("stickyHandle");
-    const stickyLinks = document.getElementById("stickyLinks");
-    const stickyFields = {
-      site: document.getElementById("stickySite"),
-      user: document.getElementById("stickyUser"),
-      password: document.getElementById("stickyPassword"),
-      note: document.getElementById("stickyNote")
+    const promptWords = document.getElementById("promptWords");
+    const promptLink = document.getElementById("promptLink");
+    const promptText = document.getElementById("promptText");
+    const promptTemplate = document.getElementById("promptTemplate");
+    const promptHint = document.getElementById("promptHint");
+    const promptRefill = document.getElementById("promptRefill");
+    let promptIsManual = false;
+    const noteList = document.getElementById("noteList");
+    const noteDelete = document.getElementById("noteDelete");
+    const noteFields = {
+      site: document.getElementById("noteSite"),
+      user: document.getElementById("noteUser"),
+      password: document.getElementById("notePassword"),
+      note: document.getElementById("noteText")
     };
+    const textList = document.getElementById("textList");
+    const textBody = document.getElementById("textBody");
+    const textDelete = document.getElementById("textDelete");
+    let texts = { active: "", items: [] };
+    let notes = { active: "", items: [] };
+
+    // Nhân vật hư cấu, chỉ dùng làm mẫu giảng dạy. Email dùng tên miền dành riêng cho ví dụ.
+    const PROFILES = [
+      {"name": "Emily Carter", "display": "Emily Makes Logos", "born": "1996", "place": "Portland, USA", "job": "Graphic designer", "education": "BA in Graphic Design", "skills": "Logo design, typography, packaging", "hobbies": "Sketching, hiking, old posters", "bio": "I design logos and packaging for small shops. I like warm colors, simple shapes and ideas that fit on a napkin."},
+      {"name": "Olivia Bennett", "display": "Miss Olivia English", "born": "1990", "place": "Bristol, UK", "job": "English teacher", "education": "BA in English Language Teaching", "skills": "Lesson planning, public speaking, grammar coaching", "hobbies": "Reading, board games, baking", "bio": "I teach English to teenagers. I believe a little practice every day beats one long lesson a week."},
+      {"name": "Grace Mitchell", "display": "Grace Bakes Bread", "born": "1985", "place": "Dublin, Ireland", "job": "Bakery owner", "education": "Diploma in Baking and Pastry", "skills": "Sourdough, recipe writing, team management", "hobbies": "Farmers markets, gardening", "bio": "I run a small neighborhood bakery. I share easy recipes for people who have never touched yeast before."},
+      {"name": "Hannah Brooks", "display": "Hannah on the Trail", "born": "1998", "place": "Denver, USA", "job": "Hiking guide", "education": "BSc in Outdoor Education", "skills": "First aid, map reading, group leadership", "hobbies": "Camping, trail running, birdwatching", "bio": "I lead beginner hikes on weekends. My favorite part is the quiet hour just after sunrise."},
+      {"name": "Sophie Turnbull", "display": "Sophie Counts Pennies", "born": "1992", "place": "Leeds, UK", "job": "Accountant", "education": "BSc in Accounting", "skills": "Budgeting, spreadsheets, tax basics", "hobbies": "Crosswords, cycling, thrift shopping", "bio": "I work with numbers all day and still enjoy it. I write about simple budgets for young families."},
+      {"name": "Chloe Ramsey", "display": "Chloe Codes Slowly", "born": "2000", "place": "Toronto, Canada", "job": "Junior web developer", "education": "Diploma in Web Development", "skills": "HTML, CSS, JavaScript", "hobbies": "Video games, houseplants, coffee", "bio": "I am new to web development and take notes on everything. I explain what I learn in plain words."},
+      {"name": "Natalie Hughes", "display": "Natalie Grows Things", "born": "1979", "place": "Christchurch, New Zealand", "job": "Garden designer", "education": "Certificate in Horticulture", "skills": "Planting plans, soil care, pruning", "hobbies": "Seed swapping, pottery", "bio": "I have planned small gardens for many years. Balconies and tiny yards are my favorite challenge."},
+      {"name": "Lauren Fisher", "display": "Lauren Takes Photos", "born": "1995", "place": "Brighton, UK", "job": "Freelance photographer", "education": "BA in Photography", "skills": "Portraits, photo editing, lighting", "hobbies": "Sea swimming, film cameras", "bio": "I photograph people and the coast. I love early light and moments nobody planned."},
+      {"name": "Megan Doyle", "display": "Megan Moves Gently", "born": "1987", "place": "Cork, Ireland", "job": "Yoga instructor", "education": "Certificate in Yoga Teaching", "skills": "Breathing exercises, class planning, stretching", "hobbies": "Walking, tea, journaling", "bio": "I teach yoga to beginners and office workers. Slow and steady is the whole idea."},
+      {"name": "Abigail Foster", "display": "Abby Reads Data", "born": "1999", "place": "Chicago, USA", "job": "Data analyst", "education": "BSc in Statistics", "skills": "SQL, charts, spreadsheets", "hobbies": "Chess, podcasts, running", "bio": "I turn messy tables into clear charts. I like questions that start with \"how many\"."},
+      {"name": "Claire Donovan", "display": "Claire Plans Parties", "born": "1989", "place": "Sydney, Australia", "job": "Event planner", "education": "BA in Event Management", "skills": "Scheduling, budgeting, supplier contact", "hobbies": "Live music, cooking for friends", "bio": "I plan small weddings and community events. My checklist has a checklist."},
+      {"name": "Rebecca Stone", "display": "Becca Fixes Bikes", "born": "1993", "place": "Minneapolis, USA", "job": "Bicycle mechanic", "education": "Certificate in Bicycle Repair", "skills": "Wheel building, repairs, customer service", "hobbies": "Bike touring, woodworking", "bio": "I fix bicycles and teach basic repairs. Everyone should be able to change a flat tire."},
+      {"name": "Julia Whitman", "display": "Julia Writes Letters", "born": "1982", "place": "Edinburgh, UK", "job": "Copywriter", "education": "MA in Creative Writing", "skills": "Editing, storytelling, interviews", "hobbies": "Libraries, long train rides", "bio": "I write for small brands that want to sound human. Short sentences are my favorite kind."},
+      {"name": "Erin Gallagher", "display": "Nurse Erin Explains", "born": "1991", "place": "Galway, Ireland", "job": "Community nurse", "education": "BSc in Nursing", "skills": "Patient care, communication, first aid", "hobbies": "Choir singing, knitting", "bio": "I visit patients at home. In my free time I write about staying organized during busy shifts."},
+      {"name": "Madison Clarke", "display": "Maddie Travels Light", "born": "1997", "place": "Melbourne, Australia", "job": "Travel writer", "education": "BA in Journalism", "skills": "Writing, route planning, interviews", "hobbies": "Street food, museums, surfing", "bio": "I travel with one small bag and a notebook. I write about slow trips and friendly towns."},
+      {"name": "Victoria Lane", "display": "Vicky Loves Languages", "born": "1986", "place": "Ottawa, Canada", "job": "Translator", "education": "MA in Translation Studies", "skills": "French, Spanish, proofreading", "hobbies": "Foreign films, calligraphy", "bio": "I translate books and brochures. I collect words that have no neat match in English."},
+      {"name": "Amelia Hayes", "display": "Amelia Builds Rooms", "born": "1994", "place": "Auckland, New Zealand", "job": "Interior designer", "education": "BA in Interior Design", "skills": "Space planning, color matching, 3D sketching", "hobbies": "Flea markets, painting", "bio": "I help people make small homes feel bigger. Good light comes before new furniture."},
+      {"name": "Rachel Morgan", "display": "Rachel Runs a Shop", "born": "1983", "place": "Cardiff, UK", "job": "Gift shop owner", "education": "Diploma in Business Management", "skills": "Sales, stock control, window display", "hobbies": "Candle making, local history", "bio": "I own a little gift shop full of handmade things. I share honest notes about running a small business."},
+      {"name": "Leah Sanders", "display": "Leah and the Lab", "born": "2001", "place": "Boston, USA", "job": "Biology student", "education": "BSc in Biology (in progress)", "skills": "Lab work, note taking, presentations", "hobbies": "Aquariums, volleyball", "bio": "I study biology and love explaining it with drawings. Ask me about fungi."},
+      {"name": "Isabel Warren", "display": "Isabel Teaches Music", "born": "1988", "place": "Vancouver, Canada", "job": "Piano teacher", "education": "BMus in Piano Performance", "skills": "Piano, music theory, working with children", "hobbies": "Jazz records, snowshoeing", "bio": "I teach piano to children and brave adults. Mistakes are part of the song."}
+    ];
+    const PROFILE_FIELDS = [
+      ["name", "Họ tên", "Name"],
+      ["display", "Tên giới thiệu", "Display name"],
+      ["bio", "Giới thiệu", "About"],
+      ["born", "Năm sinh", "Born"],
+      ["place", "Nơi ở", "Location"],
+      ["job", "Nghề nghiệp", "Job"],
+      ["email", "Email mẫu", "Email"],
+      ["education", "Học vấn", "Education"],
+      ["skills", "Kỹ năng", "Skills"],
+      ["hobbies", "Sở thích", "Hobbies"]
+    ];
+    PROFILES.forEach((item) => {
+      item.email = item.name.toLowerCase().replace(/\s+/g, ".") + "@example.com";
+    });
+    let profileIndex = 0;
 
     const DEMO_CONTENT = [
       "Đây là bài viết mẫu về từ khóa chính. Công cụ giúp soạn một bài, rồi gắn nhiều anchor text khác nhau, mỗi anchor một link riêng, trước khi copy sang diễn đàn, blog hoặc trang web 2.0.",
@@ -871,26 +979,29 @@
       }).join("");
     }
 
-    function renderStickyLinks(rows) {
-      const used = rows.filter((row) => row.anchor || row.url);
-      if (!used.length) {
-        stickyLinks.innerHTML = '<p class="empty-links">Chưa có link để copy.</p>';
-        return;
-      }
-      stickyLinks.innerHTML = used.map((row, index) => `<div class="sticky-link">
-        <div class="sticky-kicker">
-          <span>Link ${index + 1}${row.kind ? " · " + escapeHtml(KIND_LABEL[row.kind] || "") : ""}</span>
-          <button type="button" data-copy-kind="html" data-i="${index}">Copy thẻ</button>
-        </div>
-        <div class="sticky-row">
-          <input type="text" readonly value="${escapeHtml(row.anchor)}">
-          <button type="button" data-copy-kind="anchor" data-i="${index}">Copy</button>
-        </div>
-        <div class="sticky-row">
-          <input type="text" readonly value="${escapeHtml(row.url)}">
-          <button type="button" data-copy-kind="url" data-i="${index}">Copy</button>
-        </div>
-      </div>`).join("");
+    function buildPrompt(links, words) {
+      const list = links.map((link) => `- "${link.anchor}": ${safeUrl(link.url)}`).join("\n") ||
+        "(chưa điền từ khóa và link đích)";
+      return promptTemplate.value.normalize("NFC")
+        .replace(/\{\s*(số từ|từ khóa và link)\s*\}/gi, (match, name) =>
+          name.toLowerCase() === "số từ" ? String(words) : list);
+    }
+
+    function renderPrompt(rows) {
+      const ready = rows.filter((row) => row.anchor && row.url);
+      const chosen = ready.find((row) => row.id === promptLink.value);
+      promptLink.innerHTML = option("", ready.length ? `Tất cả (${ready.length} link)` : "Chưa có đủ từ khóa và link đích", chosen ? chosen.id : "") +
+        ready.map((row) => option(row.id, `${row.anchor} → ${row.url}`, chosen ? chosen.id : "")).join("");
+      const built = buildPrompt(chosen ? [chosen] : ready, clampInt(promptWords.value || 50, 50, 10, 2000));
+      if (!promptIsManual) promptText.value = built;
+      promptRefill.hidden = !promptIsManual;
+      const hasLinkSlot = /\{\s*từ khóa và link\s*\}/i.test(promptTemplate.value.normalize("NFC"));
+      promptHint.className = promptIsManual || !hasLinkSlot ? "prompt-hint warn" : "prompt-hint";
+      promptHint.textContent = promptIsManual
+        ? "Đang dùng bản sửa tay, không tự đổi theo mẫu, từ khóa hay số từ."
+        : hasLinkSlot
+          ? "Trang tự điền {số từ} và {từ khóa và link} trong mẫu."
+          : "Mẫu thiếu {từ khóa và link} nên câu lệnh chưa có link.";
     }
 
     function htmlOf(content, placements) {
@@ -951,7 +1062,7 @@
       previewContent.innerHTML = content ? htmlOf(content, placements) : "Nội dung xem trước sẽ hiện ở đây.";
       updateHints(rows, content, placements);
       renderPlaced(rows, placements);
-      renderStickyLinks(rows.filter((row) => row.anchor || row.url));
+      renderPrompt(rows);
 
       const words = countWords(content);
       const linked = placements.length;
@@ -1165,96 +1276,199 @@
       generate();
     }
 
-    function defaultStickyState() {
-      const width = 420;
-      const view = window.innerWidth || 1200;
-      const x = Math.max(16, view - width - 16);
+    function blankNote(raw) {
+      const data = raw && typeof raw === "object" ? raw : {};
       return {
-        x,
-        y: 56,
-        site: "",
-        user: "",
-        password: "",
-        note: "",
-        collapsed: view < 900
+        id: String(data.id || uid()),
+        site: String(data.site || ""),
+        user: String(data.user || ""),
+        password: String(data.password || ""),
+        note: String(data.note || ""),
+        updated: data.updated || new Date().toISOString()
       };
     }
 
-    function readStickyState() {
+    function readOldNote() {
+      const raw = storageGet(OLD_NOTE_KEY);
+      if (!raw) return blankNote();
       try {
-        const raw = storageGet(NOTE_KEY);
-        if (!raw) return defaultStickyState();
         const parsed = JSON.parse(raw);
-        return parsed && typeof parsed === "object"
-          ? { ...defaultStickyState(), ...parsed }
-          : { ...defaultStickyState(), note: String(raw) };
+        return blankNote(parsed && typeof parsed === "object" ? parsed : { note: raw });
       } catch (e) {
-        return defaultStickyState();
+        return blankNote({ note: raw });
       }
     }
 
-    function clampStickyPos(x, y) {
-      const maxX = Math.max(8, window.innerWidth - stickyCard.offsetWidth - 8);
-      const maxY = Math.max(8, window.innerHeight - 48);
-      return {
-        x: Math.min(Math.max(8, x), maxX),
-        y: Math.min(Math.max(8, y), maxY)
-      };
+    function readNotes() {
+      let items = [];
+      let active = "";
+      try {
+        const parsed = JSON.parse(storageGet(NOTES_KEY) || "null");
+        if (parsed && Array.isArray(parsed.items)) {
+          items = parsed.items.map(blankNote);
+          active = parsed.active;
+        }
+      } catch (e) { items = []; }
+      if (!items.length) items = [readOldNote()];
+      if (!items.some((item) => item.id === active)) active = items[0].id;
+      return { active, items };
     }
 
-    function applyStickyPos(x, y) {
-      const pos = clampStickyPos(x, y);
-      stickyCard.style.left = pos.x + "px";
-      stickyCard.style.top = pos.y + "px";
-      return pos;
+    function activeNote() {
+      return notes.items.find((item) => item.id === notes.active);
     }
 
-    function currentStickyState() {
-      const left = parseFloat(stickyCard.style.left) || 16;
-      const top = parseFloat(stickyCard.style.top) || 56;
-      return {
-        x: left,
-        y: top,
-        site: stickyFields.site.value,
-        user: stickyFields.user.value,
-        password: stickyFields.password.value,
-        note: stickyFields.note.value,
-        collapsed: stickyCard.classList.contains("collapsed")
-      };
+    function saveNotes() {
+      if (!storageSet(NOTES_KEY, JSON.stringify(notes))) showToast("Không lưu được nháp trên trình duyệt này");
     }
 
-    function saveStickyState() {
-      storageSet(NOTE_KEY, JSON.stringify(currentStickyState()));
+    function noteTitle(item) {
+      const firstLine = item.note.split("\n").map((line) => line.trim()).find(Boolean);
+      return (firstLine || item.site || item.user || "Nháp trống").slice(0, 80);
     }
 
-    function loadStickyState() {
-      const state = readStickyState();
-      stickyFields.site.value = state.site || "";
-      stickyFields.user.value = state.user || "";
-      stickyFields.password.value = state.password || "";
-      stickyFields.note.value = state.note || "";
-      stickyCard.classList.toggle("collapsed", !!state.collapsed);
-      document.getElementById("stickyToggle").textContent = state.collapsed ? "+" : "−";
-      requestAnimationFrame(() => applyStickyPos(state.x, state.y));
-    }
-
-    function stickyBundle() {
-      const rows = readRows().filter((row) => row.anchor || row.url);
-      const lines = [];
-      if (stickyFields.site.value) lines.push("Nơi đăng: " + stickyFields.site.value);
-      if (stickyFields.user.value) lines.push("Username: " + stickyFields.user.value);
-      if (stickyFields.password.value) lines.push("Mật khẩu: " + stickyFields.password.value);
-      if (lines.length) lines.push("");
-      rows.forEach((row, index) => {
-        lines.push(`${index + 1}. ${row.anchor}`);
-        lines.push(row.url);
-        lines.push("");
+    function shortDate(value) {
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? "" : date.toLocaleString("vi-VN", {
+        day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"
       });
-      if (stickyFields.note.value) {
-        lines.push("Ghi chú:");
-        lines.push(stickyFields.note.value);
-      }
+    }
+
+    function renderNoteList() {
+      noteList.innerHTML = notes.items.map((item) => {
+        const when = shortDate(item.updated);
+        return `<button type="button" class="note-item${item.id === notes.active ? " active" : ""}" data-note="${escapeHtml(item.id)}">
+          <span>${escapeHtml(noteTitle(item))}</span><span>${escapeHtml(when)}</span>
+        </button>`;
+      }).join("");
+    }
+
+    function showNotes() {
+      const item = activeNote();
+      Object.keys(noteFields).forEach((key) => {
+        if (noteFields[key].value !== item[key]) noteFields[key].value = item[key];
+      });
+      renderNoteList();
+    }
+
+    function updateNote() {
+      const item = activeNote();
+      Object.keys(noteFields).forEach((key) => { item[key] = noteFields[key].value; });
+      item.updated = new Date().toISOString();
+      saveNotes();
+      renderNoteList();
+    }
+
+    function disarm(button) {
+      if (button.dataset.armed !== "1") return;
+      button.dataset.armed = "";
+      button.textContent = button.dataset.label;
+    }
+
+    function noteBundle() {
+      const item = activeNote();
+      const lines = [];
+      if (item.site) lines.push("Nơi đăng: " + item.site);
+      if (item.user) lines.push("Username: " + item.user);
+      if (item.password) lines.push("Mật khẩu: " + item.password);
+      const links = listText(readRows());
+      if (links) lines.push("", links);
+      if (item.note) lines.push("", "Ghi chú:", item.note);
       return lines.join("\n").trim();
+    }
+
+    function blankText(raw) {
+      const data = raw && typeof raw === "object" ? raw : {};
+      return {
+        id: String(data.id || uid()),
+        text: String(data.text || ""),
+        updated: data.updated || new Date().toISOString()
+      };
+    }
+
+    function readTexts() {
+      let items = [];
+      let active = "";
+      try {
+        const parsed = JSON.parse(storageGet(TEXTS_KEY) || "null");
+        if (parsed && Array.isArray(parsed.items)) {
+          items = parsed.items.map(blankText);
+          active = parsed.active;
+        }
+      } catch (e) { items = []; }
+      if (!items.length) items = [blankText()];
+      if (!items.some((item) => item.id === active)) active = items[0].id;
+      return { active, items };
+    }
+
+    function activeText() {
+      return texts.items.find((item) => item.id === texts.active);
+    }
+
+    function saveTexts() {
+      if (!storageSet(TEXTS_KEY, JSON.stringify(texts))) {
+        showToast("Chưa lưu được, bộ nhớ trình duyệt đầy. Hãy tải .txt hoặc xóa bớt bài");
+      }
+    }
+
+    function textTitle(item) {
+      return (item.text.split("\n").map((line) => line.trim()).find(Boolean) || "Bài trống").slice(0, 80);
+    }
+
+    function renderTextList() {
+      textList.innerHTML = texts.items.map((item) =>
+        `<button type="button" class="note-item${item.id === texts.active ? " active" : ""}" data-text="${escapeHtml(item.id)}">
+          <span>${escapeHtml(textTitle(item))}</span><span>${escapeHtml(shortDate(item.updated))}</span>
+        </button>`).join("");
+    }
+
+    function showTexts() {
+      if (textBody.value !== activeText().text) textBody.value = activeText().text;
+      renderTextList();
+    }
+
+    function downloadText() {
+      const item = activeText();
+      if (!item.text.trim()) {
+        showToast("Bài đang trống");
+        return;
+      }
+      const url = URL.createObjectURL(new Blob([item.text], { type: "text/plain;charset=utf-8" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = (textTitle(item).replace(/[\\/:*?"<>|\u0000-\u001f]/g, " ").trim().slice(0, 60).trim() || "bai-viet") + ".txt";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderProfiles() {
+      document.getElementById("profileList").innerHTML = PROFILES.map((item, index) =>
+        `<button type="button" class="note-item${index === profileIndex ? " active" : ""}" data-profile="${index}">
+          <span>${escapeHtml(item.name)}</span><span>${escapeHtml(item.job)}</span>
+        </button>`).join("");
+      const item = PROFILES[profileIndex];
+      document.getElementById("profileDetail").innerHTML = PROFILE_FIELDS.map(([key, label]) =>
+        `<div class="profile-row"><b>${label}</b><span>${escapeHtml(item[key])}</span>
+          <button type="button" class="tiny" data-copy-profile="${key}">Copy</button></div>`).join("");
+    }
+
+    function profileText(item) {
+      return ["Sample profile (fictional character, for teaching only)"]
+        .concat(PROFILE_FIELDS.map(([key, , label]) => `${label}: ${item[key]}`)).join("\n");
+    }
+
+    function showPane(name) {
+      const known = ["preview", "notes", "prompt", "profiles", "texts"].includes(name) ? name : "preview";
+      document.querySelectorAll(".side-tab").forEach((tab) => {
+        const on = tab.dataset.pane === known;
+        tab.classList.toggle("active", on);
+        tab.setAttribute("aria-pressed", String(on));
+      });
+      document.querySelectorAll(".side-pane").forEach((pane) => {
+        pane.classList.toggle("active", pane.id === "pane-" + known);
+      });
     }
 
     function applyTheme(isDark) {
@@ -1272,8 +1486,8 @@
       button.dataset.armed = "1";
       button.dataset.label = button.textContent;
       button.textContent = "Bấm lần nữa";
-      clearTimeout(arm.timer);
-      arm.timer = setTimeout(() => {
+      clearTimeout(button.armTimer);
+      button.armTimer = setTimeout(() => {
         if (button.dataset.armed === "1") {
           button.dataset.armed = "";
           button.textContent = button.dataset.label;
@@ -1403,64 +1617,172 @@
       }
     });
 
-    let drag = null;
-    function startStickyDrag(event) {
-      if (event.target.closest("button")) return;
-      if (event.type === "mousedown" && event.button !== 0) return;
-      const rect = stickyCard.getBoundingClientRect();
-      drag = { dx: event.clientX - rect.left, dy: event.clientY - rect.top };
-      stickyCard.classList.add("dragging");
-      event.preventDefault();
-    }
-    function moveStickyDrag(event) {
-      if (!drag) return;
-      applyStickyPos(event.clientX - drag.dx, event.clientY - drag.dy);
-    }
-    function endStickyDrag() {
-      if (!drag) return;
-      drag = null;
-      stickyCard.classList.remove("dragging");
-      saveStickyState();
-    }
-    stickyHandle.addEventListener("pointerdown", startStickyDrag);
-    window.addEventListener("pointermove", moveStickyDrag);
-    window.addEventListener("pointerup", endStickyDrag);
-    window.addEventListener("pointercancel", endStickyDrag);
-
-    document.getElementById("stickyToggle").addEventListener("click", (event) => {
-      event.stopPropagation();
-      stickyCard.classList.toggle("collapsed");
-      document.getElementById("stickyToggle").textContent =
-        stickyCard.classList.contains("collapsed") ? "+" : "−";
-      saveStickyState();
-    });
-    Object.values(stickyFields).forEach((field) => field.addEventListener("input", saveStickyState));
-    stickyCard.querySelectorAll("[data-copy-sticky]").forEach((button) => {
-      button.addEventListener("click", () => {
-        copyText(document.getElementById(button.dataset.copySticky).value, "Đã copy");
+    document.querySelectorAll(".side-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        showPane(tab.dataset.pane);
+        storageSet(PANE_KEY, tab.dataset.pane);
       });
     });
-    stickyLinks.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-copy-kind]");
+
+    promptWords.addEventListener("input", () => {
+      storageSet(WORDS_KEY, promptWords.value);
+      renderPrompt(readRows());
+    });
+    promptWords.addEventListener("change", () => {
+      promptWords.value = clampInt(promptWords.value || 50, 50, 10, 2000);
+      storageSet(WORDS_KEY, promptWords.value);
+      renderPrompt(readRows());
+    });
+    promptTemplate.addEventListener("input", () => {
+      storageSet(TEMPLATE_KEY, promptTemplate.value === DEFAULT_TEMPLATE ? "" : promptTemplate.value);
+      renderPrompt(readRows());
+    });
+    promptText.addEventListener("input", () => {
+      promptIsManual = true;
+      storageSet(MANUAL_KEY, JSON.stringify({ text: promptText.value }));
+      renderPrompt(readRows());
+    });
+    function dropManualPrompt() {
+      promptIsManual = false;
+      storageSet(MANUAL_KEY, "");
+    }
+    promptRefill.addEventListener("click", () => {
+      arm(promptRefill, () => {
+        dropManualPrompt();
+        renderPrompt(readRows());
+        showToast("Đã lấy lại từ mẫu");
+      });
+    });
+    document.getElementById("promptReset").addEventListener("click", (event) => {
+      arm(event.currentTarget, () => {
+        promptTemplate.value = DEFAULT_TEMPLATE;
+        storageSet(TEMPLATE_KEY, "");
+        dropManualPrompt();
+        renderPrompt(readRows());
+        showToast("Đã về mẫu gốc");
+      });
+    });
+    promptLink.addEventListener("change", () => renderPrompt(readRows()));
+    document.getElementById("promptCopy").addEventListener("click", () => {
+      copyText(promptText.value, "Đã copy câu lệnh");
+    });
+
+    document.getElementById("profileList").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-profile]");
       if (!button) return;
-      const rows = readRows().filter((row) => row.anchor || row.url);
-      const row = rows[Number(button.dataset.i)];
-      if (!row) return;
-      if (button.dataset.copyKind === "anchor") copyText(row.anchor, "Đã copy anchor");
-      if (button.dataset.copyKind === "url") copyText(row.url, "Đã copy link");
-      if (button.dataset.copyKind === "html") copyText(singleTag(row), "Đã copy thẻ link");
+      const list = document.getElementById("profileList");
+      const top = list.scrollTop;
+      profileIndex = Number(button.dataset.profile);
+      renderProfiles();
+      list.scrollTop = top;
+      document.getElementById("profileDetail").scrollTop = 0;
     });
-    document.getElementById("stickyCopyAll").addEventListener("click", () => {
-      copyText(stickyBundle(), "Đã copy tất cả");
+    document.getElementById("profileDetail").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-copy-profile]");
+      if (button) copyText(PROFILES[profileIndex][button.dataset.copyProfile], "Đã copy");
     });
-    document.getElementById("stickyTakePassword").addEventListener("click", () => {
-      stickyFields.password.value = passwordInput.value;
-      saveStickyState();
-      showToast("Đã đưa mật khẩu lên ghi chú");
+    document.getElementById("profileCopy").addEventListener("click", () => {
+      copyText(profileText(PROFILES[profileIndex]), "Đã copy cả hồ sơ");
     });
-    window.addEventListener("resize", () => {
-      const state = currentStickyState();
-      applyStickyPos(state.x, state.y);
+
+    textBody.addEventListener("input", () => {
+      const item = activeText();
+      item.text = textBody.value;
+      item.updated = new Date().toISOString();
+      saveTexts();
+      renderTextList();
+    });
+    textList.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-text]");
+      if (!button) return;
+      disarm(textDelete);
+      texts.active = button.dataset.text;
+      saveTexts();
+      showTexts();
+      textBody.scrollTop = 0;
+    });
+    document.getElementById("textNew").addEventListener("click", () => {
+      disarm(textDelete);
+      let item = texts.items.find((one) => !one.text.trim());
+      if (!item) {
+        item = blankText();
+        texts.items.unshift(item);
+      }
+      texts.active = item.id;
+      saveTexts();
+      showTexts();
+      textList.scrollTop = 0;
+      textBody.focus();
+    });
+    textDelete.addEventListener("click", () => {
+      arm(textDelete, () => {
+        texts.items = texts.items.filter((item) => item.id !== texts.active);
+        if (!texts.items.length) texts.items = [blankText()];
+        texts.active = texts.items[0].id;
+        saveTexts();
+        showTexts();
+        showToast("Đã xóa bài");
+      });
+    });
+    document.getElementById("textDownload").addEventListener("click", downloadText);
+    document.getElementById("textCopy").addEventListener("click", () => copyText(textBody.value, "Đã copy bài"));
+    window.addEventListener("storage", (event) => {
+      if (event.key !== TEXTS_KEY || !event.newValue) return;
+      const open = texts.active;
+      disarm(textDelete);
+      texts = readTexts();
+      if (texts.items.some((item) => item.id === open)) texts.active = open;
+      showTexts();
+    });
+
+    Object.values(noteFields).forEach((field) => field.addEventListener("input", updateNote));
+    noteList.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-note]");
+      if (!button) return;
+      disarm(noteDelete);
+      notes.active = button.dataset.note;
+      saveNotes();
+      showNotes();
+    });
+    document.getElementById("noteNew").addEventListener("click", () => {
+      disarm(noteDelete);
+      const item = blankNote();
+      notes.items.unshift(item);
+      notes.active = item.id;
+      saveNotes();
+      showNotes();
+      noteList.scrollTop = 0;
+      noteFields.note.focus();
+    });
+    noteDelete.addEventListener("click", () => {
+      arm(noteDelete, () => {
+        notes.items = notes.items.filter((item) => item.id !== notes.active);
+        if (!notes.items.length) notes.items = [blankNote()];
+        notes.active = notes.items[0].id;
+        saveNotes();
+        showNotes();
+        showToast("Đã xóa nháp");
+      });
+    });
+    document.getElementById("noteCopyAll").addEventListener("click", () => {
+      copyText(noteBundle(), "Đã copy tất cả");
+    });
+    document.getElementById("noteTakePassword").addEventListener("click", () => {
+      noteFields.password.value = passwordInput.value;
+      updateNote();
+      showToast("Đã đưa mật khẩu vào nháp");
+    });
+    document.querySelectorAll("[data-copy-note]").forEach((button) => {
+      button.addEventListener("click", () => copyText(noteFields[button.dataset.copyNote].value, "Đã copy"));
+    });
+    // Trang mở ở hai cửa sổ: nạp lại nháp để cửa sổ này không ghi đè cửa sổ kia.
+    window.addEventListener("storage", (event) => {
+      if (event.key !== NOTES_KEY || !event.newValue) return;
+      const open = notes.active;
+      disarm(noteDelete);
+      notes = readNotes();
+      if (notes.items.some((item) => item.id === open)) notes.active = open;
+      showNotes();
     });
 
     function init() {
@@ -1479,7 +1801,22 @@
           normalizeLink({ anchor: "anchor thương hiệu", url: "https://example.com/trang-2", times: 1, kind: "brand" })
         ]);
       }
-      loadStickyState();
+      notes = readNotes();
+      saveNotes();
+      showNotes();
+      promptWords.value = clampInt(storageGet(WORDS_KEY) || 50, 50, 10, 2000);
+      promptTemplate.value = storageGet(TEMPLATE_KEY) || DEFAULT_TEMPLATE;
+      try {
+        const manual = JSON.parse(storageGet(MANUAL_KEY) || "null");
+        if (manual && typeof manual.text === "string") {
+          promptIsManual = true;
+          promptText.value = manual.text;
+        }
+      } catch (e) { /* bản sửa tay hỏng thì dùng mẫu */ }
+      texts = readTexts();
+      showTexts();
+      renderProfiles();
+      showPane(storageGet(PANE_KEY));
       applyTheme(storageGet(THEME_KEY) === "1");
       displayHistory(getHistory());
       generate();
