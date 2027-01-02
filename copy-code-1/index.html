@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="canonical" href="https://creatorqrcode.com/copy-code-1/">
   <title>Chèn nhiều liên kết SEO</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='10' height='10' rx='2' fill='%231E40AF'/%3E%3Crect x='18' y='4' width='10' height='10' rx='2' fill='%231E40AF'/%3E%3Crect x='4' y='18' width='10' height='10' rx='2' fill='%231E40AF'/%3E%3Crect x='18' y='18' width='4' height='4' fill='%231E40AF'/%3E%3Crect x='24' y='18' width='4' height='4' fill='%231E40AF'/%3E%3Crect x='18' y='24' width='4' height='4' fill='%231E40AF'/%3E%3Crect x='24' y='24' width='4' height='4' fill='%231E40AF'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-257SVV94KB"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-257SVV94KB');
+  </script>
   <style>
     :root {
       --bg: #f4f6f8;
@@ -56,6 +67,9 @@
       gap: 12px;
       min-height: 32px;
     }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand a, .brand img { display: block; flex: none; }
+    .brand img { border-radius: 8px; }
     h1 { margin: 0; font-size: 18px; font-weight: 700; }
     .sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
     .theme {
@@ -350,6 +364,32 @@
     #textBody { min-height: 90px; margin-bottom: 8px; }
     #noteText, #promptText, #promptTemplate, #textBody { font-size: 13px; }
     #noteText { min-height: 90px; }
+    .header-tools { display: flex; align-items: center; gap: 12px; }
+    .header-tools .theme { margin: 0; }
+    .tour-spot {
+      position: fixed;
+      z-index: 60;
+      border-radius: 10px;
+      box-shadow: 0 0 0 3px var(--accent), 0 0 0 9999px rgba(15, 23, 42, .62);
+      pointer-events: none;
+    }
+    .tour-card {
+      position: fixed;
+      z-index: 61;
+      width: min(340px, calc(100vw - 24px));
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--panel);
+      color: var(--text);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    .tour-card h2 { margin: 2px 0 6px; font-size: 16px; }
+    .tour-card p { margin: 0; font-size: 14px; line-height: 1.5; }
+    .tour-card .tour-count { font-size: 12px; color: var(--muted); }
+    .tour-actions { display: flex; gap: 6px; margin-top: 12px; }
+    .tour-skip { margin-right: auto; padding-left: 0; background: transparent; color: var(--muted); }
+    .tour-skip:hover { background: transparent; color: var(--text); }
+    .tour-card button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .toast {
       position: fixed;
       right: 12px;
@@ -369,6 +409,7 @@
       textarea { min-height: 160px; }
       .preview-content, pre, #historyItems { min-height: 140px; }
       .hint { margin-left: 0; }
+      .header-tools { flex-direction: column; align-items: flex-end; gap: 4px; }
       #promptText, #textBody { min-height: 280px; }
       #promptTemplate { min-height: 210px; }
     }
@@ -377,14 +418,22 @@
 <body>
   <div class="app">
     <header>
-      <div>
-        <h1>Chèn nhiều liên kết</h1>
-        <p class="sub">Nhiều anchor, nhiều URL trong một bài — copy HTML, Markdown hoặc BBCode</p>
+      <div class="brand">
+        <a href="/" title="Creator QR Code" aria-label="Về trang chủ Creator QR Code">
+          <img src="/assets/images/app-icon.svg" alt="" width="36" height="36">
+        </a>
+        <div>
+          <h1>Chèn nhiều liên kết</h1>
+          <p class="sub">Nhiều anchor, nhiều URL trong một bài — copy HTML, Markdown hoặc BBCode</p>
+        </div>
       </div>
-      <label class="theme">
-        Chế độ tối
-        <input type="checkbox" id="darkMode">
-      </label>
+      <div class="header-tools">
+        <button type="button" class="secondary tiny" id="tourOpen">Hướng dẫn</button>
+        <label class="theme">
+          Chế độ tối
+          <input type="checkbox" id="darkMode">
+        </label>
+      </div>
     </header>
 
     <section class="workspace">
@@ -417,7 +466,7 @@
         <p class="stats" id="stats"></p>
       </div>
 
-      <div class="panel">
+      <div class="panel" id="sidePanel">
         <div class="side-tabs">
           <button type="button" class="side-tab active" data-pane="preview" aria-pressed="true">Xem trước</button>
           <button type="button" class="side-tab" data-pane="notes" aria-pressed="false">Ghi chú</button>
@@ -508,7 +557,7 @@
     </section>
 
     <section class="bottom">
-      <div class="panel">
+      <div class="panel" id="codePanel">
         <h2 class="bottom-title">Kết quả (dạng code)</h2>
         <div class="tabs">
           <button type="button" class="tab active" data-tab="html">HTML</button>
@@ -553,6 +602,20 @@
   </div>
   <div class="toast" id="toast"></div>
 
+  <div id="tour" hidden>
+    <div class="tour-spot" id="tourSpot"></div>
+    <div class="tour-card" id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourBody">
+      <p class="tour-count" id="tourCount"></p>
+      <h2 id="tourTitle"></h2>
+      <p id="tourBody"></p>
+      <div class="tour-actions">
+        <button type="button" class="tour-skip" id="tourSkip">Bỏ qua</button>
+        <button type="button" class="secondary" id="tourBack">Quay lại</button>
+        <button type="button" id="tourNext">Tiếp</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const DRAFT_KEY = "copyCode1Draft";
     const HISTORY_KEY = "copyCode1History";
@@ -560,6 +623,7 @@
     const OLD_NOTE_KEY = "copyCode1Sticky";
     const NOTES_KEY = "copyCode1Notes";
     const TEXTS_KEY = "copyCode1Texts";
+    const TOUR_KEY = "copyCode1TourSeen";
     const PANE_KEY = "copyCode1Pane";
     const WORDS_KEY = "copyCode1PromptWords";
     const TEMPLATE_KEY = "copyCode1PromptTemplate";
@@ -1785,6 +1849,102 @@
       showNotes();
     });
 
+    const TOUR_STEPS = [
+      { target: "limitedContent", title: "Dán bài viết",
+        body: "Dán bài cần gắn link vào ô này. Bài mẫu có sẵn chỉ để xem thử, cứ xóa đi." },
+      { target: "linkRows", title: "Điền từ khóa và link",
+        body: "Anchor text là cụm chữ có trong bài, Link đích là trang muốn trỏ tới. Trang tự gắn link vào cụm chữ đó. Cần thêm thì bấm Thêm link." },
+      { target: "codePanel", title: "Copy kết quả",
+        body: "Chọn kiểu nơi đăng cần: HTML, Markdown hoặc BBCode, rồi bấm Copy code. Muốn giữ lại cả bài và link thì bấm Lưu thiết lập." },
+      { target: "sidePanel", pane: "notes", title: "Tab Ghi chú",
+        body: "Lưu nơi đăng, tài khoản và nội dung nháp. Gõ là tự lưu, tạo được nhiều nháp. Dữ liệu chỉ nằm trong trình duyệt này, đừng lưu mật khẩu trên máy dùng chung." },
+      { target: "sidePanel", pane: "prompt", title: "Tab Câu lệnh AI",
+        body: "Trang soạn sẵn câu lệnh có từ khóa và link đã điền. Bấm Copy câu lệnh, dán vào ChatGPT hoặc Gemini, rồi dán tiếp bài viết cần trả lời." },
+      { target: "sidePanel", pane: "profiles", title: "Tab Hồ sơ mẫu",
+        body: "Có 20 nhân vật hư cấu để làm tài liệu giảng dạy. Bấm một tên để xem, copy từng mục hoặc cả hồ sơ." },
+      { target: "sidePanel", pane: "texts", title: "Tab Bài viết",
+        body: "Dán bài vào để lưu như tệp .txt, dòng đầu là tên bài. Bài quan trọng nên bấm Tải .txt để giữ thêm một bản trên máy." }
+    ];
+    const tour = document.getElementById("tour");
+    const tourSpot = document.getElementById("tourSpot");
+    const tourCard = document.getElementById("tourCard");
+    const tourNext = document.getElementById("tourNext");
+    let tourIndex = 0;
+
+    function placeTour() {
+      if (tour.hidden) return;
+      const rect = document.getElementById(TOUR_STEPS[tourIndex].target).getBoundingClientRect();
+      const gap = 14;
+      const edge = 12;
+      const viewW = document.documentElement.clientWidth;
+      const viewH = window.innerHeight;
+      const spot = {
+        left: Math.max(4, rect.left - 4),
+        top: Math.max(4, rect.top - 4),
+        right: Math.min(viewW - 4, rect.right + 4),
+        bottom: Math.min(viewH - 4, rect.bottom + 4)
+      };
+      tourSpot.style.left = spot.left + "px";
+      tourSpot.style.top = spot.top + "px";
+      tourSpot.style.width = Math.max(0, spot.right - spot.left) + "px";
+      tourSpot.style.height = Math.max(0, spot.bottom - spot.top) + "px";
+
+      const w = tourCard.offsetWidth;
+      const h = tourCard.offsetHeight;
+      let left = spot.left;
+      let top = viewH - h - edge;
+      if (spot.bottom + gap + h + edge <= viewH) top = spot.bottom + gap;
+      else if (spot.top - gap - h >= edge) top = spot.top - gap - h;
+      else if (spot.left - gap - w >= edge) { left = spot.left - gap - w; top = spot.top; }
+      else if (spot.right + gap + w + edge <= viewW) { left = spot.right + gap; top = spot.top; }
+      tourCard.style.left = Math.min(Math.max(edge, left), Math.max(edge, viewW - w - edge)) + "px";
+      tourCard.style.top = Math.min(Math.max(edge, top), Math.max(edge, viewH - h - edge)) + "px";
+    }
+
+    function showTourStep(index) {
+      tourIndex = index;
+      const step = TOUR_STEPS[index];
+      if (step.pane) showPane(step.pane);
+      document.getElementById("tourCount").textContent = `Bước ${index + 1}/${TOUR_STEPS.length}`;
+      document.getElementById("tourTitle").textContent = step.title;
+      document.getElementById("tourBody").textContent = step.body;
+      document.getElementById("tourBack").hidden = index === 0;
+      document.getElementById("tourSkip").hidden = index === TOUR_STEPS.length - 1;
+      tourNext.textContent = index === TOUR_STEPS.length - 1 ? "Bắt đầu dùng" : "Tiếp";
+      const target = document.getElementById(step.target);
+      target.scrollIntoView({ block: target.offsetHeight > window.innerHeight * 0.45 ? "start" : "center" });
+      placeTour();
+      tourNext.focus({ preventScroll: true });
+    }
+
+    function startTour() {
+      tour.hidden = false;
+      document.querySelector(".app").inert = true;
+      showTourStep(0);
+    }
+
+    function endTour() {
+      tour.hidden = true;
+      document.querySelector(".app").inert = false;
+      storageSet(TOUR_KEY, "1");
+      showPane(storageGet(PANE_KEY));
+      window.scrollTo(0, 0);
+      document.getElementById("tourOpen").focus({ preventScroll: true });
+    }
+
+    document.getElementById("tourOpen").addEventListener("click", startTour);
+    document.getElementById("tourSkip").addEventListener("click", endTour);
+    document.getElementById("tourBack").addEventListener("click", () => showTourStep(Math.max(0, tourIndex - 1)));
+    tourNext.addEventListener("click", () => {
+      if (tourIndex === TOUR_STEPS.length - 1) endTour();
+      else showTourStep(tourIndex + 1);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (!tour.hidden && event.key === "Escape") endTour();
+    });
+    window.addEventListener("resize", placeTour);
+    window.addEventListener("scroll", placeTour, true);
+
     function init() {
       migrateLegacy();
       const draft = loadDraft();
@@ -1820,6 +1980,7 @@
       applyTheme(storageGet(THEME_KEY) === "1");
       displayHistory(getHistory());
       generate();
+      if (!storageGet(TOUR_KEY)) startTour();
     }
 
     init();
